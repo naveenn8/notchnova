@@ -45,7 +45,7 @@ service can see as with any web request):
 | Feature | Sent to | What is sent | When |
 |---|---|---|---|
 | Update checker | GitHub Releases (`github.com` / `api.github.com`) | A request for the latest NotchNova release info; no telemetry, no account, no device identifier | When you tap Check for Updates, and — if the optional daily auto-check is on (it is on by default; you can turn it off in Settings) — about once a day |
-| Weather | Open-Meteo (`open-meteo.com`) | The city name you typed in Settings | Only if you set a city |
+| Weather | Open-Meteo (`open-meteo.com`) | Your approximate coordinates (rounded to about 100 m) when location weather is on, or the city name you typed | Only when weather refreshes with location on, or if you set a city |
 | Lyrics | LRCLIB (`lrclib.net`) | Artist, track and album name of the song playing | Only while music plays and lyrics are on |
 | Stock ticker | Stooq (`stooq.com`) | The ticker symbols you added | Only if your watchlist is not empty |
 | Web search / translate | Google, opened in your browser | The text you typed in Search, as part of the Google Search/Translate page opened in your browser | Only when you press search/translate |
@@ -62,7 +62,7 @@ not send your settings, files, clipboard, or any personal data.
 
 ## Help, diagnostics and About
 
-- **Help & Support** and **About/credits** are built into the app and
+- **Help & Support** and **About** are built into the app and
   may link out to the project's GitHub repository and Instagram
   (@notch.nova) in your browser. Opening those links is your choice;
   those sites then apply their own privacy policies.
@@ -77,7 +77,13 @@ not send your settings, files, clipboard, or any personal data.
 
 ## Permissions
 
-Permission prompts are tied to feature use, not bundled at launch.
+Important permissions are offered upfront in the first-run Welcome
+(and anytime in Settings → Permissions), one tap at a time, each
+explained in one line. Every permission is optional: skip any or all
+and NotchNova still works; features that need a missing permission
+ask in context or link to System Settings. Automation permission is
+per target app (Spotify/Apple Music/browser) and macOS asks when
+NotchNova first controls that app.
 Some local counters/monitors are on by default (clipboard capture,
 key-press count without key content, screen-time per app, Caps Lock
 and drag-snap monitors, screenshot/download folder watchers); their
@@ -88,15 +94,18 @@ System Settings → Privacy & Security.
 
 | Permission | Why | Asked when |
 |---|---|---|
-| Accessibility | Volume/brightness keys in the notch, window snapping, cursor/keystroke tools | You enable those features |
-| Input Monitoring | Keystroke visualiser, typing sounds, reverse scroll | You enable those features |
-| Screen Recording | Screen-recording tool | You start a recording |
-| Calendar | Next event on the Home tab | You tap Enable Calendar |
-| Reminders | Today's reminders in the More tab | You open that section |
-| Camera | Camera Mirror tab | You open that tab |
-| Microphone + Speech Recognition | Dictation | You start dictation |
-| Location | Only so macOS reveals your Wi-Fi network name in the Wi-Fi card | You open that card |
-| Automation (Spotify / Apple Music) | Now Playing and playback control | First time you open Now Playing / use music control |
+| Accessibility | Volume/brightness keys in the notch, window snapping, cursor/keystroke tools | Welcome / Settings → Permissions, or when you enable those features |
+| Input Monitoring | Keystroke visualiser, typing sounds, reverse scroll | Welcome / Settings → Permissions |
+| Screen Recording | Capture/OCR and screen-recording tools (screenshot-to-Shelf file watching does not need it) | Welcome / Settings → Permissions |
+| Calendar | Next event on the Home tab | Welcome / Settings → Permissions |
+| Reminders | Today's reminders in the More tab | Welcome / Settings → Permissions |
+| Camera | Camera mirror in Tools | Welcome / Settings → Permissions |
+| Microphone + Speech Recognition | Dictation | Welcome / Settings → Permissions |
+| Location | One-shot local weather (rounded, never tracked) and Wi-Fi network name | Welcome / Settings → Permissions; weather only when you turn it on |
+| Automation (Spotify / Apple Music / browser) | Now Playing, playback control, open source | Per app, when NotchNova first controls it; checkable in Settings → Permissions |
+| Notifications | Timer and alert notifications | Welcome / Settings → Permissions |
+| Bluetooth | Lists paired devices in Tools; never connects or sends data | Welcome / Settings → Permissions |
+| Full Disk Access | Lets the cleaner scan protected folders for deleted-app leftovers and old caches; scan stays local and cleaning is preview + Trash-first | Optional, in Welcome / Settings → Permissions |
 
 Dictation uses Apple's speech recognition; where macOS supports
 on-device recognition it stays on the Mac, otherwise audio is
@@ -116,7 +125,11 @@ stores no audio.
 
 ## Contact
 
-Questions about this policy: open an issue in the GitHub repository
-(github.com/naveenn8/notchnova) or see @notch.nova on Instagram.
+Questions about this policy? Help us to improve:
+message me directly to help improve NotchNova at naveen93699@gmail.com or itsnaveendwivedi@gmail.com,
+open an issue in the GitHub repository
+(github.com/naveenn8/notchnova), or see @notch.nova on Instagram.
+Email is sent by your own mail app only when you tap a contact
+button; NotchNova itself sends nothing.
 Please do not paste passwords, clipboard contents, notes, or personal
 files into a public issue.

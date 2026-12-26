@@ -6,7 +6,7 @@
 </p>
 
 Built from scratch in SwiftUI + AppKit. Local only: no account, no
-telemetry, no cloud. Closed-source freeware, launching free.
+telemetry, no cloud. Closed-source freeware, free to download.
 
 > **A small note before you download:** NotchNova is built by a student
 > and is not notarized by Apple yet, so macOS will block it on first
@@ -14,11 +14,14 @@ telemetry, no cloud. Closed-source freeware, launching free.
 > help NotchNova reach official Apple distribution with Developer ID
 > signing and notarization.
 
-Current version: **v0.1** — first public release.
+Current version: **v0.1** — first public release, available now.
+
+<p align="center">
+  <a href="https://github.com/naveenn8/notchnova/releases/tag/v0.1"><strong>⬇ Download NotchNova v0.1 for Mac</strong></a>
+</p>
 
 > ~17,400 lines of Swift across 18 files · macOS 14+ · Apple Silicon
 
-<!-- Screenshots coming soon -->
 
 ## Highlights
 
@@ -29,20 +32,24 @@ Current version: **v0.1** — first public release.
   surfaces, copper-sunrise-gold corona accents, bottom dock navigation
   with an eclipse-ring selection and balanced island corners.
 - **Music** — Spotify / Apple Music now playing, artwork, scrubber,
-  synced lyrics with click-to-seek (LRCLIB), volume/brightness HUD in the
-  pill instead of the system overlay.
+  synced lyrics with click-to-seek (LRCLIB), double-click artwork to open
+  the source, and a large volume/brightness HUD below the notch.
 - **Focus & time** — Pomodoro, countdown, stopwatch with laps, 20-20-20
   break reminders, to-do, Apple Reminders, world clock, screen time and
   activity rings (all computed locally).
-- **Files & clipboard** — drag-in file shelf (drag out anywhere, zip,
+- **Files & clipboard** — drag-in file shelf with screenshot-to-Shelf
+  (drag out anywhere, zip,
   AirDrop, image convert/compress, video-to-GIF, PDF merge), clipboard
   history with search and pins that never captures password-manager copies,
   OCR text capture and QR scanning via on-device Vision.
-- **System** — CPU/RAM/thermal/battery health, a Trash-first cache cleaner
-  with preview-before-delete, Wi-Fi/disk/USB info, Homebrew status,
-  keyboard window snapping, camera guard, dictation (English + Hindi).
-- **Command palette** — Control-Option-K anywhere: tabs, timers, Keep
-  Awake, music, calculator, web search.
+- **System** — CPU/RAM/thermal/battery health, a thorough Trash-first
+  cleaner for deleted-app leftovers and old caches with preview-before-delete
+  (active/recent caches are protected so cleaning does not slow your Mac),
+  exact-location or manual-city weather, Wi-Fi/disk/USB info, Homebrew status,
+  keyboard window snapping, camera mirror, dictation (English + Hindi).
+- **Search & command palette** — Search inside your Mac with Spotlight or
+  search on Google; Control-Option-K anywhere for tabs, timers, Keep Awake,
+  music and calculator.
 
 ## v0.1 — first release
 
@@ -56,10 +63,11 @@ Current version: **v0.1** — first public release.
 - **Copy Diagnostics** — copies app version/build, macOS version,
   architecture, basic display/notch info and permission states only, so
   you can paste it into a bug report. No clipboard, notes or personal files.
-- **About & credits** and a **first-run welcome** that explains hover/click,
-  launch at login and permissions.
-- Launch at login uses the existing LaunchAgent; permissions are still
-  asked only when you first use a feature that needs one.
+- **About** (Built by Naveen Kumar) and a **first-run welcome** with
+  important permissions upfront — each optional, explained in one line,
+  allowed one tap at a time, skippable.
+- Launch at login uses the existing LaunchAgent; important permissions are offered upfront in Welcome (and anytime
+  in Settings → Permissions); every one is optional and skippable.
 
 ## Engineering notes
 
@@ -87,10 +95,13 @@ Current version: **v0.1** — first public release.
 
 ## Download & install
 
-NotchNova launches free. The early-access DMG will be published in
-[Releases](../../releases) (`NotchNova-0.1.dmg` for v0.1).
+NotchNova v0.1 is available now, completely free.
 
-1. Download the DMG from Releases and open it.
+**[Download NotchNova.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg)**
+
+SHA-256: `442a2a659465763d0fa4438f73273948f13c1c16fdd7c1e9b1855f69159b7eeb`
+
+1. Download `NotchNova.dmg` and open it.
 2. Drag **NotchNova** into **Applications**.
 3. NotchNova is not notarized by Apple, so macOS will block it on first
    launch. Only continue if you trust this project. Open the app once
@@ -121,7 +132,7 @@ next big step for this project.
 If NotchNova makes your Mac feel a little more alive, you can help it
 grow:
 
-- Try the early-access build and share honest feedback.
+- Download v0.1 and share honest feedback.
 - Report bugs and request features through GitHub Issues.
 - Share NotchNova with a Mac user who would enjoy it.
 - Follow [@notch.nova](https://www.instagram.com/notch.nova/) for the
@@ -142,6 +153,13 @@ source-code licence. See [TERMS.md](TERMS.md).
 
 ## Free & premium
 
-NotchNova is launching completely free. Later, a small one-time
+NotchNova v0.1 is completely free. Later, a small one-time
 premium unlock (₹200) may add extra features — the free version
 stays free.
+
+## Contact
+
+Help us to improve — message me directly to help improve NotchNova:
+naveen93699@gmail.com or itsnaveendwivedi@gmail.com — or use
+Help & Support inside the app. Bug reports and feature requests
+can also go to github.com/naveenn8/notchnova/issues.
