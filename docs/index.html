@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchNova — Dynamic Island for Mac | Free Mac Notch App</title>
+<meta name="description" content="NotchNova is a free Dynamic Island app for your MacBook notch — music and lyrics, file shelf, clipboard, timer, reminders, Mac cleaner and 80+ tools. Download free for macOS 14+ on Apple Silicon.">
+<meta name="keywords" content="NotchNova, Mac notch app, Dynamic Island for Mac, MacBook notch app, free Mac app, notch utility macOS">
+<meta name="author" content="Naveen Kumar">
+<link rel="canonical" href="https://naveenn8.github.io/notchnova/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NotchNova">
+<meta property="og:title" content="NotchNova — Dynamic Island for your Mac notch">
+<meta property="og:description" content="Music, shelf, clipboard, timer, cleaner and 80+ tools tucked into your MacBook notch. Free download.">
+<meta property="og:url" content="https://naveenn8.github.io/notchnova/">
+<meta property="og:image" content="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NotchNova — Dynamic Island for Mac">
+<meta name="twitter:description" content="A free Dynamic Island for your MacBook notch. Music, shelf, clipboard, timer, cleaner and more.">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NotchNova","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg","url":"https://naveenn8.github.io/notchnova/","author":{"@type":"Person","name":"Naveen Kumar"},"description":"Dynamic Island for your Mac notch: music, file shelf, clipboard, timer, system health and 80+ small tools."}
+</script>
+<style>
+:root{--bg:#0b0c0e;--card:#121216;--slate:#262931;--rim:#404752;--taupe:#735d5a;--copper:#c79980;--sunrise:#d9a37a;--gold:#ecbf90;--pearl:#f5ede4;--muted:#b8b0a6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:radial-gradient(900px 500px at 50% -10%,rgba(217,163,122,.22),transparent 60%),var(--bg);color:var(--pearl);line-height:1.6}
+a{color:var(--gold)}header,main,footer{max-width:1080px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--pearl);text-decoration:none}nav img{width:38px;height:38px;border-radius:10px}nav .links a{margin-left:18px;color:var(--muted);text-decoration:none}
+.hero{text-align:center;padding:56px 0 30px}.hero img.logo{width:132px;height:132px;border-radius:30px;box-shadow:0 20px 60px rgba(217,163,122,.25)}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:24px 0 12px}h1 .grad{background:linear-gradient(90deg,var(--taupe),var(--sunrise),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:1.15rem;max-width:680px;margin:auto}
+.btn{display:inline-block;margin:26px 8px 8px;padding:15px 30px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn.primary{background:linear-gradient(90deg,var(--copper),var(--sunrise),var(--gold));color:#1a120b}
+.btn.ghost{border:1px solid var(--rim);color:var(--pearl)}
+.note{color:var(--muted);font-size:.92rem}
+/* MacBook mock */
+.mac{max-width:820px;margin:44px auto 10px;background:#050607;border:1px solid var(--rim);border-radius:22px;padding:14px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.screen{position:relative;border-radius:12px;min-height:340px;background:linear-gradient(160deg,#1c1e24,#121216 55%,#241a16);overflow:hidden;padding:64px 26px 26px}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:190px;height:30px;background:#000;border-radius:0 0 16px 16px}
+.island{max-width:560px;margin:auto;background:rgba(18,18,22,.92);border:1px solid rgba(236,191,144,.35);border-radius:28px;padding:20px 24px;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.island .row{display:flex;justify-content:space-between;align-items:center;gap:14px}.island .song{font-weight:700}.island .artist{color:var(--muted);font-size:.9rem}
+.bars{display:flex;gap:3px;align-items:flex-end;height:26px}.bars span{width:4px;border-radius:2px;background:linear-gradient(var(--gold),var(--copper));animation:eq 1s ease-in-out infinite alternate}.bars span:nth-child(2){animation-delay:.15s}.bars span:nth-child(3){animation-delay:.3s}.bars span:nth-child(4){animation-delay:.45s}.bars span:nth-child(5){animation-delay:.6s}
+@keyframes eq{from{height:6px}to{height:26px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{border:1px solid var(--slate);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--muted)}
+section{padding:44px 0 8px}h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 8px}.lead{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--slate);border-radius:18px;padding:22px}.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.95rem}.icon{font-size:1.5rem}
+ol.steps li{margin:8px 0}.warn{background:linear-gradient(180deg,rgba(217,163,122,.14),rgba(18,18,22,.6));border:1px solid rgba(236,191,144,.4);border-radius:18px;padding:24px;margin-top:20px}
+details{background:var(--card);border:1px solid var(--slate);border-radius:14px;padding:16px 20px;margin:10px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--muted)}
+footer{padding:44px 22px 54px;color:var(--muted);text-align:center;border-top:1px solid var(--slate);margin-top:44px}
+@media(max-width:640px){nav .links a{margin-left:10px}.screen{min-height:300px;padding:52px 14px 18px}.btn{display:block;margin:14px auto;max-width:340px}}
+
+/* premium polish */
+::selection{background:rgba(217,163,122,.4)}
+body{letter-spacing:-.01em}
+.hero img.logo{animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.btn{transition:transform .25s ease,box-shadow .25s ease}.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(217,163,122,.35)}.btn.ghost:hover{transform:translateY(-2px);border-color:var(--copper)}
+.mac{transition:transform .5s ease}.mac:hover{transform:translateY(-4px)}
+.island{transition:all .55s cubic-bezier(.22,1,.36,1);backdrop-filter:blur(14px)}
+.mac:hover .island,.island:focus-within{max-width:640px;padding:26px 30px;border-color:rgba(236,191,144,.65);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(217,163,122,.15)}
+.card{transition:transform .3s ease,border-color .3s ease}.card:hover{transform:translateY(-4px);border-color:rgba(199,153,128,.55)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a class="brand" href="./"><img src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova logo">NotchNova</a>
+<div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/naveenn8/notchnova">GitHub</a></div>
+</nav>
+<div class="hero">
+<img class="logo" src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova eclipse logo">
+<h1>Dynamic Island for<br><span class="grad">your Mac notch</span></h1>
+<p class="sub">NotchNova turns the MacBook notch into a living island — music and lyrics, file shelf, clipboard, timer, reminders, Mac cleaner and 80+ small tools, tucked into your notch.</p>
+<a class="btn primary" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">⬇ Download free — v0.1</a>
+<a class="btn ghost" href="https://github.com/naveenn8/notchnova">View on GitHub</a>
+<p class="note">Free · macOS 14 or later · Apple Silicon · 2.73 MB</p>
+<div class="mac" aria-hidden="true"><div class="screen"><div class="notch"></div>
+<div class="island"><div class="row"><div><div class="song">♪ Now Playing</div><div class="artist">Spotify / Apple Music · synced lyrics</div></div><div class="bars"><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="chips"><span class="chip">📁 Shelf</span><span class="chip">📋 Clipboard</span><span class="chip">⏱ Timer</span><span class="chip">🔔 Reminders</span><span class="chip">🧹 Cleaner</span><span class="chip">🔍 Search</span></div>
+</div></div></div>
+</div>
+</header>
+<main>
+<section id="features" class="reveal">
+<h2>Everything, right where you already look</h2>
+<p class="lead">Hover to peek, click to open. NotchNova stays out of the way until you need it — then everything is one glance away.</p>
+<div class="grid">
+<div class="card"><div class="icon">🎵</div><h3>Music &amp; lyrics</h3><p>Spotify and Apple Music controls, artwork, scrubber and synced lyrics. Double-click artwork to jump to the source.</p></div>
+<div class="card"><div class="icon">📁</div><h3>File shelf</h3><p>Drag files into the notch, take them out anywhere. Screenshots land in the shelf automatically.</p></div>
+<div class="card"><div class="icon">📋</div><h3>Clipboard history</h3><p>Searchable clipboard with pins. Password-manager copies are skipped, and history never leaves your Mac.</p></div>
+<div class="card"><div class="icon">⏱</div><h3>Timer &amp; reminders</h3><p>Pomodoro, countdown, stopwatch with fractional seconds, to-dos, reminders and world clock.</p></div>
+<div class="card"><div class="icon">🧹</div><h3>Cleaner &amp; health</h3><p>Whole-Mac scan for deleted-app leftovers and junk, Trash-first with preview. CPU, RAM, battery and SSD health.</p></div>
+<div class="card"><div class="icon">🔍</div><h3>Search inside</h3><p>Spotlight-powered search inside your Mac, or search Google — plus a command palette on a shortcut.</p></div>
+<div class="card"><div class="icon">🪞</div><h3>Camera mirror</h3><p>Quick mirror check with reverse view and one-tap photo capture straight to the shelf.</p></div>
+<div class="card"><div class="icon">🔊</div><h3>Volume &amp; brightness HUD</h3><p>Beautiful eclipse HUD below the notch showing exactly what is changing, with percentage.</p></div>
+</div>
+</section>
+
+<section id="install" class="reveal">
+<h2>Install in a minute</h2>
+<ol class="steps">
+<li><a href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download NotchNova.dmg</a> and open it.</li>
+<li>Drag <strong>NotchNova.app</strong> into <strong>Applications</strong>.</li>
+<li>Open NotchNova from Applications and allow the permissions you want — each one is explained in the app.</li>
+</ol>
+<div class="warn">
+<h3>⚠️ If NotchNova does not open</h3>
+<p>NotchNova is built by a student and is not notarized by Apple yet, so macOS may block the first launch. This is expected.</p>
+<ol class="steps">
+<li>Open <strong>Applications</strong> and double-click <strong>NotchNova</strong> once.</li>
+<li>If macOS shows a warning, click <strong>Done</strong> or close it. Do not move the app to Trash.</li>
+<li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll to <strong>Security</strong>.</li>
+<li>Next to “NotchNova was blocked”, click <strong>Open Anyway</strong>.</li>
+<li>Enter your Mac password or use Touch ID if asked, then click <strong>Open</strong>.</li>
+</ol>
+<p>Only continue if you trust this project. Do <strong>not</strong> disable Gatekeeper and do not run Terminal commands to remove quarantine. If <strong>Open Anyway</strong> is not visible, open NotchNova from Applications once more, then return to Privacy &amp; Security.</p>
+</div>
+</section>
+
+<section>
+<h2>Private by design</h2>
+<p class="lead">Clipboard history, notes, shelf items and settings stay on your Mac. No account, no telemetry, no cloud. Network calls happen only for the services you use — weather, lyrics — and the GitHub update checker, which you can turn off.</p>
+</section>
+
+<section>
+<h2>Built by a student. Help it go official.</h2>
+<p class="lead">NotchNova is built by Naveen Kumar, a B.Tech student. The first goal is an Apple Developer account so the app can be signed and notarized — then it will open directly, with no warning. Downloading, sharing and giving feedback genuinely helps.</p>
+<p><a href="https://www.instagram.com/notch.nova/">Instagram @notch.nova</a> · <a href="https://github.com/naveenn8/notchnova">GitHub</a></p>
+<h3>Help us to improve</h3>
+<p>Message me directly to help improve NotchNova:<br>
+<a href="mailto:naveen93699@gmail.com">naveen93699@gmail.com</a> · <a href="mailto:itsnaveendwivedi@gmail.com">itsnaveendwivedi@gmail.com</a></p>
+</section>
+
+<section id="faq" class="reveal">
+<h2>FAQ</h2>
+<details><summary>Is NotchNova free?</summary><p>Yes — v0.1 is completely free to download and use.</p></details>
+<details><summary>Which Macs does it support?</summary><p>Apple Silicon Macs running macOS 14 or later. It is designed for MacBooks with a notch.</p></details>
+<details><summary>Why does macOS block it the first time?</summary><p>The app is not notarized by Apple yet because that needs a paid Apple Developer account. Follow the Open Anyway steps above — it is a one-time step.</p></details>
+<details><summary>Does it collect my data?</summary><p>No. Everything stays local on your Mac. There is no account, analytics or tracking.</p></details>
+<details><summary>How do updates work?</summary><p>NotchNova checks GitHub Releases for new versions and links you to the download. It never installs anything by itself.</p></details>
+</section>
+</main>
+<footer>
+<p><strong>NotchNova</strong> · Built by Naveen Kumar</p>
+<p><a href="https://github.com/naveenn8/notchnova">GitHub</a> · <a href="https://www.instagram.com/notch.nova/">Instagram</a> · <a href="https://github.com/naveenn8/notchnova/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/naveenn8/notchnova/blob/main/TERMS.md">Terms</a></p>
+</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
