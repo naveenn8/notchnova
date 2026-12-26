@@ -112,8 +112,8 @@ SHA-256: `442a2a659465763d0fa4438f73273948f13c1c16fdd7c1e9b1855f69159b7eeb`
    a menu-bar icon is provided instead.
 
 Requires macOS 14+ on Apple Silicon. The source code is private and is
-not published in this repository; this repo holds the public docs,
-logo and release downloads only.
+not published in this repository; this repo holds the public docs
+and release downloads only.
 
 ## Privacy
 
