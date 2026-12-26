@@ -99,7 +99,7 @@ NotchNova v0.1 is available now, completely free.
 
 **[Download NotchNova.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg)**
 
-SHA-256: `442a2a659465763d0fa4438f73273948f13c1c16fdd7c1e9b1855f69159b7eeb`
+SHA-256: `c8bd0a16ef596d23e11adb64cd9e2aafef636db97baef21ce81d44e3d333e76b`
 
 1. Download `NotchNova.dmg` and open it.
 2. Drag **NotchNova** into **Applications**.
