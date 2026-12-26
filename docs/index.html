@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NotchNova: make your MacBook notch useful</title>
-<meta name="description" content="A free app that puts music, a file shelf and clipboard history in your MacBook notch. macOS 14+ on Apple Silicon."><link rel="canonical" href="https://naveenn8.github.io/notchnova/">
-<meta property="og:type" content="website"><meta property="og:title" content="NotchNova: make your MacBook notch useful"><meta property="og:description" content="A free app that puts music, a file shelf and clipboard history in your MacBook notch. macOS 14+ on Apple Silicon."><meta property="og:url" content="https://naveenn8.github.io/notchnova/"><meta property="og:image" content="https://naveenn8.github.io/notchnova/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://naveenn8.github.io/notchnova/og.png">
+<meta name="description" content="A free app that puts music, a file shelf and clipboard history in your MacBook notch. macOS 14+ on Apple Silicon."><link rel="canonical" href="https://notchnova.pages.dev/">
+<meta property="og:type" content="website"><meta property="og:title" content="NotchNova: make your MacBook notch useful"><meta property="og:description" content="A free app that puts music, a file shelf and clipboard history in your MacBook notch. macOS 14+ on Apple Silicon."><meta property="og:url" content="https://notchnova.pages.dev/"><meta property="og:image" content="https://notchnova.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://notchnova.pages.dev/og.png">
 <link rel="icon" href="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
 <style>
 :root{--bg:#0b0c0e;--card:#121216;--line:rgba(199,153,128,.18);--copper:#c79980;--gold:#ecbf90;--pearl:#f5ede4;--muted:#b3a99c}
@@ -111,7 +111,7 @@ function run(){clearInterval(t);pb.textContent=paused?'Play preview':'Pause prev
 tabs.forEach(function(b,n){b.onclick=function(){show(n);paused=true;run()}});
 pb.onclick=function(){paused=!paused;run()};
 if(paused){show(0);run()}else{demo.classList.add('closed');setTimeout(function(){show(0);run()},900)}
-document.querySelectorAll('.phone').forEach(function(b){b.onclick=function(){var u=location.href.split('#')[0];
+document.querySelectorAll('.phone').forEach(function(b){b.onclick=function(){var u='https://notchnova.pages.dev/';
  if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied'},function(){prompt('Copy this link',u)})}
  else prompt('Copy this link',u)}});
 </script></body></html>
