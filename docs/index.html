@@ -21,7 +21,7 @@ h2 .grad,h1 .grad{background:linear-gradient(100deg,var(--copper),var(--gold) 55
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .lede{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:56ch}
-.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font:inherit;font-weight:750;font-size:16px;padding:15px 30px;border-radius:999px;background:linear-gradient(115deg,var(--sun),var(--gold));color:#1A120B;text-decoration:none;box-shadow:0 12px 34px rgba(217,163,122,.28),inset 0 1px 0 rgba(247,239,227,.65);transition:transform .25s,box-shadow .25s}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font:inherit;font-weight:750;font-size:16px;padding:15px 30px;border-radius:999px;background:linear-gradient(115deg,var(--sun),var(--gold));color:#1A120B !important;text-decoration:none;box-shadow:0 12px 34px rgba(217,163,122,.28),inset 0 1px 0 rgba(247,239,227,.65);transition:transform .25s,box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(217,163,122,.4),inset 0 1px 0 rgba(247,239,227,.65)}
 .btn.ghost{background:rgba(18,18,22,.6);color:var(--pearl);border:1px solid var(--line2);box-shadow:none;backdrop-filter:blur(8px)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
@@ -173,8 +173,8 @@ section{padding:110px 0 0}
 .card h3{font-size:20px;margin-bottom:9px}
 .card p{color:var(--muted);margin:0;font-size:15.5px}
 .card.wide{grid-column:span 2}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:linear-gradient(115deg,var(--sun),var(--gold));color:#1A120B;font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(217,163,122,.35)}
-.badge.soft{background:rgba(217,163,122,.14);color:var(--gold);border:1px solid var(--line2);box-shadow:none}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:linear-gradient(115deg,var(--sun),var(--gold));color:#1A120B !important;font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(217,163,122,.35)}
+.badge.soft{background:rgba(217,163,122,.18);color:var(--gold) !important;border:1px solid var(--line2);box-shadow:none}
 .cleaner{box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(236,191,144,.08),0 0 90px rgba(217,163,122,.14)}
 .cleaner .eyebrow{margin-right:12px}
 .tour-btn .badge{float:right;margin-top:2px}
