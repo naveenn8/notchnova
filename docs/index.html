@@ -4,153 +4,520 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NotchNova — Dynamic Island for Mac | Free Mac Notch App</title>
-<meta name="description" content="NotchNova is a free Dynamic Island app for your MacBook notch — music and lyrics, file shelf, clipboard, timer, reminders, Mac cleaner and 80+ tools. Download free for macOS 14+ on Apple Silicon.">
-<meta name="keywords" content="NotchNova, Mac notch app, Dynamic Island for Mac, MacBook notch app, free Mac app, notch utility macOS">
+<meta name="description" content="NotchNova turns your MacBook notch into a Dynamic Island: music with synced lyrics, file shelf, clipboard history, deep Mac cleaner, timer, reminders and 80+ tools. Free for macOS 14+ on Apple Silicon. Built by a student.">
+<meta name="keywords" content="NotchNova, Mac notch app, Dynamic Island for Mac, MacBook notch app, free Mac app, notch utility macOS, Mac cleaner, clipboard manager Mac">
 <meta name="author" content="Naveen Kumar">
 <link rel="canonical" href="https://naveenn8.github.io/notchnova/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NotchNova">
 <meta property="og:title" content="NotchNova — Dynamic Island for your Mac notch">
-<meta property="og:description" content="Music, shelf, clipboard, timer, cleaner and 80+ tools tucked into your MacBook notch. Free download.">
+<meta property="og:description" content="Music, shelf, clipboard, cleaner, timer and 80+ tools tucked into your MacBook notch. Free download.">
 <meta property="og:url" content="https://naveenn8.github.io/notchnova/">
 <meta property="og:image" content="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NotchNova — Dynamic Island for Mac">
-<meta name="twitter:description" content="A free Dynamic Island for your MacBook notch. Music, shelf, clipboard, timer, cleaner and more.">
+<meta name="twitter:description" content="A free Dynamic Island for your MacBook notch. Music, shelf, clipboard, cleaner and 80+ tools.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NotchNova","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg","url":"https://naveenn8.github.io/notchnova/","author":{"@type":"Person","name":"Naveen Kumar"},"description":"Dynamic Island for your Mac notch: music, file shelf, clipboard, timer, system health and 80+ small tools."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NotchNova","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg","url":"https://naveenn8.github.io/notchnova/","author":{"@type":"Person","name":"Naveen Kumar"},"description":"Dynamic Island for your Mac notch: music, file shelf, clipboard, timer, deep cleaner, system health and 80+ small tools."}
 </script>
 <style>
-:root{--bg:#0b0c0e;--card:#121216;--slate:#262931;--rim:#404752;--taupe:#735d5a;--copper:#c79980;--sunrise:#d9a37a;--gold:#ecbf90;--pearl:#f5ede4;--muted:#b8b0a6}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:radial-gradient(900px 500px at 50% -10%,rgba(217,163,122,.22),transparent 60%),var(--bg);color:var(--pearl);line-height:1.6}
-a{color:var(--gold)}header,main,footer{max-width:1080px;margin:auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}nav .brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--pearl);text-decoration:none}nav img{width:38px;height:38px;border-radius:10px}nav .links a{margin-left:18px;color:var(--muted);text-decoration:none}
-.hero{text-align:center;padding:56px 0 30px}.hero img.logo{width:132px;height:132px;border-radius:30px;box-shadow:0 20px 60px rgba(217,163,122,.25)}
-h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:24px 0 12px}h1 .grad{background:linear-gradient(90deg,var(--taupe),var(--sunrise),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);font-size:1.15rem;max-width:680px;margin:auto}
-.btn{display:inline-block;margin:26px 8px 8px;padding:15px 30px;border-radius:999px;font-weight:700;text-decoration:none}
-.btn.primary{background:linear-gradient(90deg,var(--copper),var(--sunrise),var(--gold));color:#1a120b}
-.btn.ghost{border:1px solid var(--rim);color:var(--pearl)}
-.note{color:var(--muted);font-size:.92rem}
-/* MacBook mock */
-.mac{max-width:820px;margin:44px auto 10px;background:#050607;border:1px solid var(--rim);border-radius:22px;padding:14px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
-.screen{position:relative;border-radius:12px;min-height:340px;background:linear-gradient(160deg,#1c1e24,#121216 55%,#241a16);overflow:hidden;padding:64px 26px 26px}
-.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:190px;height:30px;background:#000;border-radius:0 0 16px 16px}
-.island{max-width:560px;margin:auto;background:rgba(18,18,22,.92);border:1px solid rgba(236,191,144,.35);border-radius:28px;padding:20px 24px;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.5)}
-.island .row{display:flex;justify-content:space-between;align-items:center;gap:14px}.island .song{font-weight:700}.island .artist{color:var(--muted);font-size:.9rem}
-.bars{display:flex;gap:3px;align-items:flex-end;height:26px}.bars span{width:4px;border-radius:2px;background:linear-gradient(var(--gold),var(--copper));animation:eq 1s ease-in-out infinite alternate}.bars span:nth-child(2){animation-delay:.15s}.bars span:nth-child(3){animation-delay:.3s}.bars span:nth-child(4){animation-delay:.45s}.bars span:nth-child(5){animation-delay:.6s}
-@keyframes eq{from{height:6px}to{height:26px}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{border:1px solid var(--slate);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--muted)}
-section{padding:44px 0 8px}h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 8px}.lead{color:var(--muted);max-width:720px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}
-.card{background:var(--card);border:1px solid var(--slate);border-radius:18px;padding:22px}.card h3{margin:0 0 6px;font-size:1.05rem}.card p{margin:0;color:var(--muted);font-size:.95rem}.icon{font-size:1.5rem}
-ol.steps li{margin:8px 0}.warn{background:linear-gradient(180deg,rgba(217,163,122,.14),rgba(18,18,22,.6));border:1px solid rgba(236,191,144,.4);border-radius:18px;padding:24px;margin-top:20px}
-details{background:var(--card);border:1px solid var(--slate);border-radius:14px;padding:16px 20px;margin:10px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--muted)}
-footer{padding:44px 22px 54px;color:var(--muted);text-align:center;border-top:1px solid var(--slate);margin-top:44px}
-@media(max-width:640px){nav .links a{margin-left:10px}.screen{min-height:300px;padding:52px 14px 18px}.btn{display:block;margin:14px auto;max-width:340px}}
-
-/* premium polish */
-::selection{background:rgba(217,163,122,.4)}
-body{letter-spacing:-.01em}
-.hero img.logo{animation:floaty 6s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.btn{transition:transform .25s ease,box-shadow .25s ease}.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(217,163,122,.35)}.btn.ghost:hover{transform:translateY(-2px);border-color:var(--copper)}
-.mac{transition:transform .5s ease}.mac:hover{transform:translateY(-4px)}
-.island{transition:all .55s cubic-bezier(.22,1,.36,1);backdrop-filter:blur(14px)}
-.mac:hover .island,.island:focus-within{max-width:640px;padding:26px 30px;border-color:rgba(236,191,144,.65);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 0 1px rgba(217,163,122,.15)}
-.card{transition:transform .3s ease,border-color .3s ease}.card:hover{transform:translateY(-4px);border-color:rgba(199,153,128,.55)}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+:root{--bg:#0b0c0e;--card:#121216;--slate:#262931;--rim:#404752;--taupe:#735d5a;--copper:#c79980;--sunrise:#d9a37a;--gold:#ecbf90;--pearl:#f5ede4;--muted:#b3a99c;--line:rgba(199,153,128,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--pearl);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--copper);color:#14100d}
+a{color:var(--gold)}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(11,12,14,.82);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:750;color:var(--pearl);text-decoration:none;letter-spacing:.2px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.navlinks{display:flex;gap:22px;align-items:center;font-size:14.5px}
+.navlinks a{color:var(--muted);text-decoration:none}.navlinks a:hover{color:var(--pearl)}
+.btn{display:inline-block;background:linear-gradient(120deg,var(--copper),var(--sunrise) 55%,var(--gold));color:#1a120b!important;font-weight:750;padding:13px 26px;border-radius:14px;text-decoration:none;box-shadow:0 10px 34px rgba(217,163,122,.28);transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(217,163,122,.4)}
+.btn.small{padding:9px 18px;border-radius:11px;font-size:14.5px}
+.ghost{display:inline-block;border:1px solid var(--rim);color:var(--pearl)!important;padding:12px 24px;border-radius:14px;text-decoration:none;font-weight:650;transition:border-color .18s,transform .18s}
+.ghost:hover{border-color:var(--copper);transform:translateY(-2px)}
+/* hero */
+.hero{padding:64px 0 30px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(760px 380px at 72% -60px,rgba(217,163,122,.17),transparent 65%),radial-gradient(520px 300px at 8% 30%,rgba(115,93,90,.16),transparent 65%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;position:relative}
+.kicker{color:var(--sunrise);font-size:13px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}
+h1{font-size:clamp(38px,5.6vw,62px);line-height:1.08;margin:14px 0 16px;letter-spacing:-.5px}
+h1 .warm{background:linear-gradient(100deg,var(--copper),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:18px;max-width:34em}
+.lede b{color:var(--pearl)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 14px}
+.fine{color:var(--muted);font-size:13.5px}
+.stats{display:flex;gap:34px;margin-top:30px;flex-wrap:wrap}
+.stat b{display:block;font-size:27px;color:var(--gold);line-height:1.1}
+.stat span{color:var(--muted);font-size:13px}
+/* mac mockup */
+.mac{background:linear-gradient(180deg,#1a1c20,#101114);border:1px solid var(--rim);border-radius:22px;padding:14px 14px 18px;box-shadow:0 34px 80px rgba(0,0,0,.55);transform:rotate(.6deg)}
+.screen{border-radius:14px;background:radial-gradient(600px 300px at 50% -40px,rgba(217,163,122,.34),transparent 62%),linear-gradient(165deg,#2a211c,#17181d 55%,#101216);min-height:340px;position:relative;overflow:hidden;padding:0 18px 20px}
+.menubar{display:flex;justify-content:space-between;color:#d8cfc2;font-size:11.5px;padding:7px 4px;opacity:.9}
+.island{margin:2px auto 0;max-width:430px;background:rgba(10,10,12,.92);border:1px solid rgba(236,191,144,.28);border-radius:26px;padding:14px 18px 16px;box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 1px 0 rgba(245,237,228,.07);transition:transform .45s cubic-bezier(.2,.9,.25,1.2)}
+.island:hover{transform:scale(1.025)}
+.island .notchbar{width:118px;height:20px;background:#000;border-radius:0 0 13px 13px;margin:-14px auto 10px}
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{background:transparent;border:1px solid transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:650;padding:5px 12px;border-radius:99px;cursor:pointer;transition:all .18s}
+.tabs button.on{background:linear-gradient(120deg,rgba(199,153,128,.32),rgba(236,191,144,.32));color:var(--pearl);border-color:rgba(236,191,144,.4)}
+.panel{display:none;min-height:132px;animation:fade .35s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel h4{margin:0 0 4px;font-size:15px}
+.panel p{margin:0;color:var(--muted);font-size:13.5px}
+.rowline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(245,237,228,.06);font-size:13.5px}
+.rowline:last-child{border-bottom:0}.rowline span{color:var(--muted)}.rowline b{font-weight:650;text-align:right}
+.eq{display:flex;gap:3px;align-items:flex-end;height:26px;margin:8px 0 4px}
+.eq i{width:4px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--copper));animation:eq 1s ease-in-out infinite alternate}
+@keyframes eq{from{height:22%}to{height:100%}}
+.bar{height:8px;border-radius:99px;background:var(--slate);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--taupe),var(--sunrise),var(--gold));transition:width 1s ease}
+.hud{margin:16px auto 0;width:fit-content;display:flex;gap:12px;align-items:center;background:rgba(10,10,12,.92);border:1px solid rgba(236,191,144,.3);border-radius:99px;padding:9px 18px;font-size:13px;animation:hudpop 5s ease-in-out infinite}
+.hud .bar{width:130px;margin:0}
+@keyframes hudpop{0%,18%{opacity:0;transform:translateY(-6px) scale(.94)}26%,78%{opacity:1;transform:none}88%,100%{opacity:0;transform:translateY(-6px) scale(.94)}}
+.caption{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:13px 0;margin:44px 0 0;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 46s linear infinite;color:var(--muted);font-size:14.5px}
+.ticker b{color:var(--sunrise);font-weight:650}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:64px 0 8px}
+h2{font-size:clamp(27px,3.6vw,38px);margin:0 0 10px;letter-spacing:-.4px}
+.sub{color:var(--muted);max-width:44em;margin:0 0 34px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+/* main features */
+.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{background:linear-gradient(180deg,rgba(38,41,49,.5),rgba(18,18,22,.9));border:1px solid var(--line);border-radius:20px;padding:26px;transition:transform .22s,border-color .22s}
+.card:hover{transform:translateY(-4px);border-color:rgba(236,191,144,.45)}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card p b{color:var(--pearl)}
+.tag{display:inline-block;font-size:11.5px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;color:var(--sunrise);margin-bottom:12px}
+.w7{grid-column:span 7}.w5{grid-column:span 5}.w4{grid-column:span 4}.w6{grid-column:span 6}.w12{grid-column:span 12}
+.mini{margin-top:16px;background:rgba(11,12,14,.72);border:1px solid rgba(245,237,228,.07);border-radius:14px;padding:14px 16px;font-size:13.5px}
+.mini .rowline{padding:5px 0}
+.lyric{font-size:15px;color:var(--muted);line-height:2}
+.lyric .now{color:var(--gold);font-weight:700}
+/* everything checklist */
+.every{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 22px 14px}
+.group h3{margin:0 0 6px;font-size:16.5px;color:var(--gold)}
+.group ul{list-style:none;margin:0;padding:0}
+.group li{padding:6.5px 0 6.5px 24px;position:relative;color:#ddd3c6;font-size:14.5px;border-bottom:1px solid rgba(245,237,228,.045)}
+.group li:last-child{border-bottom:0}
+.group li:before{content:"✓";position:absolute;left:2px;color:var(--copper);font-weight:800}
+.group li small{display:block;color:var(--muted);font-size:12.5px}
+/* story / install / faq */
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.story img{width:100%;max-width:330px;border-radius:26px;border:1px solid var(--line);transform:rotate(-1.4deg)}
+.story p{color:var(--muted)}.story p b{color:var(--pearl)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(120deg,var(--copper),var(--gold));color:#1a120b;font-weight:800;margin-bottom:14px}
+.step h3{margin:0 0 6px;font-size:16.5px}.step p{margin:0;color:var(--muted);font-size:14.5px}
+.warn{margin-top:18px;border:1px solid rgba(236,191,144,.4);background:rgba(217,163,122,.08);border-radius:18px;padding:24px 26px}
+.warn h3{margin:0 0 10px}
+.warn ol{margin:0;padding-left:20px;color:#e6dccf}
+.warn li{margin:5px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:680}
+details p{color:var(--muted);margin:10px 0 2px}
+.final{text-align:center;padding:76px 0 30px}
+.final img{width:92px;height:92px;border-radius:22px}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:30px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.hero-grid,.story{grid-template-columns:1fr}.w7,.w5,.w4,.w6{grid-column:span 12}.every,.steps{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}.mac{transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-<nav>
-<a class="brand" href="./"><img src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova logo">NotchNova</a>
-<div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/naveenn8/notchnova">GitHub</a></div>
-</nav>
-<div class="hero">
-<img class="logo" src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova eclipse logo">
-<h1>Dynamic Island for<br><span class="grad">your Mac notch</span></h1>
-<p class="sub">NotchNova turns the MacBook notch into a living island — music and lyrics, file shelf, clipboard, timer, reminders, Mac cleaner and 80+ small tools, tucked into your notch.</p>
-<a class="btn primary" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">⬇ Download free — v0.1</a>
-<a class="btn ghost" href="https://github.com/naveenn8/notchnova">View on GitHub</a>
-<p class="note">Free · macOS 14 or later · Apple Silicon · 2.73 MB</p>
-<div class="mac" aria-hidden="true"><div class="screen"><div class="notch"></div>
-<div class="island"><div class="row"><div><div class="song">♪ Now Playing</div><div class="artist">Spotify / Apple Music · synced lyrics</div></div><div class="bars"><span></span><span></span><span></span><span></span><span></span></div></div>
-<div class="chips"><span class="chip">📁 Shelf</span><span class="chip">📋 Clipboard</span><span class="chip">⏱ Timer</span><span class="chip">🔔 Reminders</span><span class="chip">🧹 Cleaner</span><span class="chip">🔍 Search</span></div>
-</div></div></div>
+<nav><div class="wrap">
+<a class="brand" href="#"><img src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova logo">NotchNova</a>
+<div class="navlinks"><a href="#features">Features</a><a href="#everything">Everything inside</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="btn small" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download free</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap"><div class="hero-grid">
+<div>
+<div class="kicker">Free · macOS 14+ · Apple Silicon</div>
+<h1>Your MacBook notch,<br>finally <span class="warm">doing something.</span></h1>
+<p class="lede">NotchNova turns the black bar at the top of your screen into a <b>Dynamic Island</b> — music with synced lyrics, a file shelf, clipboard history, a proper deep cleaner, timers, reminders and <b>80+ small tools</b> that live one hover away. No account. No tracking. Everything stays on your Mac.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">⬇ Download free — v0.1</a>
+<a class="ghost" href="https://github.com/naveenn8/notchnova">GitHub</a>
 </div>
+<p class="fine">The whole download is <b style="color:var(--pearl)">2.73 MB</b>. Native Swift, no Electron, no Chromium hiding inside. Built by a student, not notarized by Apple yet — first launch needs one “Open Anyway” click (<a href="#install">steps below</a>).</p>
+<div class="stats">
+<div class="stat"><b data-count="80">0</b><span>tools inside</span></div>
+<div class="stat"><b data-count="14">0</b><span>main features</span></div>
+<div class="stat"><b>₹0</b><span>price, fully free</span></div>
+<div class="stat"><b>2.73 MB</b><span>entire download</span></div>
+<div class="stat"><b>0</b><span>accounts or tracking</span></div>
+</div>
+</div>
+<div>
+<div class="mac"><div class="screen">
+<div class="menubar"><span>Finder&nbsp;&nbsp;File&nbsp;&nbsp;Edit&nbsp;&nbsp;View</span><span>Sat 26 Dec&nbsp;&nbsp;7:49 PM</span></div>
+<div class="island" id="island">
+<div class="notchbar"></div>
+<div class="tabs" role="tablist">
+<button class="on" data-p="home">Home</button><button data-p="music">Music</button><button data-p="shelf">Shelf</button><button data-p="health">Health</button><button data-p="timer">Timer</button>
+</div>
+<div class="panel on" id="p-home">
+<h4>7:49 PM · Saturday</h4><p>Shahjahanpur 18° · Clear sky</p>
+<div class="rowline"><span>Next event</span><b>DSA practice · 9:00 PM</b></div>
+<div class="rowline"><span>Battery</span><b>80% · health 96%</b></div>
+<div class="rowline"><span>Reminder</span><b>Submit assignment</b></div>
+</div>
+<div class="panel" id="p-music">
+<h4>Now Playing — Spotify</h4>
+<div class="eq"><i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.75s"></i><i style="animation-delay:.9s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.8s"></i></div>
+<p class="lyric">…and the line you are hearing<br><span class="now">lights up, tap it to jump there</span></p>
+</div>
+<div class="panel" id="p-shelf">
+<h4>File Shelf</h4>
+<div class="rowline"><span>Screenshot 7.49 PM.png</span><b>auto-staged</b></div>
+<div class="rowline"><span>notes-final.pdf</span><b>drag out anytime</b></div>
+<div class="rowline"><span>project.zip</span><b>AirDrop · Zip · Share</b></div>
+</div>
+<div class="panel" id="p-health">
+<h4>DevSweep Cleaner</h4>
+<div class="rowline"><span>Deleted-app leftovers</span><b>1.84 GB</b></div>
+<div class="rowline"><span>Browser &amp; updater caches</span><b>642 MB</b></div>
+<div class="rowline"><span>Safe to clean</span><b>2.48 GB → Trash</b></div>
+<div class="bar"><i style="width:72%"></i></div>
+</div>
+<div class="panel" id="p-timer">
+<h4>Pomodoro · Focus</h4>
+<p style="font-size:34px;color:var(--gold);font-weight:750;line-height:1.2">24:59.87</p>
+<p>Hundredths included. Stopwatch laps, countdown, break reminders — all in the pill.</p>
+</div>
+</div>
+<div class="hud"><span>🔊 Volume</span><span class="bar"><i id="hudbar" style="width:64%"></i></span><b id="hudval">64%</b></div>
+</div></div>
+<p class="caption">Hover the island. Click the tabs — the real app works the same way, around your actual notch.</p>
+</div>
+</div></div>
+<div class="ticker"><div id="tick"></div></div>
 </header>
+
 <main>
-<section id="features" class="reveal">
-<h2>Everything, right where you already look</h2>
-<p class="lead">Hover to peek, click to open. NotchNova stays out of the way until you need it — then everything is one glance away.</p>
-<div class="grid">
-<div class="card"><div class="icon">🎵</div><h3>Music &amp; lyrics</h3><p>Spotify and Apple Music controls, artwork, scrubber and synced lyrics. Double-click artwork to jump to the source.</p></div>
-<div class="card"><div class="icon">📁</div><h3>File shelf</h3><p>Drag files into the notch, take them out anywhere. Screenshots land in the shelf automatically.</p></div>
-<div class="card"><div class="icon">📋</div><h3>Clipboard history</h3><p>Searchable clipboard with pins. Password-manager copies are skipped, and history never leaves your Mac.</p></div>
-<div class="card"><div class="icon">⏱</div><h3>Timer &amp; reminders</h3><p>Pomodoro, countdown, stopwatch with fractional seconds, to-dos, reminders and world clock.</p></div>
-<div class="card"><div class="icon">🧹</div><h3>Cleaner &amp; health</h3><p>Whole-Mac scan for deleted-app leftovers and junk, Trash-first with preview. CPU, RAM, battery and SSD health.</p></div>
-<div class="card"><div class="icon">🔍</div><h3>Search inside</h3><p>Spotlight-powered search inside your Mac, or search Google — plus a command palette on a shortcut.</p></div>
-<div class="card"><div class="icon">🪞</div><h3>Camera mirror</h3><p>Quick mirror check with reverse view and one-tap photo capture straight to the shelf.</p></div>
-<div class="card"><div class="icon">🔊</div><h3>Volume &amp; brightness HUD</h3><p>Beautiful eclipse HUD below the notch showing exactly what is changing, with percentage.</p></div>
-</div>
-</section>
+<section id="features"><div class="wrap">
+<h2 class="reveal">The big stuff first</h2>
+<p class="sub reveal">Fourteen features you will actually open every day. Everything else — and there is a lot of everything else — is listed line by line further down.</p>
+<div class="feat">
 
-<section id="install" class="reveal">
-<h2>Install in a minute</h2>
-<ol class="steps">
-<li><a href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download NotchNova.dmg</a> and open it.</li>
-<li>Drag <strong>NotchNova.app</strong> into <strong>Applications</strong>.</li>
-<li>Open NotchNova from Applications and allow the permissions you want — each one is explained in the app.</li>
-</ol>
-<div class="warn">
+<article class="card w7 reveal"><span class="tag">Dynamic Island</span>
+<h3>Hover, and the notch opens up</h3>
+<p>Rest your cursor on the notch and NotchNova <b>peeks</b> open. Click and it expands into a full island with tabs. Music, timers and alerts show as <b>live activities</b> in the pill; when nothing is happening it can hide completely. No notch on your display? It floats as a pill instead. Width, height, corner radius, glass, accent colour and hover behaviour are all adjustable — and the boxes inside <b>resize fluidly</b> with the island.</p>
+<div class="mini"><div class="rowline"><span>Hover action</span><b>Peek · Click · Nothing</b></div><div class="rowline"><span>Island size</span><b>480–1100 × 260–760 pt</b></div><div class="rowline"><span>Corner radius</span><b>0–80 pt, both sides equal</b></div></div>
+</article>
+
+<article class="card w5 reveal"><span class="tag">Music</span>
+<h3>Spotify &amp; Apple Music, with lyrics that move</h3>
+<p>Controls, artwork, scrubber and a visualiser without switching apps. <b>Synced lyrics</b> highlight line by line — click a line and the song jumps there. <b>Double-click the artwork</b> and you land straight on the track in Spotify, Apple Music or YouTube.</p>
+<p class="lyric" style="margin-top:14px">the previous line fades back<br><span class="now">this is the line playing now</span><br>the next one waits below</p>
+</article>
+
+<article class="card w5 reveal"><span class="tag">File Shelf</span>
+<h3>Drop it in the notch. Grab it later.</h3>
+<p>Drag files, links and text into the island while you switch apps and Spaces, then drag them back out anywhere. <b>New screenshots land on the shelf automatically.</b> Zip, unzip, AirDrop, share, copy path — and when you remove something, it stays removed after relaunch.</p>
+</article>
+
+<article class="card w7 reveal"><span class="tag">Deep Cleaner</span>
+<h3>It finds what deleted apps left behind</h3>
+<p>Most cleaners sweep obvious caches. NotchNova scans the whole Mac for <b>orphaned leftovers of apps you deleted months ago</b> — support data, containers, preferences, logs, launch agents — plus browser caches, Xcode DerivedData, node_modules, Homebrew, Docker build cache and old installers.</p>
+<p style="margin-top:10px">Every item is labelled <b>Safe, Caution or Manual</b> with its size. Anything that would slow your Mac down afterwards — active caches, indexes, running apps — is kept out of the Safe list. Cleaning goes to the <b>Trash, never permanent delete</b>, after a preview you control.</p>
+<div class="mini"><div class="rowline"><span>Deleted-app leftovers</span><b>Safe / Caution</b></div><div class="rowline"><span>Docker volumes, passwords, documents</span><b>never touched</b></div><div class="rowline"><span>After cleaning</span><b>recoverable from Trash</b></div></div>
+</article>
+
+<article class="card w4 reveal"><span class="tag">Clipboard</span>
+<h3>Everything you copied, searchable</h3>
+<p>History with <b>search and pins</b>, paste as plain text, tracking-parameter stripping for copied links, and password-manager copies are always skipped. Pause capture whenever you want.</p>
+</article>
+
+<article class="card w4 reveal"><span class="tag">Health</span>
+<h3>RAM, SSD and battery — honestly</h3>
+<p>Memory pressure, compressed memory, swap, top processes, SSD free and purgeable space, battery health percentage and cycle count. No fake “RAM cleaner” button — macOS manages RAM, NotchNova just shows you the truth and lets you quit heavy apps.</p>
+</article>
+
+<article class="card w4 reveal"><span class="tag">Search</span>
+<h3>Search inside your Mac, or Google</h3>
+<p>One box, two modes: <b>Search inside</b> uses Spotlight to find files across your Mac merged with shelf, clipboard and note matches. <b>Search on Google</b> does the obvious. Calculator, unit and currency conversion ride along.</p>
+</article>
+
+<article class="card w6 reveal"><span class="tag">Time</span>
+<h3>Pomodoro, countdown, stopwatch — to the hundredth</h3>
+<p>Focus sessions with breaks, countdowns, and a stopwatch that shows <b>hundredths of a second</b> with laps you can copy. Start is always visible, no scrolling. Apple Reminders, a to-do list, calendar next-event and a world clock sit next to it. Eye-break reminders every 20 minutes if you want them.</p>
+</article>
+
+<article class="card w6 reveal"><span class="tag">Notes &amp; Weather</span>
+<h3>Quick notes that actually save. Weather where you are.</h3>
+<p>Notes with an explicit <b>Save button and ⌘S</b>, word count and export to .txt. Weather uses your <b>exact location</b> when you allow it — the toggle only shows ON when permission is really granted — or a city you type yourself. No default city baked in.</p>
+</article>
+
+<article class="card w4 reveal"><span class="tag">Camera</span>
+<h3>Camera mirror before the call</h3>
+<p>Check yourself before joining, flip <b>mirror on or off</b>, switch cameras, capture a photo straight to the shelf. The session stops the moment you leave the tab.</p>
+</article>
+
+<article class="card w4 reveal"><span class="tag">Command Palette</span>
+<h3>⌃⌥K and everything is one search away</h3>
+<p>Press <b>Control-Option-K</b> anywhere to jump to any tab, tool or action by typing. App launcher row, Apple Shortcuts runner and keyboard shortcuts for the island itself included.</p>
+</article>
+
+<article class="card w4 reveal"><span class="tag">Windows &amp; HUD</span>
+<h3>Snap from the notch. Volume you can see.</h3>
+<p>Drag a window into the notch to snap it — halves, thirds, maximise — only when it truly reaches the notch, not from halfway across the screen. Volume and brightness get a <b>big HUD below the notch</b> with icon, label and percentage, instead of hiding inside the black bar.</p>
+</article>
+
+</div>
+</div></section>
+
+<section id="everything"><div class="wrap">
+<h2 class="reveal">Everything inside, line by line</h2>
+<p class="sub reveal">No “and much more!” hand-waving. This is the actual list, grouped the way it sits in the app. If it needs a permission, it asks when you first use it — and works fine if you say no.</p>
+<div class="every">
+
+<div class="group reveal"><h3>Island &amp; Home</h3><ul>
+<li>Hover Peek, click to open, or Nothing mode</li>
+<li>Hide pill when idle</li>
+<li>Live activities: music, timer, alerts, downloads</li>
+<li>Pin island open · swipe to switch tabs</li>
+<li>Home cards: clock, weather, calendar, battery</li>
+<li>App launcher row</li>
+<li>Floating pill on external / no-notch displays</li>
+<li>Menu-bar menu: Settings, Updates, Help, About</li>
+<li>Launch at login</li>
+<li>Desktop pet, a tiny original blob</li>
+</ul></div>
+
+<div class="group reveal"><h3>Music &amp; Audio</h3><ul>
+<li>Spotify &amp; Apple Music controls + scrubber</li>
+<li>Synced lyrics, click a line to seek</li>
+<li>Double-click artwork → open source track</li>
+<li>Copy title &amp; artist</li>
+<li>Visualiser styles + equalizer panel</li>
+<li>Audio output switcher</li>
+<li>Mic mute from the island</li>
+<li>Focus sounds: generated brown / pink noise</li>
+<li>Typing sounds, soft click toggle</li>
+<li>Volume &amp; brightness HUD below the notch</li>
+<li>Caps Lock HUD</li>
+</ul></div>
+
+<div class="group reveal"><h3>Files &amp; Shelf</h3><ul>
+<li>Drag-in shelf for files, links and text</li>
+<li>Screenshot watcher → auto-stage to shelf</li>
+<li>Download watcher + finished alerts</li>
+<li>Download progress for .download files</li>
+<li>Zip shelf files · safe unzip to Downloads</li>
+<li>AirDrop and Share from the shelf</li>
+<li>Copy path, Reveal in Finder</li>
+<li>Image converter: PNG / JPEG / HEIC</li>
+<li>Image compressor to a target size</li>
+<li>Video to GIF</li>
+<li>Merge PDFs</li>
+<li>Eject drives · disk space at a glance</li>
+</ul></div>
+
+<div class="group reveal"><h3>Clipboard &amp; Text</h3><ul>
+<li>Clipboard history with search and pins</li>
+<li>Paste as plain text · flatten formatting</li>
+<li>Clean links: tracking parameters stripped</li>
+<li>Password-manager copies always skipped</li>
+<li>Text snippets: save, click to copy</li>
+<li>Text actions: copy, search, translate, define</li>
+<li>Emoji picker with search and recents</li>
+<li>Dictation with the Speech framework</li>
+<li>Notes: Save, ⌘S, word count, export .txt</li>
+</ul></div>
+
+<div class="group reveal"><h3>Cleaner &amp; Health</h3><ul>
+<li>Deleted-app leftovers across Library folders</li>
+<li>Browser caches: Chrome, Safari, Firefox, Arc, Brave</li>
+<li>Updater caches and app logs, crash reports</li>
+<li>Xcode DerivedData, archives, simulators</li>
+<li>node_modules, npm / yarn / pnpm / bun caches</li>
+<li>Homebrew, CocoaPods, Gradle, Maven, pip, Go, Cargo</li>
+<li>Docker summary — volumes never touched</li>
+<li>Old installers, large old files, iOS backups</li>
+<li>Safe / Caution / Manual tiers, preview first</li>
+<li>Trash-first cleaning, copyable report</li>
+<li>App uninstaller helper with leftover hunt</li>
+<li>RAM pressure, swap, top memory processes</li>
+<li>SSD free + purgeable space, APFS snapshots</li>
+<li>Battery health %, cycle count, thermal state</li>
+<li>Low / full-charge battery alerts</li>
+<li>CPU and top processes · data usage</li>
+<li>Wi-Fi signal, band and link rate</li>
+<li>USB device list · Bluetooth device list</li>
+<li>Listening ports with confirmed kill</li>
+<li>Homebrew outdated list</li>
+</ul></div>
+
+<div class="group reveal"><h3>Focus &amp; Time</h3><ul>
+<li>Pomodoro with focus and break lengths</li>
+<li>Countdown timer · stopwatch with laps</li>
+<li>Hundredths-of-a-second precision</li>
+<li>Apple Reminders, complete from the island</li>
+<li>To-do list with auto-clear option</li>
+<li>Calendar next event</li>
+<li>World clock with pinned zones</li>
+<li>Activity rings: Move, Type, Focus goals</li>
+<li>Screen time today, local only</li>
+<li>20-20-20 eye-break reminders</li>
+<li>Keep Awake, timed or until you stop it</li>
+<li>Stock watchlist ticker</li>
+</ul></div>
+
+<div class="group reveal"><h3>Tools</h3><ul>
+<li>Command palette, Control-Option-K</li>
+<li>Search inside (Spotlight) + Search on Google</li>
+<li>Calculator in the search box</li>
+<li>Unit converter · currency converter</li>
+<li>Camera mirror, switch camera, capture photo</li>
+<li>Capture area + OCR text extraction</li>
+<li>OCR a clipboard image</li>
+<li>QR / barcode scanner from image or clipboard</li>
+<li>Eyedropper colour picker</li>
+<li>Screen recording with timer</li>
+<li>Teleprompter with auto-scroll</li>
+<li>Apple Shortcuts runner</li>
+<li>Keyboard cleaner overlay, Esc to exit</li>
+<li>Keystroke visualizer for recordings</li>
+<li>Cursor highlighter click ripple</li>
+<li>Reverse mouse scroll, trackpad stays natural</li>
+</ul></div>
+
+<div class="group reveal"><h3>Privacy &amp; Permissions</h3><ul>
+<li>Everything stored locally on your Mac</li>
+<li>No account, no telemetry, no cloud</li>
+<li>Permissions asked upfront, one tap each</li>
+<li>Live permission status, never fake ON</li>
+<li>Camera Guard: know when camera is in use</li>
+<li>Copy Diagnostics with zero personal data</li>
+<li>Clear all data, any time</li>
+<li>Update checker via GitHub Releases</li>
+</ul></div>
+
+<div class="group reveal"><h3>Customisation</h3><ul>
+<li>Island width, height, pill wing width</li>
+<li>Corner radius 0–80 pt</li>
+<li>Glass styles: clear to frosted</li>
+<li>Accent colours from the eclipse palette</li>
+<li>Hover delay and auto-collapse delay</li>
+<li>Default tab on open</li>
+<li>Custom alert sounds with preview</li>
+<li>Weather city or exact location</li>
+<li>Settings auto-hide when cursor leaves</li>
+</ul></div>
+
+</div>
+<p class="sub reveal" style="margin-top:26px">Honest limits: no Face Unlock (storing your password to type it is a security risk), no per-app volume, no AirPods battery percentage, no CPU temperature — macOS does not offer public APIs for those, so NotchNova does not fake them.</p>
+</div></section>
+
+<section id="native"><div class="wrap">
+<div class="feat">
+<article class="card w7 reveal"><span class="tag">2.73 MB. That is the whole app.</span>
+<h3>80+ tools, smaller than one screenshot</h3>
+<p>Most “small utilities” quietly ship an entire web browser. NotchNova does not. It is <b>native Swift and SwiftUI</b>, built on the frameworks already inside macOS — EventKit for calendar and reminders, Vision for OCR, CoreWLAN for Wi-Fi, the Speech framework for dictation. No Electron. No Chromium. No bundled runtime phoning home.</p>
+<p style="margin-top:10px">The binary is <b>stripped</b> before packaging, timers sleep when the island is closed, and scans run in the background only when you tap them. Heavy feature list, light footprint — the way a notch app should be.</p>
+</article>
+<article class="card w5 reveal"><span class="tag">For comparison</span>
+<div class="mini" style="margin-top:0">
+<div class="rowline"><span>NotchNova DMG</span><b>2.73 MB</b></div>
+<div class="rowline"><span>One iPhone photo</span><b>~3–5 MB</b></div>
+<div class="rowline"><span>A typical Electron app</span><b>150 MB+</b></div>
+<div class="rowline"><span>Accounts to create</span><b>none</b></div>
+<div class="rowline"><span>Trackers inside</span><b>none</b></div>
+</div>
+<p style="margin-top:14px">Download it on hotel Wi-Fi. It will still finish before your coffee does.</p>
+</article>
+</div>
+</div></section>
+
+<section id="story"><div class="wrap"><div class="story">
+<img class="reveal" src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova eclipse logo">
+<div class="reveal">
+<h2>Built by one student, in two days of not sleeping properly</h2>
+<p>NotchNova is made by <b>Naveen Kumar</b>, a B.Tech CSE student who kept looking at the notch on his MacBook Air and thinking it should earn its place. So he built the island he wanted: his music, his files, his clipboard, his cleaner — then kept adding tools until it crossed eighty.</p>
+<p>It is <b>free</b>, and it is <b>not notarized by Apple yet</b>, because the Apple Developer membership costs $99 a year and that money does not exist yet. The first thing any support goes towards is exactly that, so one day the app opens with zero warnings.</p>
+<p>Until then: download it, try it, and if something breaks, <b>Help us to improve</b> — message <a href="mailto:naveen93699@gmail.com">naveen93699@gmail.com</a> or <a href="mailto:itsnaveendwivedi@gmail.com">itsnaveendwivedi@gmail.com</a>, or follow <a href="https://www.instagram.com/notch.nova/">@notch.nova</a> on Instagram.</p>
+</div>
+</div></div></section>
+
+<section id="install"><div class="wrap">
+<h2 class="reveal">Install in a minute</h2>
+<p class="sub reveal">Requires macOS 14 or later on Apple Silicon (M1 or newer).</p>
+<div class="steps">
+<div class="step reveal"><h3>Download the DMG</h3><p>Grab <b>NotchNova.dmg</b> (2.73 MB) from the button above or the GitHub release.</p></div>
+<div class="step reveal"><h3>Drag into Applications</h3><p>Open the DMG and drag <b>NotchNova.app</b> onto the Applications folder in the same window.</p></div>
+<div class="step reveal"><h3>Open it, allow once</h3><p>Launch from Applications. If macOS blocks it, follow the box below — one time only.</p></div>
+</div>
+<div class="warn reveal">
 <h3>⚠️ If NotchNova does not open</h3>
-<p>NotchNova is built by a student and is not notarized by Apple yet, so macOS may block the first launch. This is expected.</p>
-<ol class="steps">
-<li>Open <strong>Applications</strong> and double-click <strong>NotchNova</strong> once.</li>
-<li>If macOS shows a warning, click <strong>Done</strong> or close it. Do not move the app to Trash.</li>
-<li>Open <strong>System Settings → Privacy &amp; Security</strong> and scroll to <strong>Security</strong>.</li>
-<li>Next to “NotchNova was blocked”, click <strong>Open Anyway</strong>.</li>
-<li>Enter your Mac password or use Touch ID if asked, then click <strong>Open</strong>.</li>
+<p style="color:var(--muted);margin-top:0">NotchNova is not notarized by Apple yet, so macOS may block the first launch. This is expected.</p>
+<ol>
+<li>Drag <b>NotchNova.app</b> into <b>Applications</b>.</li>
+<li>Open <b>Applications</b> and double-click <b>NotchNova</b> once.</li>
+<li>If macOS shows a warning, click <b>Done</b> or close it. Do not move the app to Trash.</li>
+<li>Open <b>System Settings → Privacy &amp; Security</b>.</li>
+<li>Scroll down to the <b>Security</b> section.</li>
+<li>Next to “NotchNova was blocked”, click <b>Open Anyway</b>.</li>
+<li>Enter your Mac password or use Touch ID if asked, then click <b>Open</b>.</li>
+<li>NotchNova opens normally after this one-time step.</li>
 </ol>
-<p>Only continue if you trust this project. Do <strong>not</strong> disable Gatekeeper and do not run Terminal commands to remove quarantine. If <strong>Open Anyway</strong> is not visible, open NotchNova from Applications once more, then return to Privacy &amp; Security.</p>
+<p style="color:var(--muted)">Only continue if you trust this project. Do <b>not</b> disable Gatekeeper and do not run Terminal commands to remove quarantine. If <b>Open Anyway</b> is not visible, open NotchNova from Applications once more, then return to Privacy &amp; Security.</p>
+<p style="color:var(--muted);margin-bottom:0">Verify your download — SHA-256: <code style="word-break:break-all">442a2a659465763d0fa4438f73273948f13c1c16fdd7c1e9b1855f69159b7eeb</code></p>
 </div>
-</section>
+</div></section>
 
-<section>
-<h2>Private by design</h2>
-<p class="lead">Clipboard history, notes, shelf items and settings stay on your Mac. No account, no telemetry, no cloud. Network calls happen only for the services you use — weather, lyrics — and the GitHub update checker, which you can turn off.</p>
-</section>
+<section id="faq"><div class="wrap">
+<h2 class="reveal">Questions people actually ask</h2>
+<p class="sub reveal"></p>
+<details class="reveal"><summary>Is it really free?</summary><p>Yes. v0.1 is completely free. A small premium tier may come later for advanced tools, but the island, music, shelf, clipboard and timer stay free.</p></details>
+<details class="reveal"><summary>Why does macOS block it the first time?</summary><p>Apple notarization needs a paid Developer account ($99/year). NotchNova is student-built and not there yet, so macOS asks once. The steps above take twenty seconds, and you should never disable Gatekeeper for any app.</p></details>
+<details class="reveal"><summary>Does it send my clipboard or files anywhere?</summary><p>No. Clipboard history, notes, shelf items and settings stay on your Mac. There is no account and no analytics. Network is used only by features you open — weather, lyrics, stocks, search — and the GitHub update checker, which you can turn off.</p></details>
+<details class="reveal"><summary>Will the cleaner delete something important?</summary><p>It previews everything first, labels Safe / Caution / Manual, keeps active caches out of the Safe list so your Mac does not slow down after, and moves things to the Trash instead of deleting permanently. Docker volumes, passwords and documents are never touched.</p></details>
+<details class="reveal"><summary>My Mac has no notch. Does it still work?</summary><p>Yes — on external monitors and notch-less Macs it floats as a pill at the top of the screen.</p></details>
+<details class="reveal"><summary>How do updates work?</summary><p>NotchNova checks GitHub Releases (daily by default, can be turned off) and tells you when a newer version exists. Download the new DMG and replace the app — your settings and data stay.</p></details>
+</div></section>
 
-<section>
-<h2>Built by a student. Help it go official.</h2>
-<p class="lead">NotchNova is built by Naveen Kumar, a B.Tech student. The first goal is an Apple Developer account so the app can be signed and notarized — then it will open directly, with no warning. Downloading, sharing and giving feedback genuinely helps.</p>
-<p><a href="https://www.instagram.com/notch.nova/">Instagram @notch.nova</a> · <a href="https://github.com/naveenn8/notchnova">GitHub</a></p>
-<h3>Help us to improve</h3>
-<p>Message me directly to help improve NotchNova:<br>
-<a href="mailto:naveen93699@gmail.com">naveen93699@gmail.com</a> · <a href="mailto:itsnaveendwivedi@gmail.com">itsnaveendwivedi@gmail.com</a></p>
-</section>
-
-<section id="faq" class="reveal">
-<h2>FAQ</h2>
-<details><summary>Is NotchNova free?</summary><p>Yes — v0.1 is completely free to download and use.</p></details>
-<details><summary>Which Macs does it support?</summary><p>Apple Silicon Macs running macOS 14 or later. It is designed for MacBooks with a notch.</p></details>
-<details><summary>Why does macOS block it the first time?</summary><p>The app is not notarized by Apple yet because that needs a paid Apple Developer account. Follow the Open Anyway steps above — it is a one-time step.</p></details>
-<details><summary>Does it collect my data?</summary><p>No. Everything stays local on your Mac. There is no account, analytics or tracking.</p></details>
-<details><summary>How do updates work?</summary><p>NotchNova checks GitHub Releases for new versions and links you to the download. It never installs anything by itself.</p></details>
-</section>
+<div class="final wrap reveal">
+<img src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova logo">
+<h2>Give your notch a job.</h2>
+<p class="sub" style="margin:0 auto 26px">Free, local, and heavier than it looks — in the good way.</p>
+<a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">⬇ Download NotchNova.dmg</a>
+</div>
 </main>
-<footer>
-<p><strong>NotchNova</strong> · Built by Naveen Kumar</p>
-<p><a href="https://github.com/naveenn8/notchnova">GitHub</a> · <a href="https://www.instagram.com/notch.nova/">Instagram</a> · <a href="https://github.com/naveenn8/notchnova/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/naveenn8/notchnova/blob/main/TERMS.md">Terms</a></p>
-</footer>
+
+<footer><div class="wrap">
+<div><b style="color:var(--pearl)">NotchNova</b> · Built by Naveen Kumar<br>Help us to improve: <a href="mailto:naveen93699@gmail.com">naveen93699@gmail.com</a></div>
+<div><a href="https://github.com/naveenn8/notchnova">GitHub</a> · <a href="https://github.com/naveenn8/notchnova/releases/tag/v0.1">Release v0.1</a> · <a href="https://www.instagram.com/notch.nova/">Instagram</a> · <a href="https://github.com/naveenn8/notchnova/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/naveenn8/notchnova/blob/main/TERMS.md">Terms</a></div>
+</div></footer>
+
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// feature ticker
+var feats=["Synced lyrics","File shelf","Screenshot to shelf","Clipboard search & pins","Deleted-app leftovers","Deep cleaner","Search inside your Mac","Pomodoro","Stopwatch hundredths","Apple Reminders","Camera mirror","Exact-location weather","Command palette ⌃⌥K","Window snapping","Volume HUD","OCR","QR scanner","Teleprompter","Keep Awake","World clock","Stock ticker","Emoji picker","Dictation","Notes with Save"];
+var tick=feats.map(function(f){return "<b>✦</b> "+f}).join("&nbsp;&nbsp;&nbsp;");
+document.getElementById("tick").innerHTML=tick+"&nbsp;&nbsp;&nbsp;"+tick;
+// island tabs auto-cycle + click
+var tabs=[].slice.call(document.querySelectorAll(".tabs button")),idx=0,timer;
+function show(i){idx=i;tabs.forEach(function(t,j){t.classList.toggle("on",j===i);document.getElementById("p-"+t.dataset.p).classList.toggle("on",j===i)})}
+function cycle(){timer=setInterval(function(){show((idx+1)%tabs.length)},3200)}
+tabs.forEach(function(t,i){t.addEventListener("click",function(){clearInterval(timer);show(i);cycle()})});
+cycle();
+// HUD value drift
+var hv=64;setInterval(function(){hv=52+Math.round(Math.random()*38);document.getElementById("hudbar").style.width=hv+"%";document.getElementById("hudval").textContent=hv+"%"},5000);
+// counters + reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+document.querySelectorAll("[data-count]").forEach(function(el){var end=+el.dataset.count,n=0;var iv=setInterval(function(){n+=Math.ceil(end/28);if(n>=end){n=end;clearInterval(iv)}el.textContent=n+(end===80?"+":"")},36)});
 </script>
 </body>
 </html>
