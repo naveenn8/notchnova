@@ -1,117 +1,606 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NotchNova: make your MacBook notch useful</title>
-<meta name="description" content="A free app that puts music, a file shelf and clipboard history in your MacBook notch. macOS 14+ on Apple Silicon."><link rel="canonical" href="https://notchnova.pages.dev/">
-<meta property="og:type" content="website"><meta property="og:title" content="NotchNova: make your MacBook notch useful"><meta property="og:description" content="A free app that puts music, a file shelf and clipboard history in your MacBook notch. macOS 14+ on Apple Silicon."><meta property="og:url" content="https://notchnova.pages.dev/"><meta property="og:image" content="https://notchnova.pages.dev/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://notchnova.pages.dev/og.png">
+<title>NotchNova — Make your MacBook notch useful</title>
+<meta name="description" content="NotchNova puts 80+ tools in your MacBook notch: a deep cleaner and Mac health, music with lyrics, a file shelf and clipboard history. Free for macOS 14+ on Apple Silicon.">
+<link rel="canonical" href="https://notchnova.pages.dev/">
+<meta property="og:type" content="website"><meta property="og:title" content="NotchNova — Make your MacBook notch useful">
+<meta property="og:description" content="80+ tools in your MacBook notch. Deep cleaner and health, music, shelf and clipboard. Free, 2.73 MB.">
+<meta property="og:url" content="https://notchnova.pages.dev/"><meta property="og:image" content="https://notchnova.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://notchnova.pages.dev/og.png">
 <link rel="icon" href="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
 <style>
-:root{--bg:#0b0c0e;--card:#121216;--line:rgba(199,153,128,.18);--copper:#c79980;--gold:#ecbf90;--pearl:#f5ede4;--muted:#b3a99c}
+:root{--bg:#0B0C0E;--panel:#121216;--slate:#262931;--rim:#404752;--taupe:#735D5A;--copper:#C79980;--sun:#D9A37A;--gold:#ECBF90;--pearl:#F7EFE3;--muted:#B8AB9B;--line:rgba(199,153,128,.18);--line2:rgba(236,191,144,.32)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--pearl);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;overflow-x:hidden}
-a{color:var(--gold)}.wrap{max-width:1080px;margin:auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:9;background:rgba(11,12,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:10px}
-.brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--pearl);text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
-.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;padding:14px 28px;border-radius:14px;background:linear-gradient(120deg,var(--copper),var(--gold));color:#1a120b;text-decoration:none}
-.btn.small{padding:8px 16px;font-size:14px;border-radius:10px}.btn.ghost{background:none;color:var(--gold);border:1px solid var(--line)}
-header{text-align:center;padding:64px 0 24px;background:radial-gradient(700px 380px at 50% 0,rgba(217,163,122,.16),transparent 70%)}
-h1{font-size:clamp(38px,6.4vw,70px);line-height:1.05;letter-spacing:-.03em;margin:0 auto 16px;max-width:14ch}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
-.lede{color:var(--muted);font-size:19px;margin:0 auto 28px;max-width:34em}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.phone{display:none}
-.meta{font-size:14px;color:var(--muted);margin:16px 0 0}.meta+.meta{margin-top:4px}
-.screen{container-type:inline-size;position:relative;text-align:left;border:1px solid #383d47;border-radius:22px;padding:0 3% 36px;background:radial-gradient(90% 80% at 50% 0,#4a3429,#17181d 75%);box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden}
-.hero-demo{max-width:860px;margin:44px auto 0;padding-bottom:64px}
-.island{position:relative;margin:auto;max-width:680px;background:#0a0a0d;border:1px solid rgba(236,191,144,.22);border-top:0;border-radius:0 0 34px 34px;transition:max-width .5s cubic-bezier(.2,.9,.25,1.1)}
-.notch{width:130px;height:24px;background:#000;border-radius:0 0 14px 14px;margin:auto}
-.body{height:232px;padding:8px 26px;overflow:hidden;transition:height .5s,opacity .3s}
-.panel{display:none;animation:in .35s ease}.panel.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.closed .island{max-width:200px;border-radius:0 0 18px 18px}.closed .body,.closed .dock{height:0;opacity:0;padding-block:0;border:0;overflow:hidden}
-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dock{display:flex;align-items:center;justify-content:space-around;padding:8px 14px 12px;border-top:1px solid var(--line);background:#14151a;border-radius:0 0 33px 33px}
-.mark{font-style:normal;font-weight:800;color:var(--gold);border:2px solid var(--copper);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
-.tab{display:flex;flex-direction:column;align-items:center;background:none;border:0;color:var(--muted);font-family:inherit;font-weight:600;font-size:11px;line-height:1.6;padding:0}
-button.tab{cursor:pointer}.tab b{padding:4px 12px 0;border:1px solid transparent;border-radius:50%}.tab.on{color:var(--pearl)}.tab.on b{border-color:var(--copper);color:var(--gold)}
-.time{font-size:38px;font-weight:700;color:var(--gold);line-height:1.2}.time em{font-size:24px;font-style:normal}
-.sub{color:var(--muted);font-size:13px}
-.stats,.files{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
-.stat,.file,.item,.search{background:#17181e;border-radius:14px}.stat{padding:22px 12px}.stat b{display:block;font-size:19px}.stat small,.item small,.ring small{color:var(--muted);font-size:12px}
-.files{grid-template-columns:repeat(3,1fr);margin-top:14px}.file{padding:18px;text-align:center;font-size:13px}.file i{display:block;font-style:normal;font-weight:800;color:var(--gold);margin-bottom:8px}
-.chips{display:flex;gap:8px;margin-top:16px}.chips span{padding:5px 14px;border-radius:99px;background:#1d1e25;font-size:13px}.chips .sel{background:var(--copper);color:#1a120b}.center{justify-content:center;margin:0}
-.search{padding:10px 14px;color:var(--muted);font-size:13px;margin-bottom:10px}
-.item{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;margin-bottom:8px;font-size:14px}.item span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.item small{white-space:nowrap}
-.music{display:flex;gap:22px;align-items:center;height:210px}.art{width:150px;height:150px;border-radius:18px;flex:none;background:radial-gradient(circle at 50% 62%,#ffd9a8 0 17%,transparent 18%),linear-gradient(#2b2350,#c0655a 62%,#1b1420 63%)}
-.track{flex:1;min-width:0}.track h4{margin:0;font-size:22px}.seek{height:5px;background:#2c2e37;border-radius:9px;margin:20px 0}.seek i{display:block;height:100%;width:62%;background:var(--gold);border-radius:9px}
-.ctl{display:flex;gap:30px;justify-content:center;align-items:center}.ctl b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--copper);color:#1a120b}
-.eq{display:flex;gap:4px;align-items:flex-end;height:40px}.eq i{width:4px;height:100%;background:var(--gold);border-radius:3px;transform-origin:bottom;animation:eq .7s ease-in-out infinite alternate}.eq i:nth-child(2n){animation-delay:-.4s}.eq i:nth-child(3n){animation-delay:-.2s}@keyframes eq{from{transform:scaleY(.2)}}
-.ring{width:172px;height:172px;margin:14px auto 0;border-radius:50%;border:8px solid #24262e;border-top-color:var(--gold);display:grid;place-content:center;text-align:center}.ring b{font-size:36px}
-@container (max-width:560px){.body{padding-inline:14px}.tab{font-size:9px}.tab b{padding-inline:6px}.mark{display:none}.dock{padding-inline:4px}.stats{grid-template-columns:repeat(2,1fr);margin-top:10px}.stat{padding:5px 10px}.stat b{font-size:16px;line-height:1.3}.stat small{display:block;line-height:1.3}.time{font-size:30px}.art{width:84px;height:84px}.music{gap:14px}.eq{display:none}.ctl{gap:16px}.files{gap:6px}.file{padding:14px 4px;min-width:0;font-size:11px}.files{grid-template-columns:repeat(3,minmax(0,1fr))}.chips span{padding-inline:10px;font-size:12px}}
-.pause{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:10px;font-size:13px}
-.feature{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding:56px 0}.flip .copy{order:2}.feature p{color:var(--muted);margin:0 0 10px;font-size:18px}.feature .note{font-size:14px;color:var(--gold)}
-.block{padding:56px 0 0}.grid,.groups,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-.card,.group,.step,details.q,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.card h3,.step h3,.group h3{margin:0 0 4px;font-size:16px}.card p,.step p{margin:0;color:var(--muted);font-size:14.5px}
-.group ul{margin:0;padding-left:18px;color:#ddd3c6;font-size:14px}summary{cursor:pointer;font-weight:700}.all{margin-top:14px}
-details.q{margin-top:10px}details.q p{color:var(--muted);margin:10px 0 0}
-.box{margin-top:14px}code{word-break:break-all;font-size:12px}
-.end{text-align:center;padding:80px 0 20px}footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0;color:var(--muted);font-size:14px}
-@media(max-width:820px){.feature{grid-template-columns:1fr;gap:24px;padding:36px 0}.flip .copy{order:0}.grid,.groups,.steps{grid-template-columns:1fr}header{padding-top:40px}}
-@media(pointer:coarse),(max-width:600px){.phone{display:inline-block}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
-<nav><div class="wrap"><a class="brand" href="#"><img src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="">NotchNova</a><a class="btn small" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download</a></div></nav>
-<header><div class="wrap"><h1>Make your MacBook notch useful</h1><p class="lede">Music, files and clipboard history, right where the notch is. Hover to peek, click to open.</p><div class="cta"><a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download free</a><button type="button" class="btn ghost phone">Copy link for your Mac</button></div>
-<p class="meta">80+ tools · Free · macOS 14+ · Apple Silicon · 2.73 MB</p><p class="meta">Not notarized by Apple yet. <a href="#install">See how to open it</a></p>
-<div class="hero-demo"><div class="screen " id="demo"><div class="island"><div class="notch"></div><div class="body"><div class="panel on" data-n="Home"><div class="time">9:41 <em>PM</em></div><div class="sub">Saturday, 26 December</div><div class="stats"><div class="stat"><b>80%</b><small>Battery</small></div><div class="stat"><b>10.6 GB</b><small>of 16 GB RAM</small></div><div class="stat"><b>Cool</b><small>Thermal state</small></div><div class="stat"><b>17%</b><small>CPU</small></div></div></div><div class="panel" data-n="Music"><div class="music"><div class="art"></div><div class="track"><h4>Evening Drive</h4><div class="sub">Demo track</div><div class="seek"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z"/></svg></div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="panel" data-n="Shelf"><div class="sub">Drag files, links or text onto the notch</div><div class="files"><div class="file"><i>PNG</i><span>Screenshot</span></div><div class="file"><i>PDF</i><span>Notes</span></div><div class="file"><i>ZIP</i><span>Project</span></div></div><div class="chips"><span>AirDrop</span><span>Zip</span><span>Share</span></div></div><div class="panel" data-n="Clipboard"><div class="search">Search clipboard</div><div class="item"><span>Meeting at 4 PM, Room 12</span><small>Pinned</small></div><div class="item"><span>github.com/naveenn8/notchnova</span><small>Link</small></div><div class="item"><span>The quick brown fox</span><small>19 characters</small></div></div><div class="panel" data-n="Timer"><div class="chips center"><span class="sel">Pomodoro</span><span>Timer</span><span>Stopwatch</span></div><div class="ring"><b>25:00</b><small>Focus session</small></div></div><div class="panel" data-n="Notes"><div class="sub">Quick note, saved on this Mac</div><div class="search" style="height:170px;margin-top:10px">Jot it here, close the island, it stays.</div></div></div><div class="dock"><i class="mark">N</i><button type="button" class="tab on" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</button><button type="button" class="tab" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</button><button type="button" class="tab" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</button><button type="button" class="tab" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</button><button type="button" class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</button><button type="button" class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</button></div></div></div><button type="button" class="pause" id="pause">Pause preview</button><div class="meta">Interface preview with sample data. Click a tab to try it.</div></div></div></header>
-<main><div class="wrap">
-<section class="feature"><div class="copy"><h2>Cleaner &amp; Health</h2><p>Finds leftovers from deleted apps, caches and old installers across your Mac.</p><p class="note">Preview before anything is removed. Everything goes to Trash first, so it can be restored.</p><p>RAM, SSD space and battery health, checked from the same panel.</p></div><div role="img" aria-label="Cleaner and health panel preview with sample data"><div class="screen"><div class="island"><div class="notch"></div><div class="body"><div class="panel on"><div class="sub">Cleaner · sample data</div><div class="item" style="margin-top:10px"><span>Deleted-app leftovers</span><small>Safe</small></div><div class="item"><span>Browser caches</span><small>Safe</small></div><div class="item"><span>Old installers</span><small>Caution</small></div><div class="stats" style="margin-top:12px"><div class="stat"><b>10.6 GB</b><small>RAM used</small></div><div class="stat"><b>118 GB</b><small>SSD free</small></div><div class="stat"><b>Normal</b><small>Battery</small></div><div class="stat"><b>Trash-first</b><small>Preview</small></div></div></div></div><div class="dock"><i class="mark">N</i><span class="tab" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</span><span class="tab" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</span><span class="tab" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</span><span class="tab" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</span><span class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</span><span class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</span></div></div></div><div class="meta">Interface preview with sample data.</div></div></section>
-<section class="feature"><div class="copy"><h2>Your music, one hover away</h2><p>Play, pause and skip without opening another window.</p><p class="note">Works with Spotify and Apple Music, with synced lyrics.</p></div><div role="img" aria-label="Music panel preview"><div class="screen "><div class="island"><div class="notch"></div><div class="body"><div class="panel on"><div class="music"><div class="art"></div><div class="track"><h4>Evening Drive</h4><div class="sub">Demo track</div><div class="seek"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z"/></svg></div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div></div><div class="dock"><i class="mark">N</i><span class="tab" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</span><span class="tab on" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</span><span class="tab" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</span><span class="tab" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</span><span class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</span><span class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</span></div></div></div></div></section>
-<section class="feature flip"><div class="copy"><h2>Park files in the notch</h2><p>Drop a file up top, switch apps, then drag it out where you need it.</p><p class="note">AirDrop, zip and share from the same place.</p></div><div role="img" aria-label="Shelf panel preview"><div class="screen "><div class="island"><div class="notch"></div><div class="body"><div class="panel on"><div class="sub">Drag files, links or text onto the notch</div><div class="files"><div class="file"><i>PNG</i><span>Screenshot</span></div><div class="file"><i>PDF</i><span>Notes</span></div><div class="file"><i>ZIP</i><span>Project</span></div></div><div class="chips"><span>AirDrop</span><span>Zip</span><span>Share</span></div></div></div><div class="dock"><i class="mark">N</i><span class="tab" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</span><span class="tab" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</span><span class="tab on" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</span><span class="tab" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</span><span class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</span><span class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</span></div></div></div></div></section>
-<section class="feature"><div class="copy"><h2>Find what you copied earlier</h2><p>Search your clipboard history and pin what you use often.</p><p class="note">Copies from password managers are not captured.</p></div><div role="img" aria-label="Clipboard panel preview"><div class="screen "><div class="island"><div class="notch"></div><div class="body"><div class="panel on"><div class="search">Search clipboard</div><div class="item"><span>Meeting at 4 PM, Room 12</span><small>Pinned</small></div><div class="item"><span>github.com/naveenn8/notchnova</span><small>Link</small></div><div class="item"><span>The quick brown fox</span><small>19 characters</small></div></div></div><div class="dock"><i class="mark">N</i><span class="tab" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</span><span class="tab" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</span><span class="tab" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</span><span class="tab on" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</span><span class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</span><span class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</span></div></div></div></div></section>
-<section class="block"><h2>Also inside</h2><div class="grid"><div class="card"><h3>Timers</h3><p>Pomodoro, countdown and stopwatch with laps.</p></div><div class="card"><h3>Search inside</h3><p>Search files on your Mac, or switch to Google.</p></div><div class="card"><h3>Notes</h3><p>Quick notes with Save, kept on this Mac.</p></div><div class="card"><h3>Command palette</h3><p>Press Control, Option and K for quick actions.</p></div><div class="card"><h3>OCR and QR</h3><p>Grab text or scan codes on your Mac.</p></div><div class="card"><h3>Window snap</h3><p>Arrange windows from the keyboard.</p></div></div>
-<details class="box all"><summary>See all features</summary><div class="groups">
-<div class="group"><h3>Island &amp; Home</h3><ul>
-<li>Peek, Click and Nothing modes</li><li>Hide when idle</li><li>Live activities</li><li>Pin island open</li><li>Home cards</li><li>App launcher</li><li>Floating pill</li><li>Launch at login</li><li>Menu-bar menu</li>
-</ul></div>
-<div class="group"><h3>Music &amp; Audio</h3><ul>
-<li>Playback controls</li><li>Synced lyrics</li><li>Open source track</li><li>Visualiser</li><li>Output switcher</li><li>Mic mute</li><li>Focus sounds</li><li>Caps Lock HUD</li>
-</ul></div>
-<div class="group"><h3>Files &amp; Shelf</h3><ul>
-<li>Screenshot to Shelf</li><li>Download alerts</li><li>Zip and unzip</li><li>AirDrop and Share</li><li>Copy path</li><li>Image converter</li><li>Image compressor</li><li>Video to GIF</li><li>Merge PDFs</li><li>Eject drives</li>
-</ul></div>
-<div class="group"><h3>Clipboard &amp; Text</h3><ul>
-<li>Clipboard search</li><li>Pinned items</li><li>Plain-text paste</li><li>Clean links</li><li>Text snippets</li><li>Emoji picker</li><li>Dictation</li><li>Notes export</li>
-</ul></div>
-<div class="group"><h3>Cleaner &amp; Health</h3><ul>
-<li>Deleted-app leftovers</li><li>Browser caches</li><li>Xcode data</li><li>Developer caches</li><li>Old installers</li><li>Large old files</li><li>App uninstaller</li><li>RAM and swap</li><li>SSD space</li><li>Battery health</li><li>Wi-Fi and Bluetooth</li><li>Listening ports</li>
-</ul></div>
-<div class="group"><h3>Focus &amp; Time</h3><ul>
-<li>Pomodoro</li><li>Countdown</li><li>Stopwatch laps</li><li>Reminders</li><li>To-dos</li><li>Calendar</li><li>World clock</li><li>Screen time</li><li>Eye-break reminders</li><li>Keep Awake</li><li>Stock watchlist</li>
-</ul></div>
-<div class="group"><h3>Tools</h3><ul>
-<li>Calculator</li><li>Unit converter</li><li>Currency converter</li><li>OCR</li><li>QR scanner</li><li>Colour picker</li><li>Screen recording</li><li>Teleprompter</li><li>Shortcuts runner</li><li>Keyboard cleaner</li><li>Keystroke visualiser</li><li>Cursor highlighter</li>
-</ul></div>
-<div class="group"><h3>Privacy</h3><ul>
-<li>Local storage</li><li>No account</li><li>No telemetry</li><li>Permission status</li><li>Camera Guard</li><li>Copy Diagnostics</li><li>Clear all data</li><li>Update checker</li>
-</ul></div>
-<div class="group"><h3>Customisation</h3><ul>
-<li>Island width and height</li><li>Corner radius</li><li>Glass styles</li><li>Accent colours</li><li>Hover delay</li><li>Default tab</li><li>Alert sounds</li><li>Weather location</li>
-</ul></div>
-</details></section>
-<section class="block" id="privacy"><h2>Your data stays on your Mac</h2><div class="box">No account, analytics or tracking. Some features do go online: weather, lyrics, stocks, search and translate, and the update check. The automatic update check runs once a day and you can turn it off. <a href="https://github.com/naveenn8/notchnova/blob/main/PRIVACY.md">Read the privacy policy</a></div></section>
-<section class="block" id="install"><h2>Install in three steps</h2><div class="steps"><div class="step"><h3>1. Open the file</h3><p>Download and open NotchNova.dmg.</p></div><div class="step"><h3>2. Move the app</h3><p>Drag NotchNova into Applications.</p></div><div class="step"><h3>3. Allow it once</h3><p>Open it and close the warning. Go to System Settings, then Privacy &amp; Security, and click Open Anyway.</p></div></div>
-<div class="box">Do not disable Gatekeeper.<br>SHA-256: <code>442a2a659465763d0fa4438f73273948f13c1c16fdd7c1e9b1855f69159b7eeb</code></div></section>
-<section class="block"><h2>Questions</h2><details class="q"><summary>Is it free?</summary><p>Yes, v0.1 is free. A small one-time premium unlock (₹200) may come later for extra features. The free version stays free.</p></details><details class="q"><summary>Will it run on my Mac?</summary><p>You need macOS 14 or later on Apple Silicon.</p></details><details class="q"><summary>What if my screen has no notch?</summary><p>NotchNova shows a floating pill instead.</p></details><details class="q"><summary>Why does macOS block it?</summary><p>It is not notarized by Apple yet. Only continue if you trust this project.</p></details><details class="q"><summary>Is it open source?</summary><p>No. It is free to use, but the source code is private.</p></details></section>
-<section class="end"><h2>Give your notch a job</h2><p class="meta">Free for macOS 14+ on Apple Silicon</p><br><div class="cta"><a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download free</a><button type="button" class="btn ghost phone">Copy link for your Mac</button></div></section>
-</div></main>
-<footer><div class="wrap">NotchNova v0.1 · Built by Naveen Kumar<br><a href="mailto:naveen93699@gmail.com">naveen93699@gmail.com</a> · <a href="mailto:itsnaveendwivedi@gmail.com">itsnaveendwivedi@gmail.com</a><br><a href="https://www.instagram.com/notch.nova/">Instagram</a> · <a href="https://github.com/naveenn8/notchnova">GitHub</a></div></footer>
+body{margin:0;background:var(--bg);color:var(--pearl);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--copper);color:#1A120B}
+a{color:var(--gold)}img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.04;margin:0}
+h2{font-size:clamp(34px,4.6vw,58px);font-weight:800}
+h2 .grad,h1 .grad{background:linear-gradient(100deg,var(--copper),var(--gold) 55%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.lede{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:9px;border:0;cursor:pointer;font:inherit;font-weight:750;font-size:16px;padding:15px 30px;border-radius:999px;background:linear-gradient(115deg,var(--sun),var(--gold));color:#1A120B;text-decoration:none;box-shadow:0 12px 34px rgba(217,163,122,.28),inset 0 1px 0 rgba(247,239,227,.65);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(217,163,122,.4),inset 0 1px 0 rgba(247,239,227,.65)}
+.btn.ghost{background:rgba(18,18,22,.6);color:var(--pearl);border:1px solid var(--line2);box-shadow:none;backdrop-filter:blur(8px)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.small{padding:9px 20px;font-size:14px}
+.phone{display:none}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.78);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;font-size:18px;color:var(--pearl);text-decoration:none;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px var(--line2),0 6px 18px rgba(0,0,0,.5)}
+.brand small{display:block;font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--copper);text-transform:uppercase}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:600;transition:color .2s}
+.navlinks a:hover{color:var(--gold)}
+/* hero */
+header{position:relative;padding:84px 0 30px;overflow:hidden}
+.ambient{position:absolute;inset:0;pointer-events:none}
+.ambient::before{content:"";position:absolute;width:900px;height:900px;left:50%;top:-560px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,163,122,.22),rgba(115,93,90,.08) 45%,transparent 68%);animation:breathe 9s ease-in-out infinite}
+.ambient::after{content:"";position:absolute;width:560px;height:560px;right:-220px;top:180px;border-radius:50%;background:radial-gradient(circle,rgba(199,153,128,.13),transparent 65%)}
+@keyframes breathe{0%,100%{opacity:.75;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.07)}}
+.eclipse{position:absolute;left:50%;top:-330px;width:640px;height:640px;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(236,191,144,.14);pointer-events:none}
+.eclipse::before{content:"";position:absolute;inset:70px;border-radius:50%;border:1px solid rgba(236,191,144,.09)}
+.eclipse::after{content:"";position:absolute;inset:150px;border-radius:50%;border:1px dashed rgba(199,153,128,.12);animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero{position:relative;text-align:center}
+.pill{display:inline-flex;gap:9px;align-items:center;padding:7px 16px;border:1px solid var(--line2);border-radius:999px;background:rgba(18,18,22,.65);font-size:13px;font-weight:650;color:var(--muted)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2.2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(44px,7.4vw,88px);font-weight:850;max-width:13ch;margin:26px auto 20px}
+.hero .lede{margin:0 auto}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.meta{margin-top:18px;color:var(--muted);font-size:14px;font-weight:600;letter-spacing:.01em}
+.meta b{color:var(--pearl)}
+.notice{margin-top:8px;font-size:13.5px;color:var(--taupe);color:#A68B84}
+.notice a{color:var(--copper)}
+/* mac frame + island */
+.stage{position:relative;max-width:920px;margin:56px auto 0;perspective:1400px}
+.stage::before{content:"";position:absolute;inset:12% 4% -4%;background:radial-gradient(60% 60% at 50% 40%,rgba(217,163,122,.28),transparent 70%);filter:blur(28px)}
+.mac{position:relative;border-radius:26px;padding:12px;background:linear-gradient(160deg,#2B2E36,#121216 55%);border:1px solid var(--rim);box-shadow:0 50px 110px rgba(0,0,0,.65),inset 0 1px 0 rgba(247,239,227,.14);transform:rotateX(4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mac:hover{transform:rotateX(0)}
+.screen{position:relative;border-radius:17px;overflow:hidden;background:radial-gradient(120% 130% at 78% -10%,#4A3A34 0,#262931 42%,#0B0C0E 78%);min-height:430px;padding:54px 22px 22px}
+.screen::before{content:"";position:absolute;width:420px;height:420px;right:-130px;top:-190px;border-radius:50%;background:radial-gradient(circle,rgba(236,191,144,.5),rgba(217,163,122,.12) 45%,transparent 68%)}
+.screen::after{content:"";position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(55% 100% at 50% 100%,rgba(115,93,90,.4),transparent 70%)}
+.menubar{position:absolute;top:0;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:12px;color:rgba(247,239,227,.82);background:rgba(11,12,14,.28);backdrop-filter:blur(10px);z-index:3}
+.menubar .dots{display:flex;gap:14px;align-items:center}
+.menubar .dots i{width:7px;height:7px;border-radius:50%;background:rgba(247,239,227,.55)}
+.island{position:relative;z-index:4;max-width:640px;margin:0 auto;background:rgba(9,9,11,.92);border:1px solid rgba(236,191,144,.22);border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(247,239,227,.1);padding:20px 22px 16px;backdrop-filter:blur(16px)}
+.notchbar{position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:150px;height:22px;background:#000;border-radius:0 0 16px 16px}
+.notchbar::after{content:"";position:absolute;right:22px;top:7px;width:8px;height:8px;border-radius:50%;background:#1D2129;box-shadow:inset 0 0 2px #404752}
+.panel{display:none;min-height:196px}
+.panel.on{display:block;animation:panelIn .55s cubic-bezier(.2,.9,.25,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.time{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.time em{font-style:normal;font-size:16px;color:var(--gold)}
+.sub{color:var(--muted);font-size:13.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:rgba(38,41,49,.72);border:1px solid rgba(236,191,144,.1);border-radius:16px;padding:12px;text-align:left}
+.stat b{display:block;font-size:17px;letter-spacing:-.02em}
+.stat small{color:var(--muted);font-size:11.5px}
+.music{display:flex;gap:18px;align-items:center;text-align:left;padding-top:8px}
+.art{width:118px;height:118px;flex:none;border-radius:20px;background:radial-gradient(circle at 72% 22%,var(--gold),var(--sun) 34%,var(--taupe) 62%,#121216);box-shadow:0 18px 38px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.art::after{content:"";position:absolute;width:74px;height:74px;border-radius:50%;background:#0B0C0E;left:-16px;top:20px;box-shadow:0 0 0 1px rgba(236,191,144,.4)}
+.track{flex:1;min-width:0}.track h4{margin:0;font-size:21px;letter-spacing:-.02em}
+.seek{height:5px;border-radius:99px;background:var(--slate);margin:16px 0 6px;overflow:hidden}
+.seek i{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,var(--copper),var(--gold));animation:seek 14s linear infinite}
+@keyframes seek{from{width:8%}to{width:92%}}
+.times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.ctl{display:flex;gap:26px;align-items:center;justify-content:center;margin-top:8px}
+.ctl svg{width:24px;height:24px;fill:var(--pearl)}
+.ctl .play{width:52px;height:52px;border-radius:50%;background:linear-gradient(140deg,var(--sun),var(--gold));display:grid;place-items:center;box-shadow:0 10px 26px rgba(217,163,122,.4)}
+.ctl .play svg{fill:#1A120B;width:22px;height:22px}
+.eq{display:flex;gap:4px;align-items:flex-end;height:34px}
+.eq i{width:5px;border-radius:99px;background:linear-gradient(var(--gold),var(--copper));animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}.eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{0%,100%{height:10px}50%{height:32px}}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.file{background:rgba(38,41,49,.72);border:1px dashed rgba(236,191,144,.28);border-radius:18px;padding:18px 10px;text-align:center;font-size:13px;font-weight:650}
+.file i{display:grid;place-items:center;width:46px;height:56px;margin:0 auto 9px;border-radius:10px;background:linear-gradient(160deg,var(--slate),var(--panel));border:1px solid var(--line2);font-style:normal;font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.06em}
+.chips{display:flex;gap:9px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.chips span{padding:7px 15px;border-radius:999px;background:rgba(38,41,49,.85);border:1px solid var(--line);font-size:13px;font-weight:650}
+.chips span.sel{background:linear-gradient(120deg,var(--copper),var(--gold));color:#1A120B;border-color:transparent}
+.search{margin-top:8px;background:rgba(38,41,49,.8);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:14px;text-align:left}
+.item{display:flex;justify-content:space-between;gap:14px;align-items:center;background:rgba(38,41,49,.55);border:1px solid rgba(236,191,144,.08);border-radius:14px;padding:12px 16px;margin-top:9px;font-size:14.5px;text-align:left}
+.item small{color:var(--gold);font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;flex:none}
+.item .bar{height:6px;border-radius:99px;background:var(--slate);overflow:hidden;margin-top:7px}
+.item .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--copper),var(--gold))}
+.dock{display:flex;justify-content:center;gap:4px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(236,191,144,.1);flex-wrap:wrap}
+.tab{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;font-weight:650;padding:8px 13px;border-radius:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .25s}
+.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab:hover{color:var(--pearl);background:rgba(38,41,49,.7)}
+.tab.on{color:#1A120B;background:linear-gradient(140deg,var(--sun),var(--gold));box-shadow:0 8px 22px rgba(217,163,122,.35)}
+.sample{position:relative;z-index:2;text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+.pause{appearance:none;border:1px solid var(--line);background:rgba(18,18,22,.7);color:var(--muted);font:inherit;font-size:12.5px;font-weight:650;border-radius:999px;padding:6px 15px;cursor:pointer;margin-left:10px}
+.pause:hover{color:var(--gold);border-color:var(--line2)}
+/* marquee + stats */
+.marquee{margin-top:74px;border-block:1px solid var(--line);padding:20px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mtrack{display:flex;gap:0;width:max-content;animation:marq 34s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mtrack span{padding:0 26px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);color:#9A7E76;white-space:nowrap}
+.mtrack b{color:var(--gold);font-weight:400}
+@keyframes marq{to{transform:translateX(-50%)}}
+.statband{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin:64px 0 0}
+.statband div{background:linear-gradient(170deg,#15151A,var(--panel));padding:34px 22px;text-align:center;transition:background .3s}
+.statband div:hover{background:linear-gradient(170deg,#1C1A1E,#151318)}
+.statband b{display:block;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;background:linear-gradient(110deg,var(--pearl),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.statband small{color:var(--muted);font-weight:650;font-size:13.5px}
+/* sections */
+section{padding:110px 0 0}
+.sec-head{max-width:760px;margin-bottom:48px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow::after{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sec-head p{color:var(--muted);font-size:18px;margin:18px 0 0}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+/* cleaner hero feature */
+.cleaner{position:relative;border-radius:34px;padding:clamp(30px,5vw,64px);overflow:hidden;background:linear-gradient(145deg,#19161A,var(--panel) 55%);border:1px solid var(--line2)}
+.cleaner::before{content:"";position:absolute;width:640px;height:640px;right:-240px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(217,163,122,.3),transparent 65%)}
+.cleaner-grid{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,64px);align-items:center}
+.cleaner h2{margin:16px 0 18px}
+.cleaner p{color:var(--muted);font-size:17.5px;margin:0 0 14px}
+.ticks{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:13px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.ticks svg{flex:none;width:22px;height:22px;margin-top:2px}
+.scan{background:rgba(9,9,11,.88);border:1px solid rgba(236,191,144,.24);border-radius:26px;padding:24px;box-shadow:0 34px 80px rgba(0,0,0,.55);position:relative;overflow:hidden}
+.scan::after{content:"";position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(180deg,transparent,rgba(236,191,144,.13),transparent);animation:scanline 4.5s ease-in-out infinite}
+@keyframes scanline{0%{top:-90px}60%,100%{top:110%}}
+.scan h3{font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.scan h3 small{color:var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.health{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+/* tour */
+.tour{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:stretch}
+.tour-list{display:grid;gap:10px;align-content:start}
+.tour-btn{appearance:none;text-align:left;font:inherit;cursor:pointer;background:rgba(18,18,22,.7);border:1px solid var(--line);color:var(--pearl);border-radius:20px;padding:19px 21px;transition:all .3s}
+.tour-btn b{display:block;font-size:17px;letter-spacing:-.02em}
+.tour-btn span{color:var(--muted);font-size:14px}
+.tour-btn:hover{border-color:var(--line2);transform:translateX(4px)}
+.tour-btn.on{background:linear-gradient(140deg,rgba(217,163,122,.2),rgba(18,18,22,.9));border-color:var(--gold);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.tour-stage{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(110% 130% at 80% -10%,#4A3A34,#262931 45%,#0B0C0E 80%);min-height:440px;padding:64px 26px 30px;display:flex;align-items:flex-start}
+.tour-stage .island{width:100%}
+.tour-note{position:absolute;left:26px;bottom:20px;right:26px;color:rgba(247,239,227,.75);font-size:13px;text-align:center}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;border-radius:26px;padding:30px;background:linear-gradient(165deg,#17171C,var(--panel));border:1px solid var(--line);overflow:hidden;transition:transform .35s,border-color .35s}
+.card::before{content:"";position:absolute;width:280px;height:280px;right:-140px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(217,163,122,.2),transparent 65%);opacity:0;transition:opacity .4s}
+.card:hover{transform:translateY(-5px);border-color:var(--line2)}
+.card:hover::before{opacity:1}
+.card .ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(217,163,122,.24),rgba(115,93,90,.16));border:1px solid var(--line2);margin-bottom:20px}
+.card .ico svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:20px;margin-bottom:9px}
+.card p{color:var(--muted);margin:0;font-size:15.5px}
+.card.wide{grid-column:span 2}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;background:linear-gradient(115deg,var(--sun),var(--gold));color:#1A120B;font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(217,163,122,.35)}
+.badge.soft{background:rgba(217,163,122,.14);color:var(--gold);border:1px solid var(--line2);box-shadow:none}
+.cleaner{box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 0 1px rgba(236,191,144,.08),0 0 90px rgba(217,163,122,.14)}
+.cleaner .eyebrow{margin-right:12px}
+.tour-btn .badge{float:right;margin-top:2px}
+.card.main{border-color:var(--line2);background:linear-gradient(165deg,#1E1B1F,var(--panel));box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 60px rgba(217,163,122,.1)}
+.card.main::before{opacity:.7}
+.card .badge{position:absolute;top:20px;right:20px}
+.feat-grid h4 .badge{margin-left:9px;vertical-align:2px;padding:3px 9px;font-size:9.5px}
+.sec-head p,.cleaner p,.box p{text-wrap:pretty}
+h1,h2{text-wrap:balance}
+/* all features */
+details.all{margin-top:22px;border:1px solid var(--line);border-radius:26px;background:rgba(18,18,22,.65);overflow:hidden}
+details.all summary{cursor:pointer;padding:24px 30px;font-weight:750;font-size:18px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.all summary::-webkit-details-marker{display:none}
+details.all summary::after{content:"+";font-size:26px;color:var(--gold);transition:transform .3s}
+details.all[open] summary::after{transform:rotate(45deg)}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 30px;padding:4px 30px 30px}
+.feat-grid h4{color:var(--gold);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;margin:22px 0 10px}
+.feat-grid ul{list-style:none;margin:0;padding:0;color:var(--muted);font-size:14.5px;display:grid;gap:6px}
+/* privacy / install / faq */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border-radius:28px;padding:clamp(28px,4vw,44px);background:linear-gradient(165deg,#17171C,var(--panel));border:1px solid var(--line)}
+.box p{color:var(--muted);font-size:16.5px}
+.shield{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(217,163,122,.26),rgba(115,93,90,.15));border:1px solid var(--line2);margin-bottom:22px}
+.shield svg{width:28px;height:28px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.steps{display:grid;gap:14px}
+.step{display:flex;gap:18px;align-items:flex-start;background:rgba(18,18,22,.7);border:1px solid var(--line);border-radius:22px;padding:22px;transition:border-color .3s,transform .3s}
+.step:hover{border-color:var(--line2);transform:translateX(4px)}
+.step i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:850;color:#1A120B;background:linear-gradient(140deg,var(--sun),var(--gold));box-shadow:0 10px 24px rgba(217,163,122,.35)}
+.step h3{font-size:17px;margin-bottom:4px}.step p{margin:0;color:var(--muted);font-size:15px}
+.warn{margin-top:16px;border:1px solid var(--line2);border-radius:18px;padding:16px 20px;color:var(--pearl);background:rgba(217,163,122,.08);font-size:15px}
+.sha{margin-top:14px;font-size:12.5px;color:var(--muted);word-break:break-all}
+.sha code{color:var(--copper);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.faq{display:grid;gap:12px;max-width:820px;margin:0 auto}
+details.q{border:1px solid var(--line);border-radius:20px;background:rgba(18,18,22,.7);overflow:hidden;transition:border-color .3s}
+details.q:hover,details.q[open]{border-color:var(--line2)}
+details.q summary{cursor:pointer;padding:20px 24px;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1;transition:transform .3s}
+details.q[open] summary::after{transform:rotate(45deg)}
+details.q p{margin:0;padding:0 24px 22px;color:var(--muted)}
+/* finale + footer */
+.finale{position:relative;text-align:center;padding:130px 0 110px;overflow:hidden}
+.finale::before{content:"";position:absolute;width:820px;height:820px;left:50%;bottom:-560px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,163,122,.26),transparent 65%);pointer-events:none}
+.finale h2{font-size:clamp(40px,6vw,72px);max-width:15ch;margin:0 auto}
+.finale .lede{margin:20px auto 0}
+footer{border-top:1px solid var(--line);padding:42px 0 52px;color:var(--muted);font-size:14.5px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot a{color:var(--muted);text-decoration:none}.foot a:hover{color:var(--gold)}
+.foot .links{display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:900px){
+ .navlinks a:not(.btn){display:none}
+ .cleaner-grid,.tour,.split{grid-template-columns:1fr}
+ .bento{grid-template-columns:1fr 1fr}.card.wide{grid-column:span 2}
+ .feat-grid{grid-template-columns:1fr 1fr}
+ .statband{grid-template-columns:1fr 1fr}
+ section{padding-top:80px}
+}
+@media(max-width:640px){
+ .wrap{padding:0 18px}header{padding-top:54px}
+ .phone{display:inline-flex}
+ .screen{min-height:0;padding:48px 12px 14px}
+ .island{padding:18px 14px 12px;border-radius:24px}
+ .panel{min-height:210px}
+ .stats{grid-template-columns:1fr 1fr}
+ .music{flex-direction:column;text-align:center}.track{width:100%}
+ .files{grid-template-columns:1fr 1fr 1fr;gap:8px}.file{padding:13px 4px;font-size:11.5px}
+ .tab{padding:7px 8px;font-size:10.5px}
+ .bento{grid-template-columns:1fr}.card.wide{grid-column:span 1}
+ .feat-grid{grid-template-columns:1fr}
+ .health{grid-template-columns:1fr 1fr 1fr;gap:7px}
+ .tour-stage{padding:56px 12px 54px;min-height:0}
+ .cta .btn{width:100%;justify-content:center}
+ .finale .cta .btn{width:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+ .reveal{opacity:1;transform:none}
+ .mtrack{animation:none;flex-wrap:wrap;width:auto}
+}
+</style></head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#"><img src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova logo"><span>NotchNova<small>For your notch</small></span></a>
+<div class="navlinks">
+<a href="#cleaner">Cleaner</a><a href="#tour">Tour</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#install">Install</a>
+<a class="btn small" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download free</a>
+</div></div></nav>
+
+<header>
+<div class="ambient"></div><div class="eclipse"></div>
+<div class="wrap hero">
+<span class="pill"><i></i>v0.1 is live · built by a student</span>
+<h1>Make your MacBook notch <span class="grad">useful</span></h1>
+<p class="lede">A deep cleaner and Mac health check, music with lyrics, a file shelf and clipboard history — living in the notch you already have. Hover to peek. Click to open.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download free
+<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg></a>
+<button type="button" class="btn ghost phone copy-link">Copy link for your Mac</button>
+</div>
+<p class="meta"><b>80+ tools</b> · Free · macOS 14+ · Apple Silicon · 2.73 MB</p>
+<p class="notice">Not notarized by Apple yet. <a href="#install">See how to open it.</a></p>
+
+<div class="stage"><div class="mac"><div class="screen">
+<div class="menubar"><span><b>NotchNova</b>&nbsp;&nbsp;File&nbsp;&nbsp;Edit&nbsp;&nbsp;View</span><span class="dots"><i></i><i></i><i></i><span>9:41 PM</span></span></div>
+<div class="island" id="heroIsland"><div class="notchbar"></div>
+<div class="panel on" data-p="Cleaner">
+<div class="sub" style="text-align:center">Cleaner · preview before anything moves</div>
+<div class="item"><span>Deleted-app leftovers</span><small>Safe</small></div>
+<div class="item"><span>Browser caches</span><small>Safe</small></div>
+<div class="item"><span>Old installers</span><small>Caution</small></div>
+<div class="chips"><span class="sel">Move to Trash</span><span>Review each item</span></div>
+</div>
+<div class="panel" data-p="Music"><div class="music">
+<div class="art" aria-hidden="true"></div>
+<div class="track"><h4>Evening Drive</h4><div class="sub">Demo track · synced lyrics on</div>
+<div class="seek"><i></i></div><div class="times"><span>1:12</span><span>3:04</span></div>
+<div class="ctl">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg>
+<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z"/></svg>
+</div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div></div>
+<div class="panel" data-p="Shelf">
+<div class="sub" style="text-align:center">Drag files, links or text onto the notch</div>
+<div class="files">
+<div class="file"><i>PNG</i>Screenshot</div>
+<div class="file"><i>PDF</i>Notes</div>
+<div class="file"><i>ZIP</i>Project</div>
+</div>
+<div class="chips"><span>AirDrop</span><span>Zip</span><span>Share</span><span>Copy path</span></div>
+</div>
+<div class="panel" data-p="Clipboard">
+<div class="search">Search clipboard history…</div>
+<div class="item"><span>Meeting at 4 PM, Room 12</span><small>Pinned</small></div>
+<div class="item"><span>notchnova.pages.dev</span><small>Link</small></div>
+<div class="item"><span>The quick brown fox</span><small>19 chars</small></div>
+</div>
+<div class="panel" data-p="Home">
+<div class="time">9:41 <em>PM</em></div><div class="sub">Saturday, 26 December · Clear, 18°</div>
+<div class="stats">
+<div class="stat"><b>80%</b><small>Battery</small></div>
+<div class="stat"><b>10.6 GB</b><small>of 16 GB RAM</small></div>
+<div class="stat"><b>Cool</b><small>Thermal state</small></div>
+<div class="stat"><b>17%</b><small>CPU</small></div>
+</div></div>
+<div class="dock" role="tablist" aria-label="Preview tabs">
+<button type="button" class="tab on" data-p="Cleaner"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>Cleaner</button>
+<button type="button" class="tab" data-p="Music"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>Music</button>
+<button type="button" class="tab" data-p="Shelf"><svg viewBox="0 0 24 24"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg>Shelf</button>
+<button type="button" class="tab" data-p="Clipboard"><svg viewBox="0 0 24 24"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg>Clipboard</button>
+<button type="button" class="tab" data-p="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg>Home</button>
+</div>
+</div>
+</div></div></div>
+<p class="sample">Interface preview with sample data. Click a tab to try it.
+<button type="button" class="pause" id="pauseBtn">Pause preview</button></p>
+</div>
+<div class="marquee" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
+<div class="wrap"><div class="statband reveal">
+<div><b>80+</b><small>tools in one island</small></div>
+<div><b>2.73 MB</b><small>download size</small></div>
+<div><b>Free</b><small>v0.1, no account</small></div>
+<div><b>Native</b><small>SwiftUI, Apple Silicon</small></div>
+</div></div>
+</header>
+
+<main class="wrap">
+<section id="cleaner"><div class="cleaner reveal"><div class="cleaner-grid">
+<div>
+<span class="eyebrow">Cleaner &amp; Health</span><span class="badge">Highlight</span>
+<h2>The deep clean, <span class="grad">right in the notch</span></h2>
+<p>Deleted an app months ago? Its leftovers are probably still sitting on your Mac. NotchNova finds deleted-app leftovers, caches and old installers across your system.</p>
+<p>RAM, SSD space and battery health are checked from the same panel — no separate cleaning app needed.</p>
+<ul class="ticks">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#ECBF90" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity=".4"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>Preview every item before anything is removed</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#ECBF90" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity=".4"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>Everything goes to Trash first, so it can be restored</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#ECBF90" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity=".4"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>Safe, Caution and Manual tiers — nothing risky by default</li>
+</ul>
+</div>
+<div class="scan" role="img" aria-label="Cleaner and health panel preview with sample data">
+<h3>Deep scan <small>Sample data</small></h3>
+<div class="item"><span style="flex:1">Deleted-app leftovers<span class="bar"><i style="width:82%"></i></span></span><small>Safe</small></div>
+<div class="item"><span style="flex:1">Browser caches<span class="bar"><i style="width:64%"></i></span></span><small>Safe</small></div>
+<div class="item"><span style="flex:1">Xcode &amp; developer caches<span class="bar"><i style="width:47%"></i></span></span><small>Safe</small></div>
+<div class="item"><span style="flex:1">Old installers<span class="bar"><i style="width:30%"></i></span></span><small>Caution</small></div>
+<div class="health">
+<div class="stat"><b>10.6 GB</b><small>RAM used</small></div>
+<div class="stat"><b>118 GB</b><small>SSD free</small></div>
+<div class="stat"><b>Normal</b><small>Battery health</small></div>
+</div>
+</div>
+</div></div></section>
+
+<section id="tour">
+<div class="sec-head reveal"><span class="eyebrow">Take the tour</span>
+<h2>One island. <span class="grad">Every part of your day.</span></h2>
+<p>Pick a tool and watch the notch change. This is the same island you get on your Mac — previewed here with sample data.</p></div>
+<div class="tour reveal">
+<div class="tour-list" role="tablist" aria-label="Feature tour">
+<button type="button" class="tour-btn on" data-t="Cleaner"><span class="badge">Highlight</span><b>Cleaner &amp; Health</b><span>Deep-clean leftovers, check RAM, SSD and battery</span></button>
+<button type="button" class="tour-btn" data-t="Music"><span class="badge soft">Highlight</span><b>Music &amp; lyrics</b><span>Play, pause, skip — one hover away</span></button>
+<button type="button" class="tour-btn" data-t="Shelf"><span class="badge soft">Highlight</span><b>File shelf</b><span>Park files in the notch, drag them out anywhere</span></button>
+<button type="button" class="tour-btn" data-t="Clipboard"><span class="badge soft">Highlight</span><b>Clipboard history</b><span>Find what you copied earlier, pin the good stuff</span></button>
+<button type="button" class="tour-btn" data-t="Home"><b>Home, weather &amp; calendar</b><span>Time, weather, battery and what is next</span></button>
+<button type="button" class="tour-btn" data-t="Timer"><b>Focus &amp; timers</b><span>Pomodoro, countdown and stopwatch with laps</span></button>
+<button type="button" class="tour-btn" data-t="Notes"><b>Quick notes</b><span>Jot it in the notch, it stays on your Mac</span></button>
+</div>
+<div class="tour-stage">
+<div class="menubar"><span><b>NotchNova</b></span><span class="dots"><i></i><i></i><span>9:41 PM</span></span></div>
+<div class="island" id="tourIsland"><div class="notchbar"></div>
+<div class="panel on" data-p="Cleaner">
+<div class="sub" style="text-align:center">Cleaner · preview before anything moves</div>
+<div class="item"><span>Deleted-app leftovers</span><small>Safe</small></div>
+<div class="item"><span>Browser caches</span><small>Safe</small></div>
+<div class="item"><span>Old installers</span><small>Caution</small></div>
+<div class="chips"><span class="sel">Move to Trash</span><span>Review each item</span></div>
+</div>
+<div class="panel" data-p="Music"><div class="music">
+<div class="art" aria-hidden="true"></div>
+<div class="track"><h4>Evening Drive</h4><div class="sub">Spotify &amp; Apple Music · synced lyrics</div>
+<div class="seek"><i></i></div><div class="times"><span>1:12</span><span>3:04</span></div>
+<div class="ctl">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg>
+<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z"/></svg>
+</div></div>
+<div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</div></div>
+<div class="panel" data-p="Shelf">
+<div class="sub" style="text-align:center">Drop it up top. Switch apps. Drag it out where you need it.</div>
+<div class="files">
+<div class="file"><i>PNG</i>Screenshot</div>
+<div class="file"><i>PDF</i>Notes</div>
+<div class="file"><i>ZIP</i>Project</div>
+</div>
+<div class="chips"><span>AirDrop</span><span>Zip &amp; unzip</span><span>Share</span><span>Convert</span></div>
+</div>
+<div class="panel" data-p="Clipboard">
+<div class="search">Search everything you copied…</div>
+<div class="item"><span>Meeting at 4 PM, Room 12</span><small>Pinned</small></div>
+<div class="item"><span>notchnova.pages.dev</span><small>Link</small></div>
+<div class="item"><span>Copies from password managers are not captured</span><small>Private</small></div>
+</div>
+<div class="panel" data-p="Home">
+<div class="time">9:41 <em>PM</em></div><div class="sub">Saturday, 26 December · Clear, 18°</div>
+<div class="stats">
+<div class="stat"><b>80%</b><small>Battery</small></div>
+<div class="stat"><b>10.6 GB</b><small>of 16 GB RAM</small></div>
+<div class="stat"><b>Cool</b><small>Thermal state</small></div>
+<div class="stat"><b>17%</b><small>CPU</small></div>
+</div></div>
+<div class="panel" data-p="Timer">
+<div class="chips" style="margin-top:0"><span class="sel">Pomodoro</span><span>Timer</span><span>Stopwatch</span></div>
+<div style="text-align:center;padding-top:26px">
+<div class="time" id="tourClock">25:00</div>
+<div class="sub">Focus session · eye-break reminders on</div>
+</div></div>
+<div class="panel" data-p="Notes">
+<div class="sub">Quick note, saved on this Mac</div>
+<div class="search" style="min-height:150px;margin-top:12px;color:var(--pearl)">Jot it here, close the island, it stays.<br><span style="color:var(--muted)">Export anytime. Nothing leaves your Mac.</span></div>
+</div>
+</div>
+<p class="tour-note">Interface preview with sample data.</p>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="sec-head reveal"><span class="eyebrow">Also inside</span>
+<h2>Small island. <span class="grad">Seriously loaded.</span></h2>
+<p>80+ tools, one 2.73 MB download. Native SwiftUI, so it stays light while it does a lot.</p></div>
+<div class="bento reveal">
+<div class="card wide main"><span class="badge soft">Highlight</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></div>
+<h3>Home, weather &amp; calendar</h3><p>Time, live weather, battery, RAM and your next event — the first thing you see when the island opens, no widgets to arrange.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+<h3>Timers</h3><p>Pomodoro, countdown and stopwatch with laps, always in view.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></div>
+<h3>Notes</h3><p>Quick notes with Save, kept on this Mac. Export when you need them.</p></div>
+<div class="card wide"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+<h3>Search &amp; command palette</h3><p>Search files on your Mac from the notch, or flip to Google without opening a browser first. Command palette on Control + Option + K runs quick actions from anywhere.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7V5a1 1 0 011-1h2M17 4h2a1 1 0 011 1v2M20 17v2a1 1 0 01-1 1h-2M7 20H5a1 1 0 01-1-1v-2M4 12h16"/></svg></div>
+<h3>OCR &amp; QR</h3><p>Grab text from anything on screen, or scan a code with your Mac.</p></div>
+<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h9"/></svg></div>
+<h3>Window snap</h3><p>Arrange windows from the keyboard — halves, corners, full screen.</p></div>
+</div>
+
+<details class="all reveal"><summary>See all 80+ features</summary>
+<div class="feat-grid">
+<div><h4>Cleaner &amp; Health<span class="badge">Highlight</span></h4><ul><li>Deleted-app leftovers</li><li>Browser caches</li><li>Xcode data</li><li>Developer caches</li><li>Old installers</li><li>Large old files</li><li>App uninstaller</li><li>RAM and swap</li><li>SSD space</li><li>Battery health</li><li>Wi-Fi and Bluetooth</li><li>Listening ports</li></ul></div>
+<div><h4>Music &amp; Audio<span class="badge soft">Highlight</span></h4><ul><li>Playback controls</li><li>Synced lyrics</li><li>Open source track</li><li>Visualiser</li><li>Output switcher</li><li>Mic mute</li><li>Focus sounds</li><li>Caps Lock HUD</li></ul></div>
+<div><h4>Files &amp; Shelf<span class="badge soft">Highlight</span></h4><ul><li>Screenshot to Shelf</li><li>Download alerts</li><li>Zip and unzip</li><li>AirDrop and Share</li><li>Copy path</li><li>Image converter</li><li>Image compressor</li><li>Video to GIF</li><li>Merge PDFs</li><li>Eject drives</li></ul></div>
+<div><h4>Clipboard &amp; Text<span class="badge soft">Highlight</span></h4><ul><li>Clipboard search</li><li>Pinned items</li><li>Plain-text paste</li><li>Clean links</li><li>Text snippets</li><li>Emoji picker</li><li>Dictation</li><li>Notes export</li></ul></div>
+<div><h4>Island &amp; Home</h4><ul><li>Peek, Click and Nothing modes</li><li>Hide when idle</li><li>Live activities</li><li>Pin island open</li><li>Home cards</li><li>App launcher</li><li>Floating pill</li><li>Launch at login</li><li>Menu-bar menu</li></ul></div>
+<div><h4>Focus &amp; Time</h4><ul><li>Pomodoro</li><li>Countdown</li><li>Stopwatch laps</li><li>Reminders</li><li>To-dos</li><li>Calendar</li><li>World clock</li><li>Screen time</li><li>Eye-break reminders</li><li>Keep Awake</li><li>Stock watchlist</li></ul></div>
+<div><h4>Tools</h4><ul><li>Calculator</li><li>Unit converter</li><li>Currency converter</li><li>OCR</li><li>QR scanner</li><li>Colour picker</li><li>Screen recording</li><li>Teleprompter</li><li>Shortcuts runner</li><li>Keyboard cleaner</li><li>Keystroke visualiser</li><li>Cursor highlighter</li></ul></div>
+<div><h4>Privacy</h4><ul><li>Local storage</li><li>No account</li><li>No telemetry</li><li>Permission status</li><li>Camera Guard</li><li>Copy Diagnostics</li><li>Clear all data</li><li>Update checker</li></ul>
+<h4>Customisation</h4><ul><li>Island width and height</li><li>Corner radius</li><li>Glass styles</li><li>Accent colours</li><li>Hover delay</li><li>Default tab</li><li>Alert sounds</li><li>Weather location</li></ul></div>
+</div></details>
+</section>
+
+<section id="privacy"><div class="split">
+<div class="box reveal">
+<div class="shield"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div>
+<span class="eyebrow">Privacy</span>
+<h2 style="font-size:clamp(28px,3.4vw,40px);margin:14px 0 14px">Your data stays on your Mac</h2>
+<p>No account, analytics or tracking. Some features do go online: weather, lyrics, stocks, search and translate, and the update check. The automatic update check runs once a day and you can turn it off.</p>
+<p><a href="https://github.com/naveenn8/notchnova/blob/main/PRIVACY.md">Read the privacy policy</a></p>
+</div>
+<div class="box reveal" id="install">
+<span class="eyebrow">Install</span>
+<h2 style="font-size:clamp(28px,3.4vw,40px);margin:14px 0 22px">Running in three steps</h2>
+<div class="steps">
+<div class="step"><i>1</i><div><h3>Open the file</h3><p>Download and open NotchNova.dmg.</p></div></div>
+<div class="step"><i>2</i><div><h3>Move the app</h3><p>Drag NotchNova into Applications.</p></div></div>
+<div class="step"><i>3</i><div><h3>Allow it once</h3><p>Open it and close the warning. Go to System Settings, then Privacy &amp; Security, and click Open Anyway. NotchNova is not notarized by Apple yet — only continue if you trust this project.</p></div></div>
+</div>
+<div class="warn">Do not disable Gatekeeper.</div>
+<p class="sha">SHA-256: <code>442a2a659465763d0fa4438f73273948f13c1c16fdd7c1e9b1855f69159b7eeb</code></p>
+</div>
+</div></section>
+
+<section>
+<div class="sec-head center reveal"><span class="eyebrow">Questions</span>
+<h2>Before you <span class="grad">download</span></h2></div>
+<div class="faq reveal">
+<details class="q"><summary>Is it free?</summary><p>Yes, v0.1 is free. A small one-time premium unlock (₹200) may come later for extra features. The free version stays free.</p></details>
+<details class="q"><summary>Will it run on my Mac?</summary><p>You need macOS 14 or later on Apple Silicon.</p></details>
+<details class="q"><summary>What if my screen has no notch?</summary><p>NotchNova shows a floating pill instead.</p></details>
+<details class="q"><summary>Why does macOS block it?</summary><p>It is not notarized by Apple yet. Only continue if you trust this project, and use Open Anyway in Privacy &amp; Security. Do not disable Gatekeeper.</p></details>
+<details class="q"><summary>Is it open source?</summary><p>No. It is free to use, but the source code is private.</p></details>
+</div>
+</section>
+</main>
+
+<div class="finale"><div class="wrap reveal">
+<span class="eyebrow">NotchNova v0.1</span>
+<h2>Give your notch <span class="grad">a job</span></h2>
+<p class="lede">80+ tools. 2.73 MB. Free for macOS 14+ on Apple Silicon.</p>
+<div class="cta">
+<a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download free</a>
+<button type="button" class="btn ghost phone copy-link">Copy link for your Mac</button>
+</div>
+<p class="notice">Not notarized by Apple yet. <a href="#install">See how to open it.</a></p>
+</div></div>
+
+<footer><div class="wrap foot">
+<div><b style="color:var(--pearl)">NotchNova</b> v0.1 · Built by Naveen Kumar<br>
+<a href="mailto:naveen93699@gmail.com">naveen93699@gmail.com</a> · <a href="mailto:itsnaveendwivedi@gmail.com">itsnaveendwivedi@gmail.com</a></div>
+<div class="links">
+<a href="https://www.instagram.com/notch.nova/">Instagram</a>
+<a href="https://github.com/naveenn8/notchnova">GitHub</a>
+<a href="https://github.com/naveenn8/notchnova/blob/main/PRIVACY.md">Privacy</a>
+<a href="#install">Install</a>
+</div>
+</div></footer>
+
 <script>
-var demo=document.getElementById('demo'),tabs=[].slice.call(demo.querySelectorAll('button.tab')),i=-1,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,pb=document.getElementById('pause');
-function show(n){i=n;demo.classList.remove('closed');tabs.forEach(function(b,j){b.classList.toggle('on',j===n);b.setAttribute('aria-pressed',j===n)});demo.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.dataset.n===tabs[n].dataset.p)})}
-function run(){clearInterval(t);pb.textContent=paused?'Play preview':'Pause preview';if(!paused)t=setInterval(function(){show((i+1)%tabs.length)},3000)}
-tabs.forEach(function(b,n){b.onclick=function(){show(n);paused=true;run()}});
-pb.onclick=function(){paused=!paused;run()};
-if(paused){show(0);run()}else{demo.classList.add('closed');setTimeout(function(){show(0);run()},900)}
-document.querySelectorAll('.phone').forEach(function(b){b.onclick=function(){var u='https://notchnova.pages.dev/';
- if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied'},function(){prompt('Copy this link',u)})}
- else prompt('Copy this link',u)}});
-</script></body></html>
+(function(){
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* marquee */
+var words=["Deep Cleaner","Mac Health","Music & Lyrics","File Shelf","Clipboard","Home","Weather","Calendar","Pomodoro","Notes","Search","Command Palette","OCR & QR","Window Snap","Teleprompter"];
+var half=words.map(function(w){return "<span>"+w+" <b>✦</b></span>"}).join("");
+document.getElementById("mtrack").innerHTML=half+half;
+/* hero island auto-cycle */
+var island=document.getElementById("heroIsland");
+var tabs=[].slice.call(island.querySelectorAll(".tab"));
+var panels=[].slice.call(island.querySelectorAll(".panel"));
+var order=tabs.map(function(t){return t.dataset.p});
+var idx=0,timer=null,paused=false;
+function show(name){
+  idx=order.indexOf(name);
+  tabs.forEach(function(t){t.classList.toggle("on",t.dataset.p===name)});
+  panels.forEach(function(p){p.classList.toggle("on",p.dataset.p===name)});
+}
+function cycle(){show(order[(idx+1)%order.length])}
+function start(){if(reduced||paused||timer)return;timer=setInterval(cycle,3200)}
+function stop(){clearInterval(timer);timer=null}
+tabs.forEach(function(t){t.addEventListener("click",function(){show(t.dataset.p);stop();start()})});
+var pauseBtn=document.getElementById("pauseBtn");
+pauseBtn.addEventListener("click",function(){
+  paused=!paused;
+  pauseBtn.textContent=paused?"Resume preview":"Pause preview";
+  if(paused)stop();else start();
+});
+document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
+start();
+/* tour */
+var tourIsland=document.getElementById("tourIsland");
+var tPanels=[].slice.call(tourIsland.querySelectorAll(".panel"));
+var tBtns=[].slice.call(document.querySelectorAll(".tour-btn"));
+tBtns.forEach(function(b){b.addEventListener("click",function(){
+  tBtns.forEach(function(x){x.classList.toggle("on",x===b)});
+  tPanels.forEach(function(p){p.classList.toggle("on",p.dataset.p===b.dataset.t)});
+})});
+/* pomodoro tick */
+var clock=document.getElementById("tourClock"),secs=25*60;
+if(clock&&!reduced){setInterval(function(){
+  if(!tourIsland.querySelector('[data-p="Timer"]').classList.contains("on"))return;
+  secs=secs>0?secs-1:25*60;
+  clock.textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");
+},1000)}
+/* scroll reveal */
+var els=document.querySelectorAll(".reveal");
+if(reduced||!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")})}
+else{
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+}
+/* copy link for phone */
+document.querySelectorAll(".copy-link").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var url="https://notchnova.pages.dev";
+    function done(){var old=btn.textContent;btn.textContent="Link copied ✓";setTimeout(function(){btn.textContent=old},2200)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(function(){fallback()})}
+    else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent=url}
+      document.body.removeChild(ta);
+    }
+  });
+});
+})();
+</script>
+</body></html>
