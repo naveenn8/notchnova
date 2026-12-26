@@ -1,0 +1,69 @@
+name: Bug report
+description: Report a problem with NotchNova
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please use **Copy Diagnostics** in the app
+        (Help & Support) and paste the result below — it contains only
+        version/system/permission basics.
+
+        **Do not paste** clipboard contents, notes, passwords, personal
+        files, file paths with your name, or screenshots showing private
+        content into this public issue.
+  - type: input
+    id: version
+    attributes:
+      label: NotchNova version
+      description: For example, 9.2 (see About or Copy Diagnostics).
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "e.g. macOS 15.x"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model and chip
+      placeholder: "e.g. MacBook Air M2 (notch), or Mac mini M4 with external display"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead? Include any error message text.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Copy Diagnostics output
+      description: Paste from Help & Support → Copy Diagnostics. Review it first; remove anything you do not want public.
+      render: text
+  - type: checkboxes
+    id: privacy-check
+    attributes:
+      label: Privacy check
+      options:
+        - label: I have not included clipboard contents, notes, passwords, or personal files in this report.
+          required: true

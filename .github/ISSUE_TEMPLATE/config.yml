@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: NotchNova on Instagram
+    url: https://www.instagram.com/notch.nova/
+    about: Updates and announcements for NotchNova (@notch.nova).
+  - name: Privacy policy
+    url: https://github.com/naveenn8/notchnova/blob/main/PRIVACY.md
+    about: What NotchNova stores and the few network calls it makes.
+  - name: Terms of use
+    url: https://github.com/naveenn8/notchnova/blob/main/TERMS.md
+    about: Proprietary freeware terms for NotchNova.

@@ -1,14 +1,16 @@
 # Privacy Policy
 
+_Last updated for NotchNova v9.2.1._
+
 NotchNova is a local Mac app. It has no accounts, no analytics, no
 advertising, and no tracking of any kind. This page lists exactly what
 data the app stores, where it stays, and the few cases where anything
-leaves your Mac — each one only when you turn that feature on.
+leaves your Mac.
 
 ## Data that stays on your Mac
 
 Everything below is stored only on your Mac, in
-`~/Library/Application Support/NotchNova/` (owner-only permissions)
+`~/Library/Application Support/NovaNotch/` (owner-only permissions)
 and the app's own preferences. It is never uploaded anywhere.
 
 - **Clipboard history** — text you copy, so you can paste it again
@@ -19,35 +21,69 @@ and the app's own preferences. It is never uploaded anywhere.
   type or drop into the island. Shelf items store file paths and
   links, not copies of your files.
 - **Settings** — appearance, tabs, timers, weather city, stock
-  symbols you added, and similar preferences.
+  symbols you added, update-check preference, and similar preferences.
 - **Activity counters** — today's screen time per app, key-press
   count (a number only, never which keys), focus minutes. These
   reset daily and never leave the Mac.
 
-Settings → Data → **Clear all data** wipes all of the above in one
-click. Deleting the app and the `NotchNova` folder above removes
-every trace.
+Settings → Data → **Clear all data** wipes the data above, removes
+the Launch at Login item, and preserves your update-check choice.
+It does not delete files you created (recordings, screenshots,
+Downloads/NotchNova outputs) or your system clipboard. For a full
+uninstall, also delete the `NovaNotch` folder above,
+`~/Library/Preferences/com.naveen.novanotch.plist`, and
+`~/Library/LaunchAgents/com.naveen.novanotch.plist` if present.
 
-## Data that leaves your Mac (only when you use the feature)
+## Data that leaves your Mac
 
 These are the app's only network calls. Each sends the minimum
-needed, over HTTPS, with no account and no identifier attached:
+needed, over HTTPS, with no account and no identifier attached
+beyond what a normal HTTPS request itself carries (such as your
+IP address and a standard User-Agent header, which the receiving
+service can see as with any web request):
 
 | Feature | Sent to | What is sent | When |
 |---|---|---|---|
+| Update checker | GitHub Releases (`github.com` / `api.github.com`) | A request for the latest NotchNova release info; no telemetry, no account, no device identifier | When you tap Check for Updates, and — if the optional daily auto-check is on (it is on by default; you can turn it off in Settings) — about once a day |
 | Weather | Open-Meteo (`open-meteo.com`) | The city name you typed in Settings | Only if you set a city |
 | Lyrics | LRCLIB (`lrclib.net`) | Artist, track and album name of the song playing | Only while music plays and lyrics are on |
 | Stock ticker | Stooq (`stooq.com`) | The ticker symbols you added | Only if your watchlist is not empty |
-| Web search / translate / dictionary | Google / macOS Dictionary | The text you typed in Search | Only when you press search |
+| Web search / translate | Google, opened in your browser | The text you typed in Search, as part of the Google Search/Translate page opened in your browser | Only when you press search/translate |
+| Dictionary | macOS Dictionary | The word you looked up, handled by macOS Dictionary | Only when you use dictionary lookup |
+| Album artwork | Spotify CDN (`i.scdn.co` and Spotify image hosts) | A request for the playing track's artwork | While Now Playing is active |
+| Homebrew | Homebrew / GitHub | Installer download, package metadata, or packages you choose | Only when you start a Homebrew action; installs/upgrades run visibly in Terminal |
 
-Album artwork is loaded from the URL Spotify itself provides for the
-playing track. Nothing else is fetched. There is no telemetry, no
-crash reporting, no update ping, and no third-party SDK in the app.
+Album artwork is loaded only from allowlisted Spotify CDN hosts.
+Search/translate text is capped before it is opened in your browser;
+do not search or translate secrets. Nothing else is fetched. There is no telemetry, no
+crash reporting, and no third-party SDK in the app. The update
+checker only reads public release information from GitHub; it does
+not send your settings, files, clipboard, or any personal data.
+
+## Help, diagnostics and About
+
+- **Help & Support** and **About/credits** are built into the app and
+  may link out to the project's GitHub repository and Instagram
+  (@notch.nova) in your browser. Opening those links is your choice;
+  those sites then apply their own privacy policies.
+- **Copy Diagnostics** copies a short, plain-text summary to your
+  clipboard so you can paste it into a bug report if you choose:
+  app version/build, macOS version, Mac architecture, basic
+  display/notch information, and permission states only. It does
+  **not** include clipboard contents, notes, file names or paths,
+  passwords, or personal files, and nothing is sent anywhere until
+  you paste it somewhere yourself. Please still review anything you
+  paste into a public issue.
 
 ## Permissions
 
-Permissions are asked only when you first use a feature that needs
-one — never all at launch. Each can be revoked anytime in
+Permission prompts are tied to feature use, not bundled at launch.
+Some local counters/monitors are on by default (clipboard capture,
+key-press count without key content, screen-time per app, Caps Lock
+and drag-snap monitors, screenshot/download folder watchers); their
+data stays on this Mac and capture/features can be turned off or
+cleared in Settings. On a fresh install, Spotify/Apple Music polling
+starts only after you first open Now Playing. Each can be revoked anytime in
 System Settings → Privacy & Security.
 
 | Permission | Why | Asked when |
@@ -60,7 +96,7 @@ System Settings → Privacy & Security.
 | Camera | Camera Mirror tab | You open that tab |
 | Microphone + Speech Recognition | Dictation | You start dictation |
 | Location | Only so macOS reveals your Wi-Fi network name in the Wi-Fi card | You open that card |
-| Automation (Spotify / Apple Music) | Playback control from the notch | First music control |
+| Automation (Spotify / Apple Music) | Now Playing and playback control | First time you open Now Playing / use music control |
 
 Dictation uses Apple's speech recognition; where macOS supports
 on-device recognition it stays on the Mac, otherwise audio is
@@ -80,4 +116,7 @@ stores no audio.
 
 ## Contact
 
-Questions about this policy: open an issue in the GitHub repository.
+Questions about this policy: open an issue in the GitHub repository
+(github.com/naveenn8/notchnova) or see @notch.nova on Instagram.
+Please do not paste passwords, clipboard contents, notes, or personal
+files into a public issue.

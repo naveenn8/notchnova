@@ -1,11 +1,22 @@
-# NotchNova
+<h1 align="center">NotchNova</h1>
 
-A native macOS Dynamic Island that turns the MacBook camera notch into a
-living control centre — music, timers, file shelf, clipboard, system health
-and 80+ small tools, all in one expandable glass island. Built from scratch
-in SwiftUI + AppKit. Local only: no account, no telemetry, no cloud.
+<p align="center">
+  A Dynamic Island for your Mac notch — music, timers, file shelf,
+  clipboard, system health and 80+ small tools in one expandable island.
+</p>
 
-> ~15,500 lines of Swift across 18 files · macOS 14+ · Apple Silicon
+Built from scratch in SwiftUI + AppKit. Local only: no account, no
+telemetry, no cloud. Closed-source freeware, launching free.
+
+> **A small note before you download:** NotchNova is built by a student
+> and is not notarized by Apple yet, so macOS will block it on first
+> launch. Only continue if you trust this project. Your support can
+> help NotchNova reach official Apple distribution with Developer ID
+> signing and notarization.
+
+Current version: **v9.2.1**.
+
+> ~17,400 lines of Swift across 18 files · macOS 14+ · Apple Silicon
 
 <!-- Screenshots coming soon -->
 
@@ -14,7 +25,9 @@ in SwiftUI + AppKit. Local only: no account, no telemetry, no cloud.
 - **Island UI** — pill hugging the real notch, expands on hover/click/drag,
   peek + live activities (music, timer, battery, shelf), works over
   full-screen apps and across Spaces, floating pill on notch-less displays.
-  Neutral Liquid Glass look with a continuous (squircle) corner curve.
+  NotchNova's own v9 orbit design: bottom dock navigation with orbit-ring
+  selection, deep indigo cards, a blue-violet-pink gradient edge, asymmetric
+  orbit-corner cards and an asymmetric island silhouette.
 - **Music** — Spotify / Apple Music now playing, artwork, scrubber,
   synced lyrics with click-to-seek (LRCLIB), volume/brightness HUD in the
   pill instead of the system overlay.
@@ -30,6 +43,23 @@ in SwiftUI + AppKit. Local only: no account, no telemetry, no cloud.
   keyboard window snapping, camera guard, dictation (English + Hindi).
 - **Command palette** — Control-Option-K anywhere: tabs, timers, Keep
   Awake, music, calculator, web search.
+
+## New in v9.2.1
+
+- **Update checker** — check GitHub Releases for a newer version manually,
+  with an optional once-a-day automatic check (on by default, can be turned
+  off in Settings). It reads public release information over HTTPS only;
+  no telemetry and no identifiers beyond a normal HTTPS request/User-Agent.
+  See [PRIVACY.md](PRIVACY.md).
+- **Help & Support** — built-in help, install/Gatekeeper and permissions
+  guidance, and links to report a bug or request a feature.
+- **Copy Diagnostics** — copies app version/build, macOS version,
+  architecture, basic display/notch info and permission states only, so
+  you can paste it into a bug report. No clipboard, notes or personal files.
+- **About & credits**, a **first-run welcome** that explains hover/click,
+  launch at login and permissions, and a **What's New** screen after updates.
+- Launch at login uses the existing LaunchAgent; permissions are still
+  asked only when you first use a feature that needs one.
 
 ## Engineering notes
 
@@ -49,30 +79,69 @@ in SwiftUI + AppKit. Local only: no account, no telemetry, no cloud.
 - **Privacy by design.** Face Unlock was deliberately excluded (it would
   require storing the Mac password). Clipboard skips password managers,
   activity tracking counts keystrokes without recording content, and all
-  data lives in `~/Library/Application Support/NotchNova/`.
+  data lives in `~/Library/Application Support/NovaNotch/`.
+- **Services, only when used:** Open-Meteo (weather), LRCLIB (lyrics),
+  Stooq (stocks), Google Search/Translate opened in your browser,
+  macOS Dictionary, and GitHub Releases for the update checker.
+  No account, no telemetry, no cloud sync.
 
 ## Download & install
 
-NotchNova launches free. The first DMG will appear in
-[Releases](../../releases) shortly.
+NotchNova launches free. The early-access DMG will be published in
+[Releases](../../releases) (`NotchNova-9.2.1.dmg` for v9.2.1).
 
 1. Download the DMG from Releases and open it.
 2. Drag **NotchNova** into **Applications**.
-3. First launch: right-click the app → **Open** (or System Settings →
-   Privacy & Security → **Open Anyway**). This one-time step is needed
-   because the app is not yet notarized by Apple.
-4. Hover or click the notch — the island expands. No Dock icon;
+3. NotchNova is not notarized by Apple, so macOS will block it on first
+   launch. Only continue if you trust this project. Open the app once
+   and close the warning, then go to System Settings → Privacy &
+   Security and click **Open Anyway**. Do not disable Gatekeeper.
+4. Hover or click the notch — the island expands. A first-run welcome
+   explains hover/click, launch at login and permissions. No Dock icon;
    a menu-bar icon is provided instead.
 
-Requires macOS 14+ on Apple Silicon.
+Requires macOS 14+ on Apple Silicon. The source code is private and is
+not published in this repository; this repo holds the public docs,
+logo and release downloads only.
 
 ## Privacy
 
-Local only: no account, no telemetry, no cloud. Full details in
-[PRIVACY.md](PRIVACY.md).
+Local only: no account, no telemetry, no cloud. The only network calls
+are the feature services and the GitHub Releases update checker listed
+in [PRIVACY.md](PRIVACY.md).
+
+## Help NotchNova go official
+
+NotchNova started as a student project, built with a simple dream: to
+turn the Mac notch into something genuinely useful. It is free to use,
+but official Apple distribution is not free. Developer ID signing and
+notarization require an Apple Developer membership, and that is the
+next big step for this project.
+
+If NotchNova makes your Mac feel a little more alive, you can help it
+grow:
+
+- Try the early-access build and share honest feedback.
+- Report bugs and request features through GitHub Issues.
+- Share NotchNova with a Mac user who would enjoy it.
+- Follow [@notch.nova](https://www.instagram.com/notch.nova/) for the
+  journey from student project to official Apple distribution.
+
+Every download, share and kind word brings NotchNova closer to a
+proper notarized release. Thank you for believing in an independent
+student-built app.
+
+For help, use Help & Support / Copy Diagnostics in the app or open an
+issue here. Please do not paste clipboard contents, notes, passwords
+or personal files into a public issue.
+
+## Terms
+
+NotchNova is proprietary freeware: free to download and use, with no
+source-code licence. See [TERMS.md](TERMS.md).
 
 ## Free & premium
 
 NotchNova is launching completely free. Later, a small one-time
-premium unlock (₹200) will add extra features — the free version
+premium unlock (₹200) may add extra features — the free version
 stays free.
