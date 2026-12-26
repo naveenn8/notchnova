@@ -1,249 +1,116 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NotchNova — Dynamic Island for Mac</title>
-<meta name="description" content="NotchNova is a Dynamic Island for the MacBook notch. Music, file shelf, clipboard, timer and tools for macOS 14+.">
-<meta name="author" content="Naveen Kumar">
-<link rel="canonical" href="https://naveenn8.github.io/notchnova/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="NotchNova">
-<meta property="og:title" content="NotchNova — Dynamic Island for Mac">
-<meta property="og:description" content="Music, file shelf, clipboard, timer and tools in the MacBook notch.">
-<meta property="og:url" content="https://naveenn8.github.io/notchnova/">
-<meta property="og:image" content="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NotchNova","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg","url":"https://naveenn8.github.io/notchnova/","author":{"@type":"Person","name":"Naveen Kumar"}}
-</script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchNova: make your MacBook notch useful</title>
+<meta name="description" content="A free app that puts music, a file shelf and clipboard history in your MacBook notch. macOS 14+ on Apple Silicon."><link rel="canonical" href="https://naveenn8.github.io/notchnova/">
+<meta property="og:type" content="website"><meta property="og:title" content="NotchNova: make your MacBook notch useful"><meta property="og:description" content="A free app that puts music, a file shelf and clipboard history in your MacBook notch. macOS 14+ on Apple Silicon."><meta property="og:url" content="https://naveenn8.github.io/notchnova/"><meta property="og:image" content="https://naveenn8.github.io/notchnova/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png">
 <style>
-:root{--bg:#0b0c0e;--card:#121216;--slate:#262931;--rim:#404752;--taupe:#735d5a;--copper:#c79980;--sunrise:#d9a37a;--gold:#ecbf90;--pearl:#f5ede4;--muted:#b3a99c;--line:rgba(199,153,128,.16)}
+:root{--bg:#0b0c0e;--card:#121216;--line:rgba(199,153,128,.18);--copper:#c79980;--gold:#ecbf90;--pearl:#f5ede4;--muted:#b3a99c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--pearl);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;line-height:1.6}
-a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:10;background:rgba(11,12,14,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--pearl);font-weight:700}
-.brand img{width:32px;height:32px;border-radius:8px}
-.navlinks{display:flex;align-items:center;gap:22px;font-size:14.5px}
-.navlinks a{color:var(--muted)}.navlinks a:hover{color:var(--pearl);text-decoration:none}
-.btn{display:inline-block;background:linear-gradient(120deg,var(--copper),var(--sunrise) 55%,var(--gold));color:#1a120b!important;font-weight:700;padding:12px 24px;border-radius:12px;transition:transform .18s}
-.btn:hover{transform:translateY(-1px);text-decoration:none}
-.btn.small{padding:8px 16px;border-radius:10px}
-.hero{padding:72px 0 56px}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
-.hero-logo{width:76px;height:76px;border-radius:18px;border:1px solid var(--line)}
-h1{font-size:clamp(40px,5.5vw,60px);line-height:1.05;margin:22px 0 8px;letter-spacing:-.5px}
-.subtitle{font-size:clamp(20px,2.6vw,27px);color:var(--sunrise);margin:0 0 14px;font-weight:600}
-.lede{color:var(--muted);font-size:17px;margin:0 0 22px}
-.badge{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13.5px;color:var(--gold);margin-bottom:26px}
-.mac{background:linear-gradient(180deg,#1a1c20,#101114);border:1px solid var(--rim);border-radius:20px;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
-.screen{border-radius:12px;background:radial-gradient(520px 260px at 50% -40px,rgba(217,163,122,.3),transparent 62%),linear-gradient(165deg,#241c18,#141519 60%);min-height:320px;padding:0 16px 18px;overflow:hidden}
-.menubar{display:flex;justify-content:space-between;color:#d8cfc2;font-size:11.5px;padding:7px 4px}
-.island{margin:2px auto 0;max-width:420px;background:rgba(10,10,12,.94);border:1px solid rgba(236,191,144,.25);border-radius:24px;padding:14px 18px 18px;transition:transform .4s cubic-bezier(.2,.9,.25,1.15)}
-.island:hover{transform:scale(1.02)}
-.notchbar{width:112px;height:19px;background:#000;border-radius:0 0 12px 12px;margin:-14px auto 10px}
-.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{background:transparent;border:1px solid transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px;cursor:pointer}
-.tabs button.on{background:rgba(217,163,122,.2);color:var(--pearl);border-color:rgba(236,191,144,.35)}
-.panel{display:none;min-height:118px;animation:fade .3s ease}
-.panel.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.panel h3{margin:0 0 8px;font-size:15px}
-.row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px solid rgba(245,237,228,.06);font-size:13.5px}
-.row:last-child{border-bottom:0}.row span{color:var(--muted)}.row b{font-weight:600;text-align:right}
-.eq{display:flex;gap:3px;align-items:flex-end;height:30px;margin:10px 0}
-.eq i{width:4px;border-radius:2px;background:linear-gradient(180deg,var(--gold),var(--copper));animation:eq 1s ease-in-out infinite alternate}
-@keyframes eq{from{height:25%}to{height:100%}}
-.big{font-size:34px;color:var(--gold);font-weight:700;line-height:1.15}
-section{padding:56px 0 8px}
-h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 28px;letter-spacing:-.3px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .2s,border-color .2s}
-.card:hover{transform:translateY(-3px);border-color:rgba(236,191,144,.4)}
-.card h3{margin:0 0 5px;font-size:17px}
-.card p{margin:0;color:var(--muted);font-size:14.5px}
-.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px 12px}
-.group h3{margin:0 0 6px;font-size:15.5px;color:var(--gold)}
-.group ul{list-style:none;margin:0;padding:0}
-.group li{padding:5px 0 5px 22px;position:relative;color:#ddd3c6;font-size:14px;border-bottom:1px solid rgba(245,237,228,.04)}
-.group li:last-child{border-bottom:0}
-.group li:before{content:"✓";position:absolute;left:1px;color:var(--copper);font-weight:700}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(120deg,var(--copper),var(--gold));color:#1a120b;margin-bottom:12px}
-.step p{margin:0;color:var(--muted);font-size:14.5px}
-.open{border:1px solid rgba(236,191,144,.35);background:rgba(217,163,122,.06);border-radius:16px;padding:20px 24px}
-.open h3{margin:0 0 8px;font-size:16px}
-.open p{margin:0;color:var(--muted);font-size:14.5px}
-.open code{word-break:break-all;font-size:12.5px}
-.text{color:var(--muted);max-width:46em;margin:0}
-.text+.text{margin-top:8px}
-footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 40px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-.reveal.in{opacity:1;transform:none}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.grid,.groups,.steps{grid-template-columns:1fr}.navlinks a:not(.btn){display:none}.hero{padding-top:48px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
-<nav><div class="wrap">
-<a class="brand" href="#"><img src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova logo">NotchNova</a>
-<div class="navlinks">
-<a href="#features">Features</a>
-<a href="#more">More features</a>
-<a href="#install">Install</a>
-<a href="https://github.com/naveenn8/notchnova">GitHub</a>
-<a class="btn small" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download</a>
-</div>
-</div></nav>
-
-<header class="hero"><div class="wrap"><div class="hero-grid">
-<div>
-<img class="hero-logo" src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="NotchNova logo">
-<h1>NotchNova</h1>
-<p class="subtitle">Dynamic Island for Mac</p>
-<p class="lede">Music, file shelf, clipboard, timer and tools in the MacBook notch.</p>
-<div><span class="badge">2.73 MB · Native Swift · macOS 14+</span></div>
-<a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download v0.1</a>
-</div>
-<div class="mac"><div class="screen">
-<div class="menubar"><span>Finder&nbsp;&nbsp;File&nbsp;&nbsp;Edit</span><span>Sat 26 Dec&nbsp;&nbsp;8:21 PM</span></div>
-<div class="island">
-<div class="notchbar"></div>
-<div class="tabs">
-<button class="on" data-p="home">Home</button><button data-p="music">Music</button><button data-p="shelf">Shelf</button><button data-p="health">Health</button><button data-p="timer">Timer</button>
-</div>
-<div class="panel on" id="p-home">
-<h3>8:21 PM · Saturday</h3>
-<div class="row"><span>Weather</span><b>18° · Clear</b></div>
-<div class="row"><span>Next event</span><b>9:00 PM</b></div>
-<div class="row"><span>Battery</span><b>80%</b></div>
-</div>
-<div class="panel" id="p-music">
-<h3>Now Playing</h3>
-<div class="eq"><i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.75s"></i><i style="animation-delay:.9s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i></div>
-<div class="row"><span>Lyrics</span><b>Synced</b></div>
-</div>
-<div class="panel" id="p-shelf">
-<h3>File Shelf</h3>
-<div class="row"><span>Screenshot.png</span><b>Added</b></div>
-<div class="row"><span>notes.pdf</span><b>Share · Zip</b></div>
-<div class="row"><span>project.zip</span><b>AirDrop</b></div>
-</div>
-<div class="panel" id="p-health">
-<h3>Cleaner</h3>
-<div class="row"><span>App leftovers</span><b>1.84 GB</b></div>
-<div class="row"><span>Caches</span><b>642 MB</b></div>
-<div class="row"><span>Selected</span><b>Trash</b></div>
-</div>
-<div class="panel" id="p-timer">
-<h3>Pomodoro</h3>
-<div class="big">24:59.87</div>
-<div class="row"><span>Mode</span><b>Focus</b></div>
-</div>
-</div>
-</div></div>
-</div></div></header>
-
-<main>
-<section id="features"><div class="wrap">
-<h2 class="reveal">Features</h2>
-<div class="grid">
-<article class="card reveal"><h3>Dynamic Island</h3><p>Hover to peek, click to open.</p></article>
-<article class="card reveal"><h3>Music &amp; Lyrics</h3><p>Spotify, Apple Music, synced lyrics.</p></article>
-<article class="card reveal"><h3>File Shelf</h3><p>Drag files in and out.</p></article>
-<article class="card reveal"><h3>Clipboard</h3><p>History, search and pins.</p></article>
-<article class="card reveal"><h3>Deep Cleaner</h3><p>App leftovers, caches, preview first.</p></article>
-<article class="card reveal"><h3>Health</h3><p>RAM, SSD, battery, processes.</p></article>
-<article class="card reveal"><h3>Search</h3><p>Spotlight inside, Google outside.</p></article>
-<article class="card reveal"><h3>Timer</h3><p>Pomodoro, countdown, stopwatch, laps.</p></article>
-<article class="card reveal"><h3>Notes &amp; Weather</h3><p>Save notes. Location weather.</p></article>
-<article class="card reveal"><h3>Camera</h3><p>Mirror, switch, capture photo.</p></article>
-<article class="card reveal"><h3>Command Palette</h3><p>Control-Option-K for quick actions.</p></article>
-<article class="card reveal"><h3>Window Snap &amp; HUD</h3><p>Snap windows. Volume, brightness HUD.</p></article>
-</div>
-</div></section>
-
-<section id="more"><div class="wrap">
-<h2 class="reveal">More features</h2>
-<div class="groups">
-<div class="group reveal"><h3>Island &amp; Home</h3><ul>
+body{margin:0;background:var(--bg);color:var(--pearl);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;overflow-x:hidden}
+a{color:var(--gold)}.wrap{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:9;background:rgba(11,12,14,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--pearl);text-decoration:none}.brand img{width:32px;height:32px;border-radius:8px}
+.btn{display:inline-block;border:0;cursor:pointer;font-family:inherit;font-weight:700;font-size:16px;line-height:1.4;padding:14px 28px;border-radius:14px;background:linear-gradient(120deg,var(--copper),var(--gold));color:#1a120b;text-decoration:none}
+.btn.small{padding:8px 16px;font-size:14px;border-radius:10px}.btn.ghost{background:none;color:var(--gold);border:1px solid var(--line)}
+header{text-align:center;padding:64px 0 24px;background:radial-gradient(700px 380px at 50% 0,rgba(217,163,122,.16),transparent 70%)}
+h1{font-size:clamp(38px,6.4vw,70px);line-height:1.05;letter-spacing:-.03em;margin:0 auto 16px;max-width:14ch}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+.lede{color:var(--muted);font-size:19px;margin:0 auto 28px;max-width:34em}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.phone{display:none}
+.meta{font-size:14px;color:var(--muted);margin:16px 0 0}.meta+.meta{margin-top:4px}
+.screen{container-type:inline-size;position:relative;text-align:left;border:1px solid #383d47;border-radius:22px;padding:0 3% 36px;background:radial-gradient(90% 80% at 50% 0,#4a3429,#17181d 75%);box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden}
+.hero-demo{max-width:860px;margin:44px auto 0;padding-bottom:64px}
+.island{position:relative;margin:auto;max-width:680px;background:#0a0a0d;border:1px solid rgba(236,191,144,.22);border-top:0;border-radius:0 0 34px 34px;transition:max-width .5s cubic-bezier(.2,.9,.25,1.1)}
+.notch{width:130px;height:24px;background:#000;border-radius:0 0 14px 14px;margin:auto}
+.body{height:232px;padding:8px 26px;overflow:hidden;transition:height .5s,opacity .3s}
+.panel{display:none;animation:in .35s ease}.panel.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.closed .island{max-width:200px;border-radius:0 0 18px 18px}.closed .body,.closed .dock{height:0;opacity:0;padding-block:0;border:0;overflow:hidden}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dock{display:flex;align-items:center;justify-content:space-around;padding:8px 14px 12px;border-top:1px solid var(--line);background:#14151a;border-radius:0 0 33px 33px}
+.mark{font-style:normal;font-weight:800;color:var(--gold);border:2px solid var(--copper);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.tab{display:flex;flex-direction:column;align-items:center;background:none;border:0;color:var(--muted);font-family:inherit;font-weight:600;font-size:11px;line-height:1.6;padding:0}
+button.tab{cursor:pointer}.tab b{padding:4px 12px 0;border:1px solid transparent;border-radius:50%}.tab.on{color:var(--pearl)}.tab.on b{border-color:var(--copper);color:var(--gold)}
+.time{font-size:38px;font-weight:700;color:var(--gold);line-height:1.2}.time em{font-size:24px;font-style:normal}
+.sub{color:var(--muted);font-size:13px}
+.stats,.files{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.stat,.file,.item,.search{background:#17181e;border-radius:14px}.stat{padding:22px 12px}.stat b{display:block;font-size:19px}.stat small,.item small,.ring small{color:var(--muted);font-size:12px}
+.files{grid-template-columns:repeat(3,1fr);margin-top:14px}.file{padding:18px;text-align:center;font-size:13px}.file i{display:block;font-style:normal;font-weight:800;color:var(--gold);margin-bottom:8px}
+.chips{display:flex;gap:8px;margin-top:16px}.chips span{padding:5px 14px;border-radius:99px;background:#1d1e25;font-size:13px}.chips .sel{background:var(--copper);color:#1a120b}.center{justify-content:center;margin:0}
+.search{padding:10px 14px;color:var(--muted);font-size:13px;margin-bottom:10px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;margin-bottom:8px;font-size:14px}.item span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.item small{white-space:nowrap}
+.music{display:flex;gap:22px;align-items:center;height:210px}.art{width:150px;height:150px;border-radius:18px;flex:none;background:radial-gradient(circle at 50% 62%,#ffd9a8 0 17%,transparent 18%),linear-gradient(#2b2350,#c0655a 62%,#1b1420 63%)}
+.track{flex:1;min-width:0}.track h4{margin:0;font-size:22px}.seek{height:5px;background:#2c2e37;border-radius:9px;margin:20px 0}.seek i{display:block;height:100%;width:62%;background:var(--gold);border-radius:9px}
+.ctl{display:flex;gap:30px;justify-content:center;align-items:center}.ctl b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--copper);color:#1a120b}
+.eq{display:flex;gap:4px;align-items:flex-end;height:40px}.eq i{width:4px;height:100%;background:var(--gold);border-radius:3px;transform-origin:bottom;animation:eq .7s ease-in-out infinite alternate}.eq i:nth-child(2n){animation-delay:-.4s}.eq i:nth-child(3n){animation-delay:-.2s}@keyframes eq{from{transform:scaleY(.2)}}
+.ring{width:172px;height:172px;margin:14px auto 0;border-radius:50%;border:8px solid #24262e;border-top-color:var(--gold);display:grid;place-content:center;text-align:center}.ring b{font-size:36px}
+@container (max-width:560px){.body{padding-inline:14px}.tab{font-size:9px}.tab b{padding-inline:6px}.mark{display:none}.dock{padding-inline:4px}.stats{grid-template-columns:repeat(2,1fr);margin-top:10px}.stat{padding:5px 10px}.stat b{font-size:16px;line-height:1.3}.stat small{display:block;line-height:1.3}.time{font-size:30px}.art{width:84px;height:84px}.music{gap:14px}.eq{display:none}.ctl{gap:16px}.files{gap:6px}.file{padding:14px 4px;min-width:0;font-size:11px}.files{grid-template-columns:repeat(3,minmax(0,1fr))}.chips span{padding-inline:10px;font-size:12px}}
+.pause{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;margin-top:10px;font-size:13px}
+.feature{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding:56px 0}.flip .copy{order:2}.feature p{color:var(--muted);margin:0 0 10px;font-size:18px}.feature .note{font-size:14px;color:var(--gold)}
+.block{padding:56px 0 0}.grid,.groups,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.card,.group,.step,details.q,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.card h3,.step h3,.group h3{margin:0 0 4px;font-size:16px}.card p,.step p{margin:0;color:var(--muted);font-size:14.5px}
+.group ul{margin:0;padding-left:18px;color:#ddd3c6;font-size:14px}summary{cursor:pointer;font-weight:700}.all{margin-top:14px}
+details.q{margin-top:10px}details.q p{color:var(--muted);margin:10px 0 0}
+.box{margin-top:14px}code{word-break:break-all;font-size:12px}
+.end{text-align:center;padding:80px 0 20px}footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0;color:var(--muted);font-size:14px}
+@media(max-width:820px){.feature{grid-template-columns:1fr;gap:24px;padding:36px 0}.flip .copy{order:0}.grid,.groups,.steps{grid-template-columns:1fr}header{padding-top:40px}}
+@media(pointer:coarse),(max-width:600px){.phone{display:inline-block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="wrap"><a class="brand" href="#"><img src="https://raw.githubusercontent.com/naveenn8/notchnova/main/logo.png" alt="">NotchNova</a><a class="btn small" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download</a></div></nav>
+<header><div class="wrap"><h1>Make your MacBook notch useful</h1><p class="lede">Music, files and clipboard history, right where the notch is. Hover to peek, click to open.</p><div class="cta"><a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download free</a><button type="button" class="btn ghost phone">Copy link for your Mac</button></div>
+<p class="meta">Free · macOS 14+ · Apple Silicon · 2.73 MB</p><p class="meta">Not notarized by Apple yet. <a href="#install">See how to open it</a></p>
+<div class="hero-demo"><div class="screen " id="demo"><div class="island"><div class="notch"></div><div class="body"><div class="panel on" data-n="Home"><div class="time">9:41 <em>PM</em></div><div class="sub">Saturday, 26 December</div><div class="stats"><div class="stat"><b>80%</b><small>Battery</small></div><div class="stat"><b>10.6 GB</b><small>of 16 GB RAM</small></div><div class="stat"><b>Cool</b><small>Thermal state</small></div><div class="stat"><b>17%</b><small>CPU</small></div></div></div><div class="panel" data-n="Music"><div class="music"><div class="art"></div><div class="track"><h4>Evening Drive</h4><div class="sub">Demo track</div><div class="seek"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z"/></svg></div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="panel" data-n="Shelf"><div class="sub">Drag files, links or text onto the notch</div><div class="files"><div class="file"><i>PNG</i><span>Screenshot</span></div><div class="file"><i>PDF</i><span>Notes</span></div><div class="file"><i>ZIP</i><span>Project</span></div></div><div class="chips"><span>AirDrop</span><span>Zip</span><span>Share</span></div></div><div class="panel" data-n="Clipboard"><div class="search">Search clipboard</div><div class="item"><span>Meeting at 4 PM, Room 12</span><small>Pinned</small></div><div class="item"><span>github.com/naveenn8/notchnova</span><small>Link</small></div><div class="item"><span>The quick brown fox</span><small>19 characters</small></div></div><div class="panel" data-n="Timer"><div class="chips center"><span class="sel">Pomodoro</span><span>Timer</span><span>Stopwatch</span></div><div class="ring"><b>25:00</b><small>Focus session</small></div></div><div class="panel" data-n="Notes"><div class="sub">Quick note, saved on this Mac</div><div class="search" style="height:170px;margin-top:10px">Jot it here, close the island, it stays.</div></div></div><div class="dock"><i class="mark">N</i><button type="button" class="tab on" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</button><button type="button" class="tab" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</button><button type="button" class="tab" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</button><button type="button" class="tab" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</button><button type="button" class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</button><button type="button" class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</button></div></div></div><button type="button" class="pause" id="pause">Pause preview</button><div class="meta">Interface preview with sample data. Click a tab to try it.</div></div></div></header>
+<main><div class="wrap">
+<section class="feature"><div class="copy"><h2>Your music, one hover away</h2><p>Play, pause and skip without opening another window.</p><p class="note">Works with Spotify and Apple Music, with synced lyrics.</p></div><div role="img" aria-label="Music panel preview"><div class="screen "><div class="island"><div class="notch"></div><div class="body"><div class="panel on"><div class="music"><div class="art"></div><div class="track"><h4>Evening Drive</h4><div class="sub">Demo track</div><div class="seek"><i></i></div><div class="ctl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6l-8 6 8 6zM21 6l-8 6 8 6z"/></svg><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l8 6-8 6zM13 6l8 6-8 6z"/></svg></div></div><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div></div><div class="dock"><i class="mark">N</i><span class="tab" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</span><span class="tab on" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</span><span class="tab" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</span><span class="tab" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</span><span class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</span><span class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</span></div></div></div></div></section>
+<section class="feature flip"><div class="copy"><h2>Park files in the notch</h2><p>Drop a file up top, switch apps, then drag it out where you need it.</p><p class="note">AirDrop, zip and share from the same place.</p></div><div role="img" aria-label="Shelf panel preview"><div class="screen "><div class="island"><div class="notch"></div><div class="body"><div class="panel on"><div class="sub">Drag files, links or text onto the notch</div><div class="files"><div class="file"><i>PNG</i><span>Screenshot</span></div><div class="file"><i>PDF</i><span>Notes</span></div><div class="file"><i>ZIP</i><span>Project</span></div></div><div class="chips"><span>AirDrop</span><span>Zip</span><span>Share</span></div></div></div><div class="dock"><i class="mark">N</i><span class="tab" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</span><span class="tab" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</span><span class="tab on" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</span><span class="tab" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</span><span class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</span><span class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</span></div></div></div></div></section>
+<section class="feature"><div class="copy"><h2>Find what you copied earlier</h2><p>Search your clipboard history and pin what you use often.</p><p class="note">Copies from password managers are not captured.</p></div><div role="img" aria-label="Clipboard panel preview"><div class="screen "><div class="island"><div class="notch"></div><div class="body"><div class="panel on"><div class="search">Search clipboard</div><div class="item"><span>Meeting at 4 PM, Room 12</span><small>Pinned</small></div><div class="item"><span>github.com/naveenn8/notchnova</span><small>Link</small></div><div class="item"><span>The quick brown fox</span><small>19 characters</small></div></div></div><div class="dock"><i class="mark">N</i><span class="tab" data-p="Home"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></b>Home</span><span class="tab" data-p="Music"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></b>Music</span><span class="tab" data-p="Shelf"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5"/></svg></b>Shelf</span><span class="tab on" data-p="Clipboard"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6v16h12V5h-2M9 3h6v4H9z"/></svg></b>Clipboard</span><span class="tab" data-p="Timer"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></svg></b>Timer</span><span class="tab" data-p="Notes"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13v7H5V6h7M10 14l1-4 8-8 3 3-8 8z"/></svg></b>Notes</span></div></div></div></div></section>
+<section class="block"><h2>Also inside</h2><div class="grid"><div class="card"><h3>Timers</h3><p>Pomodoro, countdown and stopwatch with laps.</p></div><div class="card"><h3>Cleaner</h3><p>Finds app leftovers and caches. You preview before anything is removed.</p></div><div class="card"><h3>Mac health</h3><p>RAM, storage, battery and processes.</p></div><div class="card"><h3>Command palette</h3><p>Press Control, Option and K for quick actions.</p></div><div class="card"><h3>OCR and QR</h3><p>Grab text or scan codes on your Mac.</p></div><div class="card"><h3>Window snap</h3><p>Arrange windows from the keyboard.</p></div></div>
+<details class="box all"><summary>See all features</summary><div class="groups">
+<div class="group"><h3>Island &amp; Home</h3><ul>
 <li>Peek, Click and Nothing modes</li><li>Hide when idle</li><li>Live activities</li><li>Pin island open</li><li>Home cards</li><li>App launcher</li><li>Floating pill</li><li>Launch at login</li><li>Menu-bar menu</li>
 </ul></div>
-<div class="group reveal"><h3>Music &amp; Audio</h3><ul>
+<div class="group"><h3>Music &amp; Audio</h3><ul>
 <li>Playback controls</li><li>Synced lyrics</li><li>Open source track</li><li>Visualiser</li><li>Output switcher</li><li>Mic mute</li><li>Focus sounds</li><li>Caps Lock HUD</li>
 </ul></div>
-<div class="group reveal"><h3>Files &amp; Shelf</h3><ul>
+<div class="group"><h3>Files &amp; Shelf</h3><ul>
 <li>Screenshot to Shelf</li><li>Download alerts</li><li>Zip and unzip</li><li>AirDrop and Share</li><li>Copy path</li><li>Image converter</li><li>Image compressor</li><li>Video to GIF</li><li>Merge PDFs</li><li>Eject drives</li>
 </ul></div>
-<div class="group reveal"><h3>Clipboard &amp; Text</h3><ul>
+<div class="group"><h3>Clipboard &amp; Text</h3><ul>
 <li>Clipboard search</li><li>Pinned items</li><li>Plain-text paste</li><li>Clean links</li><li>Text snippets</li><li>Emoji picker</li><li>Dictation</li><li>Notes export</li>
 </ul></div>
-<div class="group reveal"><h3>Cleaner &amp; Health</h3><ul>
+<div class="group"><h3>Cleaner &amp; Health</h3><ul>
 <li>Deleted-app leftovers</li><li>Browser caches</li><li>Xcode data</li><li>Developer caches</li><li>Old installers</li><li>Large old files</li><li>App uninstaller</li><li>RAM and swap</li><li>SSD space</li><li>Battery health</li><li>Wi-Fi and Bluetooth</li><li>Listening ports</li>
 </ul></div>
-<div class="group reveal"><h3>Focus &amp; Time</h3><ul>
+<div class="group"><h3>Focus &amp; Time</h3><ul>
 <li>Pomodoro</li><li>Countdown</li><li>Stopwatch laps</li><li>Reminders</li><li>To-dos</li><li>Calendar</li><li>World clock</li><li>Screen time</li><li>Eye-break reminders</li><li>Keep Awake</li><li>Stock watchlist</li>
 </ul></div>
-<div class="group reveal"><h3>Tools</h3><ul>
+<div class="group"><h3>Tools</h3><ul>
 <li>Calculator</li><li>Unit converter</li><li>Currency converter</li><li>OCR</li><li>QR scanner</li><li>Colour picker</li><li>Screen recording</li><li>Teleprompter</li><li>Shortcuts runner</li><li>Keyboard cleaner</li><li>Keystroke visualiser</li><li>Cursor highlighter</li>
 </ul></div>
-<div class="group reveal"><h3>Privacy</h3><ul>
+<div class="group"><h3>Privacy</h3><ul>
 <li>Local storage</li><li>No account</li><li>No telemetry</li><li>Permission status</li><li>Camera Guard</li><li>Copy Diagnostics</li><li>Clear all data</li><li>Update checker</li>
 </ul></div>
-<div class="group reveal"><h3>Customisation</h3><ul>
+<div class="group"><h3>Customisation</h3><ul>
 <li>Island width and height</li><li>Corner radius</li><li>Glass styles</li><li>Accent colours</li><li>Hover delay</li><li>Default tab</li><li>Alert sounds</li><li>Weather location</li>
 </ul></div>
-</div>
-</div></section>
-
-<section id="install"><div class="wrap">
-<h2 class="reveal">Install</h2>
-<div class="steps">
-<div class="step reveal"><b>1</b><p>Download and open <strong>NotchNova.dmg</strong>.</p></div>
-<div class="step reveal"><b>2</b><p>Drag <strong>NotchNova.app</strong> into Applications.</p></div>
-<div class="step reveal"><b>3</b><p>Open NotchNova from Applications.</p></div>
-</div>
-<div class="open reveal">
-<h3>If it does not open</h3>
-<p>NotchNova is not notarized yet. Open it once, close the warning, then go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>. Do not disable Gatekeeper.</p>
-<p style="margin-top:10px">SHA-256: <code>442a2a659465763d0fa4438f73273948f13c1c16fdd7c1e9b1855f69159b7eeb</code></p>
-</div>
-</div></section>
-
-<section id="privacy"><div class="wrap">
-<h2 class="reveal">Privacy</h2>
-<p class="text reveal">Clipboard, notes, shelf items and settings stay on your Mac.</p>
-<p class="text reveal">No account, analytics or tracking.</p>
-</div></section>
-
-<section id="about"><div class="wrap">
-<h2 class="reveal">About</h2>
-<p class="text reveal"><strong style="color:var(--pearl)">Built by Naveen Kumar.</strong></p>
-<p class="text reveal">Help us to improve: <a href="mailto:naveen93699@gmail.com">naveen93699@gmail.com</a> · <a href="mailto:itsnaveendwivedi@gmail.com">itsnaveendwivedi@gmail.com</a></p>
-<p class="text reveal"><a href="https://www.instagram.com/notch.nova/">Instagram @notch.nova</a> · <a href="https://github.com/naveenn8/notchnova">GitHub</a></p>
-</div></section>
-</main>
-
-<footer><div class="wrap">
-<div><strong style="color:var(--pearl)">NotchNova</strong> v0.1 · Built by Naveen Kumar</div>
-<a class="btn small" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download</a>
-</div></footer>
-
+</details></section>
+<section class="block" id="privacy"><h2>Your data stays on your Mac</h2><div class="box">No account, analytics or tracking. Some features do go online: weather, lyrics, stocks, search and translate, and the update check. The automatic update check runs once a day and you can turn it off. <a href="https://github.com/naveenn8/notchnova/blob/main/PRIVACY.md">Read the privacy policy</a></div></section>
+<section class="block" id="install"><h2>Install in three steps</h2><div class="steps"><div class="step"><h3>1. Open the file</h3><p>Download and open NotchNova.dmg.</p></div><div class="step"><h3>2. Move the app</h3><p>Drag NotchNova into Applications.</p></div><div class="step"><h3>3. Allow it once</h3><p>Open it and close the warning. Go to System Settings, then Privacy &amp; Security, and click Open Anyway.</p></div></div>
+<div class="box">Do not disable Gatekeeper.<br>SHA-256: <code>442a2a659465763d0fa4438f73273948f13c1c16fdd7c1e9b1855f69159b7eeb</code></div></section>
+<section class="block"><h2>Questions</h2><details class="q"><summary>Is it free?</summary><p>Yes, v0.1 is free. A small one-time premium unlock (₹200) may come later for extra features. The free version stays free.</p></details><details class="q"><summary>Will it run on my Mac?</summary><p>You need macOS 14 or later on Apple Silicon.</p></details><details class="q"><summary>What if my screen has no notch?</summary><p>NotchNova shows a floating pill instead.</p></details><details class="q"><summary>Why does macOS block it?</summary><p>It is not notarized by Apple yet. Only continue if you trust this project.</p></details><details class="q"><summary>Is it open source?</summary><p>No. It is free to use, but the source code is private.</p></details></section>
+<section class="end"><h2>Give your notch a job</h2><p class="meta">Free for macOS 14+ on Apple Silicon</p><br><div class="cta"><a class="btn" href="https://github.com/naveenn8/notchnova/releases/download/v0.1/NotchNova.dmg">Download free</a><button type="button" class="btn ghost phone">Copy link for your Mac</button></div></section>
+</div></main>
+<footer><div class="wrap">NotchNova v0.1 · Built by Naveen Kumar<br><a href="mailto:naveen93699@gmail.com">naveen93699@gmail.com</a> · <a href="mailto:itsnaveendwivedi@gmail.com">itsnaveendwivedi@gmail.com</a><br><a href="https://www.instagram.com/notch.nova/">Instagram</a> · <a href="https://github.com/naveenn8/notchnova">GitHub</a></div></footer>
 <script>
-var tabs=[].slice.call(document.querySelectorAll(".tabs button")),idx=0,timer;
-function show(i){idx=i;tabs.forEach(function(t,j){t.classList.toggle("on",j===i);document.getElementById("p-"+t.dataset.p).classList.toggle("on",j===i)})}
-function cycle(){timer=setInterval(function(){show((idx+1)%tabs.length)},3200)}
-tabs.forEach(function(t,i){t.addEventListener("click",function(){clearInterval(timer);show(i);cycle()})});
-cycle();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
-document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
-</script>
-</body>
-</html>
+var demo=document.getElementById('demo'),tabs=[].slice.call(demo.querySelectorAll('button.tab')),i=-1,t,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,pb=document.getElementById('pause');
+function show(n){i=n;demo.classList.remove('closed');tabs.forEach(function(b,j){b.classList.toggle('on',j===n);b.setAttribute('aria-pressed',j===n)});demo.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('on',p.dataset.n===tabs[n].dataset.p)})}
+function run(){clearInterval(t);pb.textContent=paused?'Play preview':'Pause preview';if(!paused)t=setInterval(function(){show((i+1)%tabs.length)},3000)}
+tabs.forEach(function(b,n){b.onclick=function(){show(n);paused=true;run()}});
+pb.onclick=function(){paused=!paused;run()};
+if(paused){show(0);run()}else{demo.classList.add('closed');setTimeout(function(){show(0);run()},900)}
+document.querySelectorAll('.phone').forEach(function(b){b.onclick=function(){var u=location.href.split('#')[0];
+ if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied'},function(){prompt('Copy this link',u)})}
+ else prompt('Copy this link',u)}});
+</script></body></html>
