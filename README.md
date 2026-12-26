@@ -24,6 +24,23 @@ Current version: **v0.1** — first public release, available now.
 
 > ~17,400 lines of Swift across 18 files · macOS 14+ · Apple Silicon
 
+## ⚠️ If NotchNova does not open
+
+NotchNova is not notarized by Apple yet, so macOS may block the first launch. This is expected.
+
+1. Drag **NotchNova.app** into **Applications**.
+2. Open **Applications** and double-click **NotchNova** once.
+3. If macOS shows a warning, click **Done** or close the warning. Do not move the app to Trash.
+4. Open **System Settings → Privacy & Security**.
+5. Scroll down to the **Security** section.
+6. Next to “NotchNova was blocked”, click **Open Anyway**.
+7. Enter your Mac password or use Touch ID if asked, then click **Open**.
+8. NotchNova will open normally after this one-time step.
+
+Only continue if you trust this project. Do **not** disable Gatekeeper and do **not** run Terminal commands to remove quarantine.
+
+If **Open Anyway** is not visible, try opening NotchNova from Applications once more, then return to **System Settings → Privacy & Security**.
+
 
 ## Highlights
 
