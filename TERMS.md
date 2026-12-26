@@ -1,6 +1,6 @@
 # NotchNova Terms of Use
 
-_Last updated for NotchNova v9.2. This is a plain-language summary of
+_Last updated for NotchNova v0.1. This is a plain-language summary of
 the terms for using NotchNova; it is not legal advice._
 
 NotchNova is proprietary freeware developed by Naveen Kumar. It is

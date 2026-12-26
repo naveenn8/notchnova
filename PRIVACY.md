@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated for NotchNova v9.2.1._
+_Last updated for NotchNova v0.1._
 
 NotchNova is a local Mac app. It has no accounts, no analytics, no
 advertising, and no tracking of any kind. This page lists exactly what

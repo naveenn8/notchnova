@@ -14,7 +14,7 @@ telemetry, no cloud. Closed-source freeware, launching free.
 > help NotchNova reach official Apple distribution with Developer ID
 > signing and notarization.
 
-Current version: **v9.2.1**.
+Current version: **v0.1** — first public release.
 
 > ~17,400 lines of Swift across 18 files · macOS 14+ · Apple Silicon
 
@@ -25,9 +25,9 @@ Current version: **v9.2.1**.
 - **Island UI** — pill hugging the real notch, expands on hover/click/drag,
   peek + live activities (music, timer, battery, shelf), works over
   full-screen apps and across Spaces, floating pill on notch-less displays.
-  NotchNova's own v9 orbit design: bottom dock navigation with orbit-ring
-  selection, deep indigo cards, a blue-violet-pink gradient edge, asymmetric
-  orbit-corner cards and an asymmetric island silhouette.
+  NotchNova's own eclipse design sampled from its logo: charcoal-slate
+  surfaces, copper-sunrise-gold corona accents, bottom dock navigation
+  with an eclipse-ring selection and balanced island corners.
 - **Music** — Spotify / Apple Music now playing, artwork, scrubber,
   synced lyrics with click-to-seek (LRCLIB), volume/brightness HUD in the
   pill instead of the system overlay.
@@ -44,7 +44,7 @@ Current version: **v9.2.1**.
 - **Command palette** — Control-Option-K anywhere: tabs, timers, Keep
   Awake, music, calculator, web search.
 
-## New in v9.2.1
+## v0.1 — first release
 
 - **Update checker** — check GitHub Releases for a newer version manually,
   with an optional once-a-day automatic check (on by default, can be turned
@@ -56,8 +56,8 @@ Current version: **v9.2.1**.
 - **Copy Diagnostics** — copies app version/build, macOS version,
   architecture, basic display/notch info and permission states only, so
   you can paste it into a bug report. No clipboard, notes or personal files.
-- **About & credits**, a **first-run welcome** that explains hover/click,
-  launch at login and permissions, and a **What's New** screen after updates.
+- **About & credits** and a **first-run welcome** that explains hover/click,
+  launch at login and permissions.
 - Launch at login uses the existing LaunchAgent; permissions are still
   asked only when you first use a feature that needs one.
 
@@ -88,7 +88,7 @@ Current version: **v9.2.1**.
 ## Download & install
 
 NotchNova launches free. The early-access DMG will be published in
-[Releases](../../releases) (`NotchNova-9.2.1.dmg` for v9.2.1).
+[Releases](../../releases) (`NotchNova-0.1.dmg` for v0.1).
 
 1. Download the DMG from Releases and open it.
 2. Drag **NotchNova** into **Applications**.
