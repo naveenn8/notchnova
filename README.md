@@ -15,10 +15,10 @@ telemetry, no cloud. Free to download.
 > help NotchNova reach official Apple distribution with Developer ID
 > signing and notarization.
 
-Current version: **v0.2** — available now.
+Current version: **v0.2.1** — available now.
 
 <p align="center">
-  <a href="https://github.com/naveenn8/notchnova/releases/tag/v0.2"><strong>⬇ Download NotchNova v0.2 for Mac</strong></a>
+  <a href="https://github.com/naveenn8/notchnova/releases/tag/v0.2.1"><strong>⬇ Download NotchNova v0.2 for Mac</strong></a>
 </p>
 
 > Free · macOS 14+ · Apple Silicon · 3.4 MB
@@ -62,11 +62,20 @@ Current version: **v0.2** — available now.
 - **Time** — Pomodoro, countdown, stopwatch and alarms, all with
   custom time (type `5:30`), repeat days and snooze.
 - **Settings search** — type a feature name, jump straight to it.
-  Premium smooth animation everywhere, with Reduce Motion respected.
+  Smooth animation everywhere, with Reduce Motion respected.
 - **And 80+ tools in total** — notes, search & command palette,
   window snap, camera mirror, dictation, teleprompter, screen
   recording indicator, Focus indicator, Bluetooth connect pop-up,
   companion pet, crypto widget and more.
+
+## What's new in v0.2.1
+
+Complete redesign with smoother spring animation everywhere, speed
+monitor on Home and in the peek, download card only while something
+is actually downloading (no false pop-ups, no separate Downloads tab),
+Settings in its own window with a guided permission setup that never
+gets buried, duplicate options removed, and a full optimisation and
+bug scan.
 
 ## What's new in v0.2
 
@@ -75,16 +84,16 @@ status peek, screensaver + unlock welcome, meeting Join, screenshot
 Select/Full screen with capture hiding, YouTube now playing, system
 volume in Music, 6 themes, Appearance live preview, emoji section,
 alarms and custom time everywhere, convert/compress, AI agent
-status, Settings search, premium animation, and a full
+status, Settings search, smooth animation, and a full
 bug/security/optimisation pass. Single pop-up layer, no duplicates.
 
 ## Download & install
 
-NotchNova v0.2 is available now, completely free.
+NotchNova v0.2.1 is available now, completely free.
 
-**[Download NotchNova.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.2/NotchNova.dmg)**
+**[Download NotchNova.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.2.1/NotchNova.dmg)**
 
-SHA-256: `585699401cd0292ca5296265847f60c5e39af919fa113e864689329628fd88b5`
+SHA-256: `793c07f78052f65b077d6448062c98556cc86a976fda3b02af25d0f488ddf600`
 
 1. Download `NotchNova.dmg` and open it.
 2. Drag **NotchNova** into **Applications**.
@@ -119,7 +128,7 @@ but official Apple distribution is not free. Developer ID signing and
 notarization require an Apple Developer membership, and that is the
 next big step for this project.
 
-- Download v0.2 and share honest feedback.
+- Download v0.2.1 and share honest feedback.
 - Share NotchNova with a Mac user who would enjoy it.
 - Follow [@notch.nova](https://www.instagram.com/notch.nova/) for the
   journey from student project to official Apple distribution.
@@ -130,12 +139,12 @@ student-built app.
 
 ## Terms
 
-NotchNova is proprietary freeware: free to download and use, with no
-source-code licence. See [TERMS.md](TERMS.md).
+NotchNova is proprietary freeware: free to download and use.
+See [TERMS.md](TERMS.md).
 
 ## Free
 
-NotchNova v0.2 is completely free.
+NotchNova v0.2.1 is completely free.
 
 ## Contact
 

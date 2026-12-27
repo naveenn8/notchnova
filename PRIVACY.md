@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated for NotchNova v0.1._
+_Last updated for NotchNova v0.2.1._
 
 NotchNova is a local Mac app. It has no accounts, no analytics, no
 advertising, and no tracking of any kind. This page lists exactly what
@@ -20,8 +20,26 @@ and the app's own preferences. It is never uploaded anywhere.
 - **Notes, to-dos, snippets, shelf items, launcher apps** — what you
   type or drop into the island. Shelf items store file paths and
   links, not copies of your files.
-- **Settings** — appearance, tabs, timers, weather city, stock
-  symbols you added, update-check preference, and similar preferences.
+- **Settings** — theme and appearance (island size, corners, glass),
+  tabs, timers and alarms (times, labels, repeat days, snooze),
+  weather city, stock symbols you added, update-check preference,
+  and similar preferences.
+- **Download monitor** — watches download locations on your Mac
+  (browser, App Store, Software Update and growing files) to show
+  progress, speed and ETA in the island. File names and progress
+  stay on your Mac; nothing about your downloads is uploaded.
+- **Capture hiding & screenshots** — the island is hidden from
+  screenshots and screen recordings, even while open. Screenshots
+  you take with NotchNova (Select area or Full screen) are saved
+  locally to the Shelf; they are not uploaded.
+- **AI agent status** — shows the activity status of local AI tools
+  (such as Claude Code, Codex or Cursor) in the island. NotchNova
+  does not send your prompts, code, or files to any AI provider.
+- **YouTube now playing** — when you play YouTube in Safari or
+  Chrome, the island can show what is playing. The active tab's
+  title and URL are read locally from your browser; the video ID
+  is sent to YouTube only to fetch the thumbnail and channel name
+  (see the table below). Your browsing history is not read.
 - **Activity counters** — today's screen time per app, key-press
   count (a number only, never which keys), focus minutes. These
   reset daily and never leave the Mac.
@@ -39,21 +57,28 @@ uninstall, also delete the `NovaNotch` folder above,
 These are the app's only network calls. Each sends the minimum
 needed, over HTTPS, with no account and no identifier attached
 beyond what a normal HTTPS request itself carries (such as your
-IP address and a standard User-Agent header, which the receiving
-service can see as with any web request):
+IP address and a User-Agent header naming the app and its version,
+which the receiving service can see as with any web request):
 
 | Feature | Sent to | What is sent | When |
 |---|---|---|---|
 | Update checker | GitHub Releases (`github.com` / `api.github.com`) | A request for the latest NotchNova release info; no telemetry, no account, no device identifier | When you tap Check for Updates, and — if the optional daily auto-check is on (it is on by default; you can turn it off in Settings) — about once a day |
-| Weather | Open-Meteo (`open-meteo.com`) | Your approximate coordinates (rounded to about 100 m) when location weather is on, or the city name you typed | Only when weather refreshes with location on, or if you set a city |
-| Lyrics | LRCLIB (`lrclib.net`) | Artist, track and album name of the song playing | Only while music plays and lyrics are on |
+| Weather | Open-Meteo (`api.open-meteo.com` / `geocoding-api.open-meteo.com`) and Apple (reverse geocoding) | Your approximate coordinates (rounded to about 100 m) when location weather is on — sent to Open-Meteo for the forecast and to Apple only to name the locality — or the city name you typed, sent to Open-Meteo | Only when weather refreshes with location on, or if you set a city |
+| Lyrics | LRCLIB (`lrclib.net`) | Artist, track and album name and duration of the song playing | Only while music plays and lyrics are on |
 | Stock ticker | Stooq (`stooq.com`) | The ticker symbols you added | Only if your watchlist is not empty |
+| Crypto widget | CoinGecko (`api.coingecko.com`) | A fixed request for Bitcoin (BTC) and Ethereum (ETH) prices in your Mac region's currency (USD if that currency is not quoted); no account, no identifier | Off by default; only if you turn the crypto widget on, at most every 5 minutes while it refreshes |
+| YouTube now playing | YouTube (`www.youtube.com` oEmbed, `i.ytimg.com` thumbnail) | The video ID (as a watch URL) of the YouTube tab shown in the Music tab, to fetch its channel name, title and thumbnail | Once per video, only after you open the Music tab and a YouTube tab is shown there |
+| Meeting join | Zoom / Google Meet / Teams / Webex, opened in your browser or app | The meeting link found in your calendar event | Only when you tap Join |
 | Web search / translate | Google, opened in your browser | The text you typed in Search, as part of the Google Search/Translate page opened in your browser | Only when you press search/translate |
 | Dictionary | macOS Dictionary | The word you looked up, handled by macOS Dictionary | Only when you use dictionary lookup |
-| Album artwork | Spotify CDN (`i.scdn.co` and Spotify image hosts) | A request for the playing track's artwork | While Now Playing is active |
+| Album artwork | Spotify CDN (`i.scdn.co`, `mosaic.scdn.co`, `image-cdn-ak.spotifycdn.com`, `image-cdn-fa.spotifycdn.com`) | A request for the playing track's artwork | While Now Playing is active |
 | Homebrew | Homebrew / GitHub | Installer download, package metadata, or packages you choose | Only when you start a Homebrew action; installs/upgrades run visibly in Terminal |
 
-Album artwork is loaded only from allowlisted Spotify CDN hosts.
+Album artwork is loaded only from allowlisted Spotify CDN hosts,
+and YouTube thumbnails only from `i.ytimg.com`. The Safari/Chrome
+active-tab title and URL are read locally (per-browser Automation
+permission) only after you first open the Music tab, and only the
+active tab — never other tabs or history.
 Search/translate text is capped before it is opened in your browser;
 do not search or translate secrets. Nothing else is fetched. There is no telemetry, no
 crash reporting, and no third-party SDK in the app. The update
@@ -63,9 +88,9 @@ not send your settings, files, clipboard, or any personal data.
 ## Help, diagnostics and About
 
 - **Help & Support** and **About** are built into the app and
-  may link out to the project's GitHub repository and Instagram
-  (@notch.nova) in your browser. Opening those links is your choice;
-  those sites then apply their own privacy policies.
+  link out to Instagram (@notch.nova) in your browser. Opening
+  that link is your choice; Instagram then applies its own
+  privacy policy.
 - **Copy Diagnostics** copies a short, plain-text summary to your
   clipboard so you can paste it into a bug report if you choose:
   app version/build, macOS version, Mac architecture, basic
@@ -125,11 +150,13 @@ stores no audio.
 
 ## Contact
 
-Questions about this policy? Help us to improve:
-message me directly to help improve NotchNova at naveen93699@gmail.com or itsnaveendwivedi@gmail.com,
-open an issue in the GitHub repository
-(github.com/naveenn8/notchnova), or see @notch.nova on Instagram.
+Built by a student. Questions about this policy, or feedback to
+help improve NotchNova? [Contact us](mailto:itsnaveendwivedi@gmail.com),
+open an issue in the project's GitHub repository, or see
+@notch.nova on Instagram.
 Email is sent by your own mail app only when you tap a contact
-button; NotchNova itself sends nothing.
+button; NotchNova itself sends nothing. The in-app contact button
+pre-fills the app version/build and macOS version in the draft —
+delete anything you do not want to share before sending.
 Please do not paste passwords, clipboard contents, notes, or personal
 files into a public issue.

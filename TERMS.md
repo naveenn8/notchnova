@@ -1,11 +1,14 @@
 # NotchNova Terms of Use
 
-_Last updated for NotchNova v0.1. This is a plain-language summary of
+_Last updated for NotchNova v0.2.1. This is a plain-language summary of
 the terms for using NotchNova; it is not legal advice._
 
-NotchNova is proprietary freeware developed by Naveen Kumar. It is
-free to download and use, but it is not open-source software and its
-source code is not published or licensed.
+NotchNova is proprietary freeware, built by a student. It is free
+to download and use. Version 0.2.1 includes, among other tools, the
+cleaner & health tools, music and YouTube now playing, the file
+shelf, clipboard history, the download monitor, meeting Join,
+screenshot tools, themes and Appearance controls, timers and
+alarms, and convert/compress tools.
 
 ## You may
 
@@ -39,13 +42,20 @@ of important data.
 ## Privacy and third-party services
 
 How NotchNova handles data, including its optional update checker and
-the third-party services some features use (for example Open-Meteo,
-LRCLIB, Stooq, Google Search/Translate in your browser, and GitHub
-Releases), is described in [PRIVACY.md](PRIVACY.md). Those services
+the third-party services some features use (for example Open-Meteo
+and Apple reverse geocoding for weather, LRCLIB for lyrics, Stooq
+for stocks, CoinGecko for the optional crypto widget, YouTube for
+now-playing thumbnails, meeting providers when you tap Join, Google
+Search/Translate in your browser, and GitHub Releases for the
+update checker), is described in [PRIVACY.md](PRIVACY.md). Those services
 have their own terms and privacy policies.
 
 ## Changes
 
 These terms may be updated for future versions; the version published
-with a release applies to that release. If a future premium version is
-offered, its purchase terms will be stated at the time of purchase.
+with a release applies to that release.
+
+## Contact
+
+Built by a student. [Contact us](mailto:itsnaveendwivedi@gmail.com)
+with questions about these terms, or see @notch.nova on Instagram.
