@@ -45,9 +45,9 @@ you already have:
 
 | | NotchNova | Typical paid notch app |
 |---|---|---|
-| Price | **Free** | $10–$25 one-time |
-| Download size | **3.6 MB** | 25–190 MB |
-| Tools | **80+** | 10–35 |
+| Price | **Free** | $10–$30 one-time |
+| Download size | **3.6 MB** | 50–500 MB |
+| Tools | **80+** | 10–40 |
 | Disk cleaner & drive health | ✅ Built in | ❌ |
 | Services switches | ✅ Built in | ❌ |
 | Monthly data counter | ✅ Built in | ❌ |
