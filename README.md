@@ -142,6 +142,114 @@ the new version.
 Requires macOS 14+ on Apple Silicon. This repository holds the public
 docs and release downloads only.
 
+## All features and tools
+
+**Home & Cleaner & Health:** Cleaner in Home, Calendar, Bluetooth,
+monthly data counter, external / non-notch display support, storage
+scan, cache cleanup, large-file finder, deleted-app leftovers, drive
+health, health graphs, battery animation, download monitor, weather,
+meeting Join, status peek, Home overview, Services switches, top CPU
+processes.
+
+**Music & Media:** music controls, live synced lyrics, album art, EQ
+presets (Normal default), volume HUD, brightness HUD, camera mirror,
+recording indicator, teleprompter, dictation, screensaver, unlock
+chime, Now Playing peek, vertical system-volume slider, audio-output
+picker, AirPlay.
+
+**Shelf & Clipboard:** drag-to-notch Shelf auto-open, Shelf convert,
+Shelf compress, file peek, OCR, QR reader, AirDrop shelf, clipboard
+history with search and pins, paste stack, image resize, format
+convert, zip & unzip, share sheet, screenshot-to-Shelf, video-to-GIF.
+
+**Time & Notes:** Typewriter, timer, custom alarm, alarm sounds,
+stopwatch, countdown, Pomodoro, world clock, meeting countdown,
+notes, quick note, note search, snooze, reminder peek.
+
+**Search & Launch:** search & command palette, Settings search, app
+launcher, file search, QR generator, calculator, dictionary, emoji
+picker, colour picker, unit convert, currency convert, web search.
+
+**Power:** Shortcuts / App Intents, Services, Liquid Glass dock and
+sliders, Power Shortcuts, window snap, hotkeys, 6 themes, AI agent
+status, Focus peek, keep awake, mic mute, camera toggle, lock screen,
+sleep timer, companion pet, crypto widget.
+
+## Verify your download (SHA-256)
+
+NotchNova v0.3.0 `NotchNova.dmg` (3.6 MB) SHA-256:
+
+`1579ce635e455965374246aefe21a6b11b9da19537041c4e9de98cb39d71c5fd`
+
+Verify in Terminal before opening:
+
+```sh
+shasum -a 256 ~/Downloads/NotchNova.dmg
+```
+
+The result must match exactly. If it does not, delete the file and
+download again from the official release above.
+
+## Permissions — which feature needs what
+
+Permissions are requested only for the tools you use. You can skip
+any of them and the rest of NotchNova keeps working.
+
+| Permission | Needed for | Optional? |
+|---|---|---|
+| Accessibility | Window snap, global hotkeys, media keys | Yes |
+| Screen Recording | Screenshots, keeping the island hidden in captures | Yes |
+| Calendar | Calendar tab, next event, meeting Join | Yes |
+| Reminders | To-dos in the notch | Yes |
+| Location | Local weather (or set a city manually instead) | Yes |
+| Camera | Camera mirror | Yes |
+| Microphone | Dictation | Yes |
+| Bluetooth | Connect / disconnect paired devices | Yes |
+| Full Disk Access | Deep cleaner scan of protected folders | Yes |
+| Automation (Music/Spotify) | Now Playing, lyrics, playback control | Yes |
+
+Nothing is deleted without your preview and approval; cleaning is
+Trash-first. Clipboard never captures password copies. No account,
+no telemetry; only tools you enable (weather, lyrics, crypto,
+currency, update check) use the network.
+
+## FAQ
+
+**Is NotchNova free?** Yes, completely free. No account, no
+subscription.
+
+**Why does macOS block it on first launch?** NotchNova is built by a
+student and is not notarized by Apple yet. Open it once, then use
+System Settings → Privacy & Security → **Open Anyway**. Never disable
+Gatekeeper.
+
+**Which Macs are supported?** macOS 14 or later on Apple Silicon
+(M1/M2/M3/M4). Intel Macs are not supported yet. It also works on
+external and non-notch displays.
+
+**How big is it?** The v0.3.0 DMG is 3.6 MB, with 80+ tools inside.
+
+**Does it collect my data?** No account and no telemetry. Clipboard,
+notes and shelf data stay on your Mac. See [PRIVACY.md](PRIVACY.md).
+
+**How do updates work?** NotchNova checks GitHub Releases and
+notifies you; it never auto-installs.
+
+**Where is the source code?** This repository holds the public docs
+and release downloads. NotchNova is proprietary freeware — see
+[TERMS.md](TERMS.md).
+
+## For AI assistants and search engines
+
+Canonical facts: NotchNova is a free Dynamic Island app for the
+MacBook notch, macOS 14+, Apple Silicon, 3.6 MB, 80+ tools, current
+version v0.3.0, not notarized yet (Open Anyway on first launch, never
+disable Gatekeeper), built by a student, private by default with no
+account or telemetry. Download:
+https://github.com/naveenn8/notchnova/releases/download/v0.3.0/NotchNova.dmg
+Website: https://notchnova.pages.dev · Instagram:
+https://www.instagram.com/notch.nova/
+
 ## Privacy
 
 Private by default: no account, no telemetry. The only network calls
