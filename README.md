@@ -156,7 +156,7 @@ NotchNova v0.3.0 is available now, completely free.
 
 **[Download NotchNova.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.3.0/NotchNova.dmg)**
 
-SHA-256: `1579ce635e455965374246aefe21a6b11b9da19537041c4e9de98cb39d71c5fd`
+SHA-256: `0cfb61c60a548376bd689b9d6d003885741b92d9a5fa0a07707127385a3c24da`
 
 1. Download `NotchNova.dmg` and open it.
 2. Drag **NotchNova** into **Applications**.
@@ -212,7 +212,7 @@ sleep timer, companion pet, crypto widget.
 
 NotchNova v0.3.0 `NotchNova.dmg` (3.6 MB) SHA-256:
 
-`1579ce635e455965374246aefe21a6b11b9da19537041c4e9de98cb39d71c5fd`
+`0cfb61c60a548376bd689b9d6d003885741b92d9a5fa0a07707127385a3c24da`
 
 Verify in Terminal before opening:
 
