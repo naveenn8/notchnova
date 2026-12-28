@@ -6,8 +6,9 @@
   expandable island.
 </p>
 
-Built from scratch in SwiftUI + AppKit. Local only: no account, no
-telemetry, no cloud. Free to download.
+Built from scratch in SwiftUI + AppKit. Private by default: no
+account, no telemetry; only the tools you enable use the network.
+Free to download. Website: https://notchnova.pages.dev
 
 > **A small note before you download:** NotchNova is built by a student
 > and is not notarized by Apple yet, so macOS will block it on first
@@ -15,27 +16,38 @@ telemetry, no cloud. Free to download.
 > help NotchNova reach official Apple distribution with Developer ID
 > signing and notarization.
 
-Current version: **v0.2.1** — available now.
+Current version: **v0.3.0** — available now.
 
 <p align="center">
-  <a href="https://github.com/naveenn8/notchnova/releases/tag/v0.2.1"><strong>⬇ Download NotchNova v0.2 for Mac</strong></a>
+  <a href="https://github.com/naveenn8/notchnova/releases/tag/v0.3.0"><strong>⬇ Download NotchNova v0.3.0 for Mac</strong></a>
 </p>
 
-> Free · macOS 14+ · Apple Silicon · 3.4 MB
+> Free · macOS 14+ · Apple Silicon · 3.6 MB
 
 ## Highlights — most important first
 
-- **Cleaner & Health** — deep whole-Mac clean including deleted-app
-  leftovers and old caches, Safe / Caution / Manual tiers,
-  preview-before-delete, Trash-first, never touches what would slow
-  your Mac. Battery and Memory boxes up top, per-core CPU, memory,
-  disk, network speed and drive health with live graphs.
-- **Music & lyrics** — Spotify / Apple Music now playing with artwork,
-  scrubber and synced lyrics, YouTube in Safari/Chrome, music wave
-  visualizer, system volume and audio-output picker in the Music tab,
-  equalizer with a Normal (Mac default) preset, Like, Up Next, AirPlay.
-- **File Shelf** — drag files in, drag out anywhere, AirDrop, zip,
-  screenshot-to-Shelf, video-to-GIF, Open in Terminal.
+- **Cleaner & Health, now on Home** — CPU, RAM, battery and thermal
+  cards are clickable and open their detail right on Home: deep
+  whole-Mac clean including deleted-app leftovers and old caches,
+  Safe / Caution / Manual tiers, preview-before-delete, Trash-first,
+  never touches what would slow your Mac. Per-core CPU, memory, disk,
+  network speed, monthly data counter and drive health with live
+  graphs.
+- **Liquid Glass dock** — floating glass bubbles with a selected pill;
+  press and slide between tabs like a slider, with smooth spring
+  animation everywhere and Reduce Motion respected.
+- **Services** — see which background services are running and switch
+  a service off when you don't need it, without quitting the app or
+  losing its permission. Top CPU processes can be paused the same way.
+- **Music & lyrics** — a small Now Playing strip on Home (artwork,
+  title, wave, play/pause; tap opens the Music tab). Spotify / Apple
+  Music with scrubber and synced lyrics, YouTube in Safari/Chrome,
+  music wave visualizer, vertical Liquid Glass system-volume slider
+  and audio-output picker, equalizer with a Normal (Mac default)
+  preset, Like, Up Next, AirPlay.
+- **File Shelf** — drag any file straight to the notch and Shelf opens
+  by itself to store it, whatever tab is open. Drag out anywhere,
+  AirDrop, zip, screenshot-to-Shelf, video-to-GIF, Open in Terminal.
 - **Clipboard** — history with search, pins and paste stack; password
   copies are never captured. Text snippets and an emoji section too.
 - **Download monitor** — Safari, Chrome, Firefox, App Store, Software
@@ -46,8 +58,14 @@ Current version: **v0.2.1** — available now.
   Wi-Fi, Focus, battery and labelled CPU/Memory graphs.
 - **Screensaver & unlock welcome** — clock, weather, battery, next
   event and now playing; a soft original chime on unlock.
-- **Calendar & meetings** — next event with one-tap Join for Zoom,
-  Google Meet, Teams and Webex; to-dos and Apple Reminders.
+- **Calendar & meetings** — a full calendar in the notch: browse
+  months, tap a day, add events; next event with one-tap Join for
+  Zoom, Google Meet, Teams and Webex; to-dos and Apple Reminders.
+- **Typewriter** — calm, focused writing with a dark vignette around
+  the line you're on and full keyboard shortcuts (⌘A/⌘C/⌘X/⌘V/⌘Z).
+- **Bluetooth & displays** — paired Bluetooth devices are clickable:
+  connect or disconnect right from the notch. Works on external and
+  non-notch displays too, plus Shortcuts / App Intents support.
 - **Screenshot** — Select area or Full screen, saved straight to the
   Shelf. The island stays hidden in screenshots and screen recording,
   even while open.
@@ -68,14 +86,26 @@ Current version: **v0.2.1** — available now.
   recording indicator, Focus indicator, Bluetooth connect pop-up,
   companion pet, crypto widget and more.
 
-## What's new in v0.2.1
+## What's new in v0.3.0 — The Transformation Update
 
-Complete redesign with smoother spring animation everywhere, speed
-monitor on Home and in the peek, download card only while something
-is actually downloading (no false pop-ups, no separate Downloads tab),
-Settings in its own window with a guided permission setup that never
-gets buried, duplicate options removed, and a full optimisation and
-bug scan.
+- **Liquid Glass everywhere** — floating glass dock you slide between
+  tabs, glass cards and glass sliders, smoother spring animation.
+- **Cleaner merged into Home** — no separate Cleaner tab; CPU, RAM,
+  battery and thermal cards open their detail on Home.
+- **Services switches** — turn background services off when unused;
+  pause top CPU processes without quitting them.
+- **Typewriter** writing mode and a **full Calendar** with month
+  browsing and event adding.
+- **Drag-to-Shelf auto-open** — drag a file to the notch from any tab
+  and Shelf opens to store it.
+- **Clickable Bluetooth** connect/disconnect, **monthly data counter**
+  on Home, **external / non-notch display** support, and **Shortcuts**
+  (App Intents).
+- Small Now Playing strip on Home, speed monitor on Home and in the
+  peek, download card only while something is actually downloading,
+  Settings in its own window with guided permission setup, duplicates
+  removed, and a full optimisation, glitch and security scan for lower
+  CPU use.
 
 ## What's new in v0.2
 
@@ -89,11 +119,11 @@ bug/security/optimisation pass. Single pop-up layer, no duplicates.
 
 ## Download & install
 
-NotchNova v0.2.1 is available now, completely free.
+NotchNova v0.3.0 is available now, completely free.
 
-**[Download NotchNova.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.2.1/NotchNova.dmg)**
+**[Download NotchNova.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.3.0/NotchNova.dmg)**
 
-SHA-256: `793c07f78052f65b077d6448062c98556cc86a976fda3b02af25d0f488ddf600`
+SHA-256: `1579ce635e455965374246aefe21a6b11b9da19537041c4e9de98cb39d71c5fd`
 
 1. Download `NotchNova.dmg` and open it.
 2. Drag **NotchNova** into **Applications**.
@@ -114,8 +144,8 @@ docs and release downloads only.
 
 ## Privacy
 
-Local only: no account, no telemetry, no cloud. The only network calls
-are the feature services and the update checker listed in
+Private by default: no account, no telemetry. The only network calls
+are the feature services you enable and the update checker listed in
 [PRIVACY.md](PRIVACY.md). Face Unlock was deliberately excluded (it
 would require storing the Mac password). Clipboard skips password
 copies, and all data stays on your Mac.
@@ -128,7 +158,7 @@ but official Apple distribution is not free. Developer ID signing and
 notarization require an Apple Developer membership, and that is the
 next big step for this project.
 
-- Download v0.2.1 and share honest feedback.
+- Download v0.3.0 and share honest feedback.
 - Share NotchNova with a Mac user who would enjoy it.
 - Follow [@notch.nova](https://www.instagram.com/notch.nova/) for the
   journey from student project to official Apple distribution.
@@ -144,7 +174,7 @@ See [TERMS.md](TERMS.md).
 
 ## Free
 
-NotchNova v0.2.1 is completely free.
+NotchNova v0.3.0 is completely free.
 
 ## Contact
 
