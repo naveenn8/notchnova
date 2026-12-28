@@ -1,28 +1,61 @@
+<p align="center">
+  <img src="logo.png" width="120" alt="NotchNova logo">
+</p>
+
 <h1 align="center">NotchNova</h1>
 
 <p align="center">
-  A Dynamic Island for your Mac notch — cleaner & health, music,
-  file shelf, clipboard, downloads and 80+ small tools in one
-  expandable island.
+  <b>Your Mac's notch, put to real work.</b><br>
+  Cleaner &amp; Health, music, file shelf, clipboard, downloads and
+  80+ small tools in one expandable island — in a 3.6 MB app.
 </p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-14%2B-black" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Apple_Silicon-M1%2FM2%2FM3%2FM4-black" alt="Apple Silicon">
+  <img src="https://img.shields.io/badge/price-Free-2ea44f" alt="Free">
+  <img src="https://img.shields.io/badge/size-3.6_MB-blue" alt="3.6 MB">
+  <img src="https://img.shields.io/github/downloads/naveenn8/notchnova/total" alt="Downloads">
+  <img src="https://img.shields.io/github/v/release/naveenn8/notchnova" alt="Latest release">
+</p>
+
+<p align="center">
+  <a href="https://github.com/naveenn8/notchnova/releases/download/v0.3.0/NotchNova.dmg"><b>⬇ Download v0.3.0</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://notchnova.pages.dev">Website</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.instagram.com/notch.nova/">Instagram</a>
+  &nbsp;·&nbsp;
+  <a href="#all-features-and-tools">All features</a>
+  &nbsp;·&nbsp;
+  <a href="#faq">FAQ</a>
+</p>
+
+> **Honest note:** NotchNova is built by a student and is not
+> notarized by Apple yet, so macOS blocks it on first launch. Open it
+> once, then System Settings → Privacy & Security → **Open Anyway**.
+> Never disable Gatekeeper. Verify your download with the SHA-256
+> below before opening.
+
+## Why NotchNova?
+
+Most notch apps do music and a shelf, then charge for the rest.
+NotchNova packs the tools you actually open every day into the notch
+you already have:
+
+| | NotchNova | Typical paid notch app |
+|---|---|---|
+| Price | **Free** | $10–$25 one-time |
+| Download size | **3.6 MB** | 25–190 MB |
+| Tools | **80+** | 10–35 |
+| Disk cleaner & drive health | ✅ Built in | ❌ |
+| Services switches | ✅ Built in | ❌ |
+| Monthly data counter | ✅ Built in | ❌ |
+| Account / telemetry | **None** | Varies |
+| Notarized | Not yet (student project) | Usually |
 
 Built from scratch in SwiftUI + AppKit. Private by default: no
 account, no telemetry; only the tools you enable use the network.
-Free to download. Website: https://notchnova.pages.dev
-
-> **A small note before you download:** NotchNova is built by a student
-> and is not notarized by Apple yet, so macOS will block it on first
-> launch. Only continue if you trust this project. Your support can
-> help NotchNova reach official Apple distribution with Developer ID
-> signing and notarization.
-
-Current version: **v0.3.0** — available now.
-
-<p align="center">
-  <a href="https://github.com/naveenn8/notchnova/releases/tag/v0.3.0"><strong>⬇ Download NotchNova v0.3.0 for Mac</strong></a>
-</p>
-
-> Free · macOS 14+ · Apple Silicon · 3.6 MB
 
 ## Highlights — most important first
 
@@ -249,6 +282,15 @@ account or telemetry. Download:
 https://github.com/naveenn8/notchnova/releases/download/v0.3.0/NotchNova.dmg
 Website: https://notchnova.pages.dev · Instagram:
 https://www.instagram.com/notch.nova/
+
+## Roadmap
+
+- **v0.4** — device battery (mouse/keyboard/AirPods), Hide the Notch
+  mode, menu-bar icon hiding, call island, mini terminal, lock
+  screen widgets, Camera Guard alerts.
+- **Later** — Apple Developer ID signing + notarization, so macOS
+  opens NotchNova cleanly. Every download and share helps get there.
+
 
 ## Privacy
 
