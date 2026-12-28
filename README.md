@@ -57,9 +57,9 @@ you already have:
 Built from scratch in SwiftUI + AppKit. Private by default: no
 account, no telemetry; only the tools you enable use the network.
 
-## Highlights — most important first
+## Highlights
 
-- **Cleaner & Health, now on Home** — CPU, RAM, battery and thermal
+- **Cleaner & Health, right on Home** — CPU, RAM, battery and thermal
   cards are clickable and open their detail right on Home: deep
   whole-Mac clean including deleted-app leftovers and old caches,
   Safe / Caution / Manual tiers, preview-before-delete, Trash-first,
