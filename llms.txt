@@ -1,6 +1,6 @@
 # NotchNova
 
-> Free Dynamic Island app for the MacBook notch. 80+ tools in a 3.6 MB app: Cleaner & Health, music with synced lyrics, file Shelf, clipboard history, calendar, Typewriter notes, download monitor, Services switches and more. macOS 14+, Apple Silicon. Built by a student. Not notarized yet — first launch needs System Settings → Privacy & Security → Open Anyway. Never disable Gatekeeper. Private by default: no account, no telemetry, only enabled tools use the network.
+> Free Dynamic Island app for the MacBook notch. 80+ tools in a 3.6 MB app. Rare features first: a deep whole-Mac cleaner (deleted-app leftovers, caches, developer junk, large files; preview-first, Trash-first), Services switches to turn off unused background services and save battery and RAM, drive health, monthly data counter, download monitor for all sources, drag-to-notch Shelf, capture hiding in screenshots/recordings, and AI coding agent status. Plus music with synced lyrics, clipboard history, calendar, Typewriter and more. macOS 14+, Apple Silicon. Built by a student. Not notarized yet — first launch needs System Settings → Privacy & Security → Open Anyway. Never disable Gatekeeper. Private by default: no account, no telemetry, only enabled tools use the network.
 
 Current version: v0.3.0
 Download: https://github.com/naveenn8/notchnova/releases/download/v0.3.0/NotchNova.dmg

@@ -5,9 +5,10 @@
 <h1 align="center">NotchNova</h1>
 
 <p align="center">
-  <b>Your Mac's notch, put to real work.</b><br>
-  Cleaner &amp; Health, music, file shelf, clipboard, downloads and
-  80+ small tools in one expandable island — in a 3.6 MB app.
+  <b>Turn your MacBook notch into a 3.6 MB, 80-in-1 Liquid Glass command center.</b><br>
+  Other notch apps play music. NotchNova cleans your whole Mac,
+  switches off services you don't use to save battery and RAM, and
+  still fits music, shelf, clipboard and 80+ tools into 3.6 MB. Free.
 </p>
 
 <p align="center">
@@ -31,6 +32,14 @@
   <a href="#faq">FAQ</a>
 </p>
 
+<p align="center">
+  <img src="docs/og.png" width="720" alt="NotchNova — Dynamic Island for your Mac notch">
+</p>
+
+<p align="center">
+  <a href="https://www.instagram.com/reel/DhheJAEuZgV/"><b>▶ Watch the 25-second demo</b></a>
+</p>
+
 > **Honest note:** NotchNova is built by a student and is not
 > notarized by Apple yet, so macOS blocks it on first launch. Open it
 > once, then System Settings → Privacy & Security → **Open Anyway**.
@@ -39,9 +48,33 @@
 
 ## Why NotchNova?
 
-Most notch apps do music and a shelf, then charge for the rest.
-NotchNova packs the tools you actually open every day into the notch
-you already have:
+Most notch apps play music, hold a file or two, then charge you for
+the rest. NotchNova does the heavy work other notch apps don't touch:
+
+**🧹 It cleans like a dedicated cleaner app — because it is one.**
+Delete an app and its junk stays behind: caches, support files,
+leftovers eating gigabytes. NotchNova scans the whole Mac — deleted-app
+leftovers, old caches, developer junk, large files — and shows you
+exactly what it found before anything moves. Safe / Caution / Manual
+tiers, preview first, Trash-first, and it never touches what would
+slow your Mac down. No separate cleaner app to buy, install or trust.
+
+**🔋 It switches off what you're not using.**
+Every background service you leave running costs battery and RAM.
+NotchNova lets you turn a service off the moment you don't need it —
+polling stops, memory frees up, permission stays. Pause hungry CPU
+processes and other apps' background activity the same way. System
+processes stay protected, and a switch only affects that feature
+inside NotchNova — never your hardware, never your system.
+
+**And the rare stuff keeps coming:** drive health with live graphs,
+a monthly data counter so you know what your Mac actually used, a
+download monitor for every browser and the App Store, a Shelf that
+opens itself when you drag a file to the notch, an island that stays
+hidden in your screenshots and recordings, and live status for your
+AI coding agents. Then music with synced lyrics, clipboard history,
+a full calendar, Typewriter and the rest of the 80+ tools — all in
+the notch you already have:
 
 | | NotchNova | Typical paid notch app |
 |---|---|---|
@@ -51,6 +84,10 @@ you already have:
 | Disk cleaner & drive health | ✅ Built in | ❌ |
 | Services switches | ✅ Built in | ❌ |
 | Monthly data counter | ✅ Built in | ❌ |
+| Download monitor (all sources) | ✅ Built in | ❌ |
+| Drag-to-notch Shelf auto-open | ✅ Built in | ❌ |
+| Hidden in screenshots/recordings | ✅ Built in | ❌ |
+| AI coding agent status | ✅ Built in | ❌ |
 | Account / telemetry | **None** | Varies |
 | Notarized | Not yet (student project) | Usually |
 
@@ -59,19 +96,25 @@ account, no telemetry; only the tools you enable use the network.
 
 ## Highlights
 
-- **Cleaner & Health, right on Home** — CPU, RAM, battery and thermal
-  cards are clickable and open their detail right on Home: deep
-  whole-Mac clean including deleted-app leftovers and old caches,
-  Safe / Caution / Manual tiers, preview-before-delete, Trash-first,
-  never touches what would slow your Mac. Per-core CPU, memory, disk,
+- **Deep Cleaner & Health, right on Home** — a whole-Mac deep clean
+  including deleted-app leftovers, old caches, developer junk and
+  large files: the cleaning people install a separate cleaner app
+  for, already inside your notch. Safe / Caution / Manual tiers,
+  preview-before-delete, Trash-first, never touches what would slow
+  your Mac. CPU, RAM, battery and thermal cards are clickable and
+  open their detail right on Home, with per-core CPU, memory, disk,
   network speed, monthly data counter and drive health with live
   graphs.
+- **Services switches — save battery and RAM** — see which background
+  services are running and switch off whatever you are not using, so
+  it stops polling and eating battery and memory, without quitting
+  the app or losing its permission. Pause top CPU processes and other
+  apps' background activity the same way. Protected system processes
+  stay locked, and a switch only affects that feature inside
+  NotchNova — never your hardware or system.
 - **Liquid Glass dock** — floating glass bubbles with a selected pill;
   press and slide between tabs like a slider, with smooth spring
   animation everywhere and Reduce Motion respected.
-- **Services** — see which background services are running and switch
-  a service off when you don't need it, without quitting the app or
-  losing its permission. Top CPU processes can be paused the same way.
 - **Music & lyrics** — a small Now Playing strip on Home (artwork,
   title, wave, play/pause; tap opens the Music tab). Spotify / Apple
   Music with scrubber and synced lyrics, YouTube in Safari/Chrome,
@@ -177,6 +220,9 @@ docs and release downloads only.
 
 ## All features and tools
 
+<details>
+<summary><b>Click to view all 80+ tools</b></summary>
+
 **Home & Cleaner & Health:** Cleaner in Home, Calendar, Bluetooth,
 monthly data counter, external / non-notch display support, storage
 scan, cache cleanup, large-file finder, deleted-app leftovers, drive
@@ -207,6 +253,8 @@ picker, colour picker, unit convert, currency convert, web search.
 sliders, Power Shortcuts, window snap, hotkeys, 6 themes, AI agent
 status, Focus peek, keep awake, mic mute, camera toggle, lock screen,
 sleep timer, companion pet, crypto widget.
+
+</details>
 
 ## Verify your download (SHA-256)
 
