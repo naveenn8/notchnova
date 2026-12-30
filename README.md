@@ -17,9 +17,42 @@
   <img src="https://img.shields.io/github/v/release/naveenn8/notchnova" alt="Latest release">
 </p>
 
+## Download & install
+
+v0.4.0 is out now, and it's free. You'll need macOS 14 or later on
+Apple Silicon.
+
+**With Homebrew (easiest):**
+
+```sh
+brew install --cask naveenn8/tap/notchnova
+```
+
+Installing with Homebrew removes the quarantine tag, so the app
+opens straight away.
+
+**Or download the DMG directly:**
+**[⬇ Download NotchNova-0.4.0.dmg (3.9 MB, free)](https://github.com/naveenn8/notchnova/releases/download/v0.4.0/NotchNova-0.4.0.dmg)**
+
+SHA-256: `70b7965491ded01b84670393468e7bc6f8246f8560819a4879983190c2e75b12`
+
+1. Download `NotchNova-0.4.0.dmg` and open it.
+2. Drag **NotchNova** into **Applications**.
+3. macOS will block it the first time, because it's not notarized
+   yet. Only continue if you trust this project. Open the app once,
+   close the warning, then System Settings → Privacy & Security →
+   **Open Anyway**. Don't disable Gatekeeper.
+4. Hover or click the notch and the island expands. A short welcome
+   walks you through hover/click, launch at login and permissions.
+   There's no Dock icon; you get a menu-bar icon instead.
+
+If a permission is already on but the app keeps asking after an
+update, remove the old NotchNova entry in System Settings → Privacy
+& Security and allow the new version. That fixes it.
+
+This repo holds the public docs and release downloads only.
+
 <p align="center">
-  <a href="https://github.com/naveenn8/notchnova/releases/download/v0.4.0/NotchNova-0.4.0.dmg"><b>⬇ Download v0.4.0</b></a>
-  &nbsp;·&nbsp;
   <a href="https://notchnova.pages.dev">Website</a>
   &nbsp;·&nbsp;
   <a href="https://www.instagram.com/notch.nova/">Instagram</a>
@@ -48,11 +81,11 @@ them. It kind of got out of hand, in a good way. There are 80+ tools
 in here now, and the whole download is still 3.9 MB.
 
 > **One honest thing first:** NotchNova is not notarized by Apple
-> yet, so macOS blocks it on first launch. Open it once, then go to
-> System Settings → Privacy & Security and click **Open Anyway**.
-> Please don't disable Gatekeeper for any app, including mine. The
-> SHA-256 further down lets you verify your download before opening
-> it.
+> yet, so macOS blocks the DMG on first launch. Open it once, then
+> go to System Settings → Privacy & Security and click **Open
+> Anyway**. Please don't disable Gatekeeper for any app, including
+> mine. The SHA-256 at the top lets you verify your download before
+> opening it.
 
 ## Why I built it this way
 
@@ -232,38 +265,6 @@ emoji section, alarms and custom time everywhere, convert and
 compress, AI agent status, Settings search, smooth animation, and a
 full bug, security and optimisation pass. One pop-up layer, no
 duplicates.
-
-## Download & install
-
-v0.4.0 is out now, and it's free.
-
-With Homebrew:
-
-```sh
-brew install --cask naveenn8/tap/notchnova
-```
-
-Or download the DMG directly:
-**[Download NotchNova-0.4.0.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.4.0/NotchNova-0.4.0.dmg)**
-
-SHA-256: `70b7965491ded01b84670393468e7bc6f8246f8560819a4879983190c2e75b12`
-
-1. Download `NotchNova-0.4.0.dmg` and open it.
-2. Drag **NotchNova** into **Applications**.
-3. macOS will block it the first time, because it's not notarized
-   yet. Only continue if you trust this project. Open the app once,
-   close the warning, then System Settings → Privacy & Security →
-   **Open Anyway**. Don't disable Gatekeeper.
-4. Hover or click the notch and the island expands. A short welcome
-   walks you through hover/click, launch at login and permissions.
-   There's no Dock icon; you get a menu-bar icon instead.
-
-If a permission is already on but the app keeps asking after an
-update, remove the old NotchNova entry in System Settings → Privacy
-& Security and allow the new version. That fixes it.
-
-You'll need macOS 14 or later on Apple Silicon. This repo holds the
-public docs and release downloads only.
 
 ## All features and tools
 
