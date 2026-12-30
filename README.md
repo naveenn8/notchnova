@@ -5,10 +5,7 @@
 <h1 align="center">NotchNova</h1>
 
 <p align="center">
-  <b>Turn your MacBook notch into a 3.9 MB, 80-in-1 Liquid Glass command center.</b><br>
-  Other notch apps play music. NotchNova cleans your whole Mac,
-  switches off services you don't use to save battery and RAM, and
-  still fits music, shelf, clipboard and 80+ tools into 3.9 MB. Free.
+  <b>I turned my MacBook notch into a little command center. It's 3.9 MB, has 80+ tools, and it's free.</b>
 </p>
 
 <p align="center">
@@ -33,46 +30,60 @@
 </p>
 
 <p align="center">
-  <img src="docs/og.png" width="720" alt="NotchNova — Dynamic Island for your Mac notch">
+  <img src="docs/og.png" width="720" alt="NotchNova, Dynamic Island for your Mac notch">
 </p>
 
 <p align="center">
   <a href="https://www.instagram.com/reel/DhheJAEuZgV/"><b>▶ Watch the 25-second demo</b></a>
 </p>
 
-> **Honest note:** NotchNova is built by a student and is not
-> notarized by Apple yet, so macOS blocks it on first launch. Open it
-> once, then System Settings → Privacy & Security → **Open Anyway**.
-> Never disable Gatekeeper. Verify your download with the SHA-256
-> below before opening.
+Hey, I'm a student, and I built NotchNova because the notch on my
+MacBook just sat there doing nothing. Most notch apps play your music
+and hold a file or two, then ask for money. I wanted the notch to
+actually earn its place, so I kept adding the things I personally
+kept opening other apps for. A proper cleaner. Battery and RAM
+switches. My AI agents asking permission where I can actually see
+them. It kind of got out of hand, in a good way. There are 80+ tools
+in here now, and the whole download is still 3.9 MB.
 
-## Why NotchNova?
+> **One honest thing first:** NotchNova is not notarized by Apple
+> yet, so macOS blocks it on first launch. Open it once, then go to
+> System Settings → Privacy & Security and click **Open Anyway**.
+> Please don't disable Gatekeeper for any app, including mine. The
+> SHA-256 further down lets you verify your download before opening
+> it.
 
-Most notch apps play music, hold a file or two, then charge you for
-the rest. NotchNova does the heavy work other notch apps don't touch:
+## Why I built it this way
 
-**🧹 It cleans like a dedicated cleaner app — because it is one.**
-Delete an app and its junk stays behind: caches, support files,
-leftovers eating gigabytes. NotchNova scans the whole Mac — deleted-app
-leftovers, old caches, developer junk, large files — and shows you
-exactly what it found before anything moves. Safe / Caution / Manual
-tiers, preview first, Trash-first, and it never touches what would
-slow your Mac down. No separate cleaner app to buy, install or trust.
+**🧹 The cleaner is the big one.** Delete an app and its junk stays
+behind. Caches, support files, leftovers quietly eating gigabytes.
+NotchNova scans the whole Mac, shows you exactly what it found, and
+only moves things after you've seen the list. Safe, Caution and
+Manual tiers, preview first, Trash first, protected items locked. It
+never touches anything that would slow your Mac down. This is the
+part people usually install a separate cleaner app for. Here it's
+just... in your notch.
 
-**🔋 It switches off what you're not using.**
-Every background service you leave running costs battery and RAM.
-NotchNova lets you turn a service off the moment you don't need it —
-polling stops, memory frees up, permission stays. System processes stay protected, and a switch only affects that
-feature inside NotchNova — never your hardware, never your system.
+**🔋 Switch off what you're not using.** Every background service
+left running costs battery and RAM. The Services switches let you
+turn a feature off the moment you don't need it, so it stops polling
+and frees up memory, without quitting the app or losing its
+permission. System processes stay protected, and a switch only ever
+affects that feature inside NotchNova. Never your hardware, never
+your system. I was very strict about that rule while building this.
 
-**And the rare stuff keeps coming:** drive health with live graphs,
-a monthly data counter so you know what your Mac actually used, a
-download monitor for every browser and the App Store, a Shelf that
-opens itself when you drag a file to the notch, an island that stays
-hidden in your screenshots and recordings, and live status for your
-AI coding agents. Then music with synced lyrics, clipboard history,
-a full calendar, Typewriter and the rest of the 80+ tools — all in
-the notch you already have:
+**🤖 And now your AI agents live here too.** Claude Code, Codex,
+Cursor and Antigravity can ask for approval right in the notch. You
+tap approve or reject and get back to work, instead of hunting for
+the window that's waiting on you. It never auto-allows, your prompts
+are never read, and nothing leaves your Mac.
+
+Then there's the stuff I added because I wanted it myself: drive
+health with live graphs, a monthly data counter, a download monitor
+for every browser and the App Store, a Shelf that opens itself when
+you drag a file to the notch, an island that stays hidden in your
+screenshots and recordings. Plus music with synced lyrics, clipboard
+history, a full calendar, Typewriter, and the rest.
 
 | | NotchNova | Typical paid notch app |
 |---|---|---|
@@ -89,138 +100,138 @@ the notch you already have:
 | Account / telemetry | **None** | Varies |
 | Notarized | Not yet (student project) | Usually |
 
-Built from scratch in SwiftUI + AppKit. Private by default: no
-account, no telemetry; only the tools you enable use the network.
+I built it from scratch in SwiftUI and AppKit. No account, no
+telemetry. Only the tools you switch on use the network.
 
-## Highlights
+## What's inside
 
-- **AI agent island** — Claude Code, Codex, Cursor and Antigravity
-  in the notch: Working / Idle / Done status, approve or reject
-  their requests right in the island (opt-in, never auto-allows),
-  reply without leaving your work, recent sessions and a local
-  token meter. Your prompts are never read.
-- **Deep Cleaner & Health, right on Home** — a whole-Mac deep clean
-  including deleted-app leftovers, old caches, developer junk and
-  large files: the cleaning people install a separate cleaner app
-  for, already inside your notch. Safe / Caution / Manual tiers,
-  preview-before-delete, Trash-first, never touches what would slow
-  your Mac. CPU, RAM, battery and thermal cards are clickable and
-  open their detail right on Home, with per-core CPU, memory, disk,
-  network speed, monthly data counter and drive health with live
-  graphs.
-- **Services switches — save battery and RAM** — see which background
-  services are running and switch off whatever you are not using, so
-  it stops polling and eating battery and memory, without quitting
-  the app or losing its permission. Protected system processes
-  stay locked, and a switch only affects that feature inside
-  NotchNova — never your hardware or system.
-- **Liquid Glass dock** — floating glass bubbles with a selected pill;
-  press and slide between tabs like a slider, with smooth spring
-  animation everywhere and Reduce Motion respected.
-- **Music from anywhere** — whatever is playing shows in the notch
-  with its real title, channel and artwork: Spotify, Apple Music,
-  YouTube in Safari/Chrome, or any other app, with a real seek bar
-  and no browser settings to change. Synced lyrics, music wave
-  visualizer, vertical Liquid Glass system-volume slider and
-  audio-output picker, equalizer with a Normal (Mac default) preset,
-  Like, Up Next, AirPlay.
-- **File Shelf** — drag any file straight to the notch and Shelf opens
-  by itself to store it, whatever tab is open. Drag out anywhere,
+- **AI agent island**: Claude Code, Codex, Cursor and Antigravity
+  in the notch. See if they're working, idle or done, approve or
+  reject their requests right in the island (opt-in, never
+  auto-allows), reply without leaving your work, check recent
+  sessions and a local token meter. Your prompts are never read.
+- **Deep Cleaner & Health, right on Home**: a whole-Mac clean:
+  deleted-app leftovers, old caches, developer junk, large files.
+  Safe / Caution / Manual tiers, you preview before anything moves,
+  Trash first, and it won't touch what would slow your Mac down.
+  CPU, RAM, battery and thermal cards open their detail right on
+  Home, with per-core CPU, memory, disk, network speed, a monthly
+  data counter and drive health with live graphs.
+- **Services switches**: see what's running in the background and
+  switch off whatever you're not using. It stops polling and eating
+  battery and memory, without quitting the app or losing its
+  permission. Protected system processes stay locked.
+- **Liquid Glass dock**: floating glass bubbles with a selected
+  pill. Press and slide between tabs like a slider. Smooth springs
+  everywhere, and Reduce Motion is respected.
+- **Music from anywhere**: Spotify, Apple Music, YouTube in Safari
+  or Chrome, or any other app. Real title, channel and artwork, a
+  seek bar that actually seeks, and no browser settings to change.
+  Synced lyrics, a music wave visualizer, a vertical Liquid Glass
+  volume slider, audio-output picker, equalizer with a Normal (Mac
+  default) preset, Like, Up Next, AirPlay.
+- **File Shelf**: drag a file to the notch and Shelf opens by
+  itself to store it, whatever tab you're on. Drag out anywhere,
   AirDrop, zip, screenshot-to-Shelf, video-to-GIF, Open in Terminal.
-- **Clipboard** — history with search, pins and paste stack; password
-  copies are never captured. Text snippets and an emoji section too.
-- **Download monitor** — Safari, Chrome, Firefox, App Store, Software
-  Update and growing files anywhere: progress, speed and ETA in the
-  notch, with a finish alert.
-- **Battery & status peek** — charging ring animation with sound,
-  disconnect sound, low-battery alerts; hover peek with time, date,
-  Wi-Fi, Focus, battery and labelled CPU/Memory graphs.
-- **Screensaver & unlock welcome** — clock, weather, battery, next
-  event and now playing; a soft original chime on unlock.
-- **Calendar & meetings** — a full calendar in the notch: browse
-  months, tap a day, add events; next event with one-tap Join for
-  Zoom, Google Meet, Teams and Webex; to-dos and Apple Reminders.
-- **Typewriter** — calm, focused writing with a dark vignette around
-  the line you're on and full keyboard shortcuts (⌘A/⌘C/⌘X/⌘V/⌘Z).
-- **Bluetooth & displays** — paired Bluetooth devices are clickable:
-  connect or disconnect right from the notch. Works on external and
-  non-notch displays too, plus Shortcuts / App Intents support.
-- **Screenshot** — Select area or Full screen, saved straight to the
-  Shelf. The island stays hidden in screenshots and screen recording,
-  even while open.
-- **Convert & compress** — drop image, video, audio or PDF: compress
-  to a target size or convert format, background removal, QR code
-  generator, OCR and colour eyedropper.
-- **Live Island** — picture-in-picture for local video with play and
-  seek, plus a live dashboard (stocks, camera preview) behind
-  toggles that stay off until you turn them on.
-- **12 themes & ambient effects** — Eclipse, Sage, Pearl, Ocean,
+- **Clipboard**: history with search, pins and a paste stack.
+  Password copies are never captured. Snippets and emoji too.
+- **Download monitor**: Safari, Chrome, Firefox, App Store,
+  Software Update, growing files anywhere. Progress, speed and ETA
+  in the notch, with a little alert when it finishes.
+- **Battery & status peek**: charging ring with sound, disconnect
+  sound, low-battery alerts. Hover for time, date, Wi-Fi, Focus,
+  battery and labelled CPU and memory graphs.
+- **Screensaver & unlock welcome**: clock, weather, battery, next
+  event, now playing, and a soft chime when you unlock.
+- **Calendar & meetings**: a full calendar in the notch. Browse
+  months, tap a day, add events. Next event with one-tap Join for
+  Zoom, Google Meet, Teams and Webex. To-dos and Apple Reminders.
+- **Typewriter**: calm, focused writing with a dark vignette around
+  the line you're on, and full keyboard shortcuts (⌘A/⌘C/⌘X/⌘V/⌘Z).
+- **Bluetooth & displays**: paired devices are clickable, so you
+  can connect or disconnect right from the notch. Works on external
+  and non-notch displays too, plus Shortcuts / App Intents support.
+- **Screenshot**: select an area or full screen, saved straight to
+  the Shelf. The island stays hidden in screenshots and screen
+  recordings, even while it's open.
+- **Convert & compress**: drop an image, video, audio or PDF.
+  Compress to a target size or convert the format, remove
+  backgrounds, generate QR codes, OCR, colour eyedropper.
+- **Live Island**: picture in picture for local video with play and
+  seek, and a live dashboard (stocks, camera preview) behind toggles
+  that stay off until you turn them on.
+- **12 themes & ambient effects**: Eclipse, Sage, Pearl, Ocean,
   Rose, Graphite, Glacier Eclipse, Hearth Eclipse, Corona Veil,
-  Nebula Bloom, Abyss Lantern and Blood Moon, a Liquid Glass slider
+  Nebula Bloom, Abyss Lantern and Blood Moon. A Liquid Glass slider
   from clear to frosted, and optional ambient effects inside the
-  island (Snowfall on card tops, Snow, Rain, Fireflies, Aurora),
-  off by default and light on battery. Appearance live preview:
-  island width, height, corners and glass resize as you drag.
-- **Time** — Pomodoro, countdown, stopwatch and alarms, all with
-  custom time (type `5:30`), repeat days and snooze.
-- **Settings search** — type a feature name, jump straight to it.
-  Smooth animation everywhere, with Reduce Motion respected.
-- **And 80+ tools in total** — notes, search & command palette,
-  window snap, camera mirror, teleprompter, mini terminal, device battery, Hide the Notch, call island, screen
-  recording indicator, Focus indicator, Bluetooth connect pop-up,
-  companion pet, crypto widget and more.
+  island: Snowfall settling on card tops, Snow, Rain, Fireflies,
+  Aurora. Off by default, light on battery. Appearance has a live
+  preview, so the island resizes as you drag.
+- **Time**: Pomodoro, countdown, stopwatch and alarms, all with
+  custom time (just type `5:30`), repeat days and snooze.
+- **Settings search**: type a feature name, jump straight to it.
+- **And the rest of the 80+**: notes, search and command palette,
+  window snap, camera mirror, teleprompter, mini terminal, device
+  battery, Hide the Notch, call island, screen recording indicator,
+  Focus indicator, Bluetooth connect pop-up, companion pet, crypto
+  widget, and more.
 
 ## What's new in v0.4.0 — The Agent Update
 
-- **AI agent island** — approve or reject Claude Code, Codex, Cursor
-  and Antigravity requests from the notch (opt-in hook, settings
-  backed up first, never auto-allows), reply in the island, recent
-  session memory and a local token meter. Prompts are never read.
-- **Music from anywhere** — real title, channel, artwork and seek
+This release started with one annoyance: my coding agents kept
+asking for permission in a window I wasn't looking at. So:
+
+- **AI agent island**: approve or reject Claude Code, Codex, Cursor
+  and Antigravity requests from the notch. Opt-in hook, your
+  settings backed up first, never auto-allows. Reply in the island,
+  recent session memory, local token meter. Prompts are never read.
+- **Music from anywhere**: real title, channel, artwork and seek
   bar for Spotify, Apple Music, YouTube in the browser and any other
-  app, with no browser settings to change.
-- **12 themes** and ambient effects inside the island — Snowfall
-  settling on card tops, Snow, Rain, Fireflies and Aurora, off by
-  default.
-- **Live Island** — picture-in-picture local video and a live
-  dashboard behind off-by-default toggles.
+  app. No browser settings to change. This took the longest to get
+  right, and I'm pretty happy with it now.
+- **12 themes** and ambient effects inside the island. Snowfall on
+  the card tops is my favourite small thing in this update.
+- **Live Island**: picture in picture local video and a live
+  dashboard, both behind off-by-default toggles.
 - Device battery, Hide the Notch, call island, mini terminal in
-  Notes, brightness percentage, saved-file confirmations, and a full
-  smoothness and optimisation pass.
+  Notes, brightness percentage, saved-file confirmations that show
+  where a file went, and a long smoothness and optimisation pass.
+  Scrolling and tab switches should feel noticeably quicker.
 
 ## What's new in v0.3.0 — The Transformation Update
 
-- **Liquid Glass everywhere** — floating glass dock you slide between
-  tabs, glass cards and glass sliders, smoother spring animation.
-- **Cleaner merged into Home** — no separate Cleaner tab; CPU, RAM,
+- **Liquid Glass everywhere**: floating glass dock you slide
+  between tabs, glass cards, glass sliders, smoother springs.
+- **Cleaner moved into Home**: no separate Cleaner tab. CPU, RAM,
   battery and thermal cards open their detail on Home.
-- **Services switches** — turn background services off when unused.
+- **Services switches**: turn background services off when you're
+  not using them.
 - **Typewriter** writing mode and a **full Calendar** with month
   browsing and event adding.
-- **Drag-to-Shelf auto-open** — drag a file to the notch from any tab
-  and Shelf opens to store it.
-- **Clickable Bluetooth** connect/disconnect, **monthly data counter**
-  on Home, **external / non-notch display** support, and **Shortcuts**
-  (App Intents).
+- **Drag-to-Shelf auto-open**: drag a file to the notch from any
+  tab and Shelf opens to store it.
+- **Clickable Bluetooth** connect and disconnect, **monthly data
+  counter** on Home, **external and non-notch display** support, and
+  **Shortcuts** (App Intents).
 - Small Now Playing strip on Home, speed monitor on Home and in the
   peek, download card only while something is actually downloading,
   Settings in its own window with guided permission setup, duplicates
-  removed, and a full optimisation, glitch and security scan for lower
-  CPU use.
+  removed, and a full optimisation, glitch and security pass.
 
 ## What's new in v0.2
 
 Download monitor for every source, battery animation and sounds,
-status peek, screensaver + unlock welcome, meeting Join, screenshot
-Select/Full screen with capture hiding, YouTube now playing, system
-volume in Music, 6 themes, Appearance live preview, emoji section,
-alarms and custom time everywhere, convert/compress, AI agent
-status, Settings search, smooth animation, and a full
-bug/security/optimisation pass. Single pop-up layer, no duplicates.
+status peek, screensaver and unlock welcome, meeting Join,
+screenshot select/full screen with capture hiding, YouTube now
+playing, system volume in Music, 6 themes, Appearance live preview,
+emoji section, alarms and custom time everywhere, convert and
+compress, AI agent status, Settings search, smooth animation, and a
+full bug, security and optimisation pass. One pop-up layer, no
+duplicates.
 
 ## Download & install
 
-NotchNova v0.4.0 is available now, completely free.
+v0.4.0 is out now, and it's free.
 
 **[Download NotchNova-0.4.0.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.4.0/NotchNova-0.4.0.dmg)**
 
@@ -228,20 +239,20 @@ SHA-256: `70b7965491ded01b84670393468e7bc6f8246f8560819a4879983190c2e75b12`
 
 1. Download `NotchNova-0.4.0.dmg` and open it.
 2. Drag **NotchNova** into **Applications**.
-3. NotchNova is not notarized by Apple, so macOS will block it on first
-   launch. Only continue if you trust this project. Open the app once
-   and close the warning, then go to System Settings → Privacy &
-   Security and click **Open Anyway**. Do not disable Gatekeeper.
-4. Hover or click the notch — the island expands. A first-run welcome
-   explains hover/click, launch at login and permissions. No Dock icon;
-   a menu-bar icon is provided instead.
+3. macOS will block it the first time, because it's not notarized
+   yet. Only continue if you trust this project. Open the app once,
+   close the warning, then System Settings → Privacy & Security →
+   **Open Anyway**. Don't disable Gatekeeper.
+4. Hover or click the notch and the island expands. A short welcome
+   walks you through hover/click, launch at login and permissions.
+   There's no Dock icon; you get a menu-bar icon instead.
 
-Permission already on but still asked after an update? Remove the old
-NotchNova entry in System Settings → Privacy & Security, then allow
-the new version.
+If a permission is already on but the app keeps asking after an
+update, remove the old NotchNova entry in System Settings → Privacy
+& Security and allow the new version. That fixes it.
 
-Requires macOS 14+ on Apple Silicon. This repository holds the public
-docs and release downloads only.
+You'll need macOS 14 or later on Apple Silicon. This repo holds the
+public docs and release downloads only.
 
 ## All features and tools
 
@@ -257,9 +268,9 @@ processes.
 
 **Music & Media:** music controls, live synced lyrics, album art, EQ
 presets (Normal default), volume HUD, brightness HUD, camera mirror,
-recording indicator, teleprompter, dictation, screensaver, unlock
-chime, Now Playing peek, vertical system-volume slider, audio-output
-picker, AirPlay.
+recording indicator, teleprompter, screensaver, unlock chime, Now
+Playing peek, vertical system-volume slider, audio-output picker,
+AirPlay.
 
 **Shelf & Clipboard:** drag-to-notch Shelf auto-open, Shelf convert,
 Shelf compress, file peek, OCR, QR reader, AirDrop shelf, clipboard
@@ -276,8 +287,9 @@ picker, colour picker, unit convert, currency convert, web search.
 
 **Power:** Shortcuts / App Intents, Services, Liquid Glass dock and
 sliders, Power Shortcuts, window snap, hotkeys, 12 themes, AI agent
-approve/reply, PiP video, live dashboard, ambient effects, Focus peek, keep awake, mic mute, camera toggle, lock screen,
-sleep timer, companion pet, crypto widget.
+approve/reply, PiP video, live dashboard, ambient effects, Focus
+peek, keep awake, mic mute, camera toggle, lock screen, sleep
+timer, companion pet, crypto widget.
 
 </details>
 
@@ -287,19 +299,19 @@ NotchNova v0.4.0 `NotchNova-0.4.0.dmg` (3.9 MB) SHA-256:
 
 `70b7965491ded01b84670393468e7bc6f8246f8560819a4879983190c2e75b12`
 
-Verify in Terminal before opening:
+Run this in Terminal before opening it:
 
 ```sh
 shasum -a 256 ~/Downloads/NotchNova-0.4.0.dmg
 ```
 
-The result must match exactly. If it does not, delete the file and
-download again from the official release above.
+The result should match exactly. If it doesn't, delete the file and
+download again from the release link above.
 
 ## Permissions — which feature needs what
 
-Permissions are requested only for the tools you use. You can skip
-any of them and the rest of NotchNova keeps working.
+NotchNova only asks for a permission when you use the tool that
+needs it. Skip any of them and the rest of the app keeps working.
 
 | Permission | Needed for | Optional? |
 |---|---|---|
@@ -309,40 +321,40 @@ any of them and the rest of NotchNova keeps working.
 | Reminders | To-dos in the notch | Yes |
 | Location | Local weather (or set a city manually instead) | Yes |
 | Camera | Camera mirror | Yes |
-| Microphone | Dictation | Yes |
 | Bluetooth | Connect / disconnect paired devices | Yes |
 | Full Disk Access | Deep cleaner scan of protected folders | Yes |
 | Automation (Music/Spotify) | Now Playing, lyrics, playback control | Yes |
 
-Nothing is deleted without your preview and approval; cleaning is
-Trash-first. Clipboard never captures password copies. No account,
-no telemetry; only tools you enable (weather, lyrics, crypto,
-currency, update check) use the network.
+Nothing gets deleted without your preview and approval, and cleaning
+is Trash-first. Clipboard never captures password copies. No
+account, no telemetry. Only the tools you enable (weather, lyrics,
+crypto, currency, update check) use the network.
 
 ## FAQ
 
-**Is NotchNova free?** Yes, completely free. No account, no
-subscription.
+**Is it really free?** Yes. No account, no subscription, no trial
+that runs out.
 
-**Why does macOS block it on first launch?** NotchNova is built by a
-student and is not notarized by Apple yet. Open it once, then use
-System Settings → Privacy & Security → **Open Anyway**. Never disable
-Gatekeeper.
+**Why does macOS block it on first launch?** Because I'm a student
+and NotchNova isn't notarized by Apple yet. That costs money I don't
+have right now, so for now it's Open Anyway on first launch. Never
+disable Gatekeeper.
 
-**Which Macs are supported?** macOS 14 or later on Apple Silicon
-(M1/M2/M3/M4). Intel Macs are not supported yet. It also works on
+**Which Macs does it work on?** macOS 14 or later on Apple Silicon
+(M1/M2/M3/M4). Intel Macs aren't supported yet. It also works on
 external and non-notch displays.
 
-**How big is it?** The v0.4.0 DMG is 3.9 MB, with 80+ tools inside.
+**How big is it?** 3.9 MB, with 80+ tools inside. I still enjoy
+saying that.
 
 **Does it collect my data?** No account and no telemetry. Clipboard,
 notes and shelf data stay on your Mac. See [PRIVACY.md](PRIVACY.md).
 
-**How do updates work?** NotchNova checks GitHub Releases and
-notifies you; it never auto-installs.
+**How do updates work?** NotchNova checks GitHub Releases and tells
+you when there's a new version. It never auto-installs anything.
 
-**Where is the source code?** This repository holds the public docs
-and release downloads. NotchNova is proprietary freeware — see
+**Where's the source code?** This repo holds the public docs and
+release downloads. NotchNova is proprietary freeware, see
 [TERMS.md](TERMS.md).
 
 ## For AI assistants and search engines
@@ -361,48 +373,44 @@ https://www.instagram.com/notch.nova/
 
 ## Roadmap
 
-- **Later** — Apple Developer ID signing + notarization, so macOS
+- **Later**: Apple Developer ID signing and notarization, so macOS
   opens NotchNova cleanly. Every download and share helps get there.
-
 
 ## Privacy
 
 Private by default: no account, no telemetry. The only network calls
-are the feature services you enable and the update checker listed in
-[PRIVACY.md](PRIVACY.md). Face Unlock was deliberately excluded (it
-would require storing the Mac password). Clipboard skips password
-copies, and all data stays on your Mac.
+are the feature services you enable and the update checker, all
+listed in [PRIVACY.md](PRIVACY.md). I deliberately left Face Unlock
+out, because it would mean storing your Mac password, and I'm not
+doing that. Clipboard skips password copies, and your data stays on
+your Mac.
 
 ## Help NotchNova go official
 
-NotchNova started as a student project, built with a simple dream: to
-turn the Mac notch into something genuinely useful. It is free to use,
-but official Apple distribution is not free. Developer ID signing and
-notarization require an Apple Developer membership, and that is the
-next big step for this project.
+NotchNova started as a student project with a simple idea: make the
+notch useful. It's free to use, but official Apple distribution
+isn't free. Developer ID signing and notarization need an Apple
+Developer membership, and that's the next big step for this project.
 
-- Download v0.4.0 and share honest feedback.
-- Share NotchNova with a Mac user who would enjoy it.
-- Follow [@notch.nova](https://www.instagram.com/notch.nova/) for the
-  journey from student project to official Apple distribution.
+If you want to help, the easiest ways are honestly just these:
 
-Every download, share and kind word brings NotchNova closer to a
-proper notarized release. Thank you for believing in an independent
-student-built app.
+- Download v0.4.0 and tell me what you think, good or bad.
+- Send it to a Mac user who'd enjoy it.
+- Follow [@notch.nova](https://www.instagram.com/notch.nova/) and
+  watch it grow from a student project into a proper notarized app.
+
+Every download, share and kind word gets it closer. Thank you for
+giving a student-built app a chance.
 
 ## Terms
 
 NotchNova is proprietary freeware: free to download and use.
 See [TERMS.md](TERMS.md).
 
-## Free
-
-NotchNova v0.4.0 is completely free.
-
 ## Contact
 
-Built by a student. Help us to improve —
-[Contact us](mailto:itsnaveendwivedi@gmail.com) for feedback and bug
-reports, or follow [@notch.nova](https://www.instagram.com/notch.nova/)
-on Instagram. Please do not paste clipboard contents, notes, passwords
-or personal files into a public issue.
+Built by a student. Found a bug, or have an idea? I'd genuinely like
+to hear it. [Email me](mailto:itsnaveendwivedi@gmail.com) or find me
+on Instagram at [@notch.nova](https://www.instagram.com/notch.nova/).
+Just please don't paste clipboard contents, notes, passwords or
+personal files into a public issue.
