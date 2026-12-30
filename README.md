@@ -27,10 +27,6 @@ Apple Silicon.
 ```sh
 brew install --cask naveenn8/tap/notchnova
 ```
-
-Installing with Homebrew removes the quarantine tag, so the app
-opens straight away.
-
 **Or download the DMG directly:**
 **[⬇ Download NotchNova-0.4.0.dmg (3.9 MB, free)](https://github.com/naveenn8/notchnova/releases/download/v0.4.0/NotchNova-0.4.0.dmg)**
 
