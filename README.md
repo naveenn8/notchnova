@@ -34,7 +34,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.instagram.com/reel/DhheJAEuZgV/"><b>▶ Watch the 25-second demo</b></a>
+  <a href="https://www.instagram.com/reel/DhkzswjzBSj/"><b>▶ Watch the 25-second demo</b></a>
 </p>
 
 Hey, I'm a student, and I built NotchNova because the notch on my
@@ -101,7 +101,10 @@ history, a full calendar, Typewriter, and the rest.
 | Notarized | Not yet (student project) | Usually |
 
 I built it from scratch in SwiftUI and AppKit. No account, no
-telemetry. Only the tools you switch on use the network.
+telemetry, and your data stays on your Mac. Clipboard, notes,
+shelf files and agent sessions never leave it. Only the tools you
+switch on (weather, lyrics, the update check) use the network, and
+only for what they need.
 
 ## What's inside
 
@@ -233,6 +236,13 @@ duplicates.
 
 v0.4.0 is out now, and it's free.
 
+With Homebrew:
+
+```sh
+brew install --cask naveenn8/tap/notchnova
+```
+
+Or download the DMG directly:
 **[Download NotchNova-0.4.0.dmg](https://github.com/naveenn8/notchnova/releases/download/v0.4.0/NotchNova-0.4.0.dmg)**
 
 SHA-256: `70b7965491ded01b84670393468e7bc6f8246f8560819a4879983190c2e75b12`
