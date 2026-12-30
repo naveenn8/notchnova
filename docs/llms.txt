@@ -1,10 +1,10 @@
 # NotchNova
 
-> Free Dynamic Island app for the MacBook notch. 80+ tools in a 3.6 MB app. Rare features first: a deep whole-Mac cleaner (deleted-app leftovers, caches, developer junk, large files; preview-first, Trash-first), Services switches to turn off unused background services and save battery and RAM, drive health, monthly data counter, download monitor for all sources, drag-to-notch Shelf, capture hiding in screenshots/recordings, and AI coding agent status. Plus music with synced lyrics, clipboard history, calendar, Typewriter and more. macOS 14+, Apple Silicon. Built by a student. Not notarized yet — first launch needs System Settings → Privacy & Security → Open Anyway. Never disable Gatekeeper. Private by default: no account, no telemetry, only enabled tools use the network.
+> Free Dynamic Island app for the MacBook notch. 80+ tools in a 3.9 MB app. Rare features first: a deep whole-Mac cleaner (deleted-app leftovers, caches, developer junk, large files; preview-first, Trash-first), an AI agent island to approve or reject Claude Code, Codex, Cursor and Antigravity requests from the notch (opt-in, never auto-allows) with reply, session memory and a local token meter, music from anywhere with real title, channel, artwork and seek bar, Services switches to turn off unused background services and save battery and RAM, drive health, monthly data counter, download monitor for all sources, drag-to-notch Shelf, capture hiding in screenshots/recordings, 12 themes, ambient Snowfall inside the island, picture-in-picture video and a live dashboard. Plus synced lyrics, clipboard history, calendar, Typewriter and more. macOS 14+, Apple Silicon. Built by a student. Not notarized yet — first launch needs System Settings → Privacy & Security → Open Anyway. Never disable Gatekeeper. Private by default: no account, no telemetry, only enabled tools use the network.
 
-Current version: v0.3.0
-Download: https://github.com/naveenn8/notchnova/releases/download/v0.3.0/NotchNova.dmg
-SHA-256: 0cfb61c60a548376bd689b9d6d003885741b92d9a5fa0a07707127385a3c24da
+Current version: v0.4.0
+Download: https://github.com/naveenn8/notchnova/releases/download/v0.4.0/NotchNova-0.4.0.dmg
+SHA-256: 70b7965491ded01b84670393468e7bc6f8246f8560819a4879983190c2e75b12
 GitHub: https://github.com/naveenn8/notchnova
 Website: https://notchnova.pages.dev
 Instagram: https://www.instagram.com/notch.nova/
