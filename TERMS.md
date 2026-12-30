@@ -1,14 +1,16 @@
 # NotchNova Terms of Use
 
-_Last updated for NotchNova v0.2.1. This is a plain-language summary of
+_Last updated for NotchNova v0.4.0. This is a plain-language summary of
 the terms for using NotchNova; it is not legal advice._
 
 NotchNova is proprietary freeware, built by a student. It is free
-to download and use. Version 0.2.1 includes, among other tools, the
-cleaner & health tools, music and YouTube now playing, the file
-shelf, clipboard history, the download monitor, meeting Join,
-screenshot tools, themes and Appearance controls, timers and
-alarms, and convert/compress tools.
+to download and use. Version 0.4.0 includes, among other tools, the
+AI agent island (approve/reject and reply for Claude Code, Codex,
+Cursor and Antigravity), cleaner & health tools, music from
+anywhere and YouTube now playing, the file shelf, clipboard
+history, the download monitor, meeting Join, screenshot tools,
+12 themes and ambient effects, picture-in-picture, a live
+dashboard, timers and alarms, and convert/compress tools.
 
 ## You may
 

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated for NotchNova v0.2.1._
+_Last updated for NotchNova v0.4.0._
 
 NotchNova is a local Mac app. It has no accounts, no analytics, no
 advertising, and no tracking of any kind. This page lists exactly what
@@ -32,9 +32,13 @@ and the app's own preferences. It is never uploaded anywhere.
   screenshots and screen recordings, even while open. Screenshots
   you take with NotchNova (Select area or Full screen) are saved
   locally to the Shelf; they are not uploaded.
-- **AI agent status** — shows the activity status of local AI tools
-  (such as Claude Code, Codex or Cursor) in the island. NotchNova
-  does not send your prompts, code, or files to any AI provider.
+- **AI agent island** — shows the activity status of local AI tools
+  (Claude Code, Codex, Cursor and Antigravity) in the island, with
+  recent session names/times and a local token count. Approve/reject
+  hooks are opt-in and installed only when you tap the button, with
+  your agent settings backed up first; they never auto-allow.
+  NotchNova does not read or send your prompts, code, or files to
+  any AI provider.
 - **YouTube now playing** — when you play YouTube in Safari or
   Chrome, the island can show what is playing. The active tab's
   title and URL are read locally from your browser; the video ID
@@ -125,17 +129,11 @@ System Settings → Privacy & Security.
 | Calendar | Next event on the Home tab | Welcome / Settings → Permissions |
 | Reminders | Today's reminders in the More tab | Welcome / Settings → Permissions |
 | Camera | Camera mirror in Tools | Welcome / Settings → Permissions |
-| Microphone + Speech Recognition | Dictation | Welcome / Settings → Permissions |
 | Location | One-shot local weather (rounded, never tracked) and Wi-Fi network name | Welcome / Settings → Permissions; weather only when you turn it on |
 | Automation (Spotify / Apple Music / browser) | Now Playing, playback control, open source | Per app, when NotchNova first controls it; checkable in Settings → Permissions |
 | Notifications | Timer and alert notifications | Welcome / Settings → Permissions |
 | Bluetooth | Lists paired devices in Tools; never connects or sends data | Welcome / Settings → Permissions |
 | Full Disk Access | Lets the cleaner scan protected folders for deleted-app leftovers and old caches; scan stays local and cleaning is preview + Trash-first | Optional, in Welcome / Settings → Permissions |
-
-Dictation uses Apple's speech recognition; where macOS supports
-on-device recognition it stays on the Mac, otherwise audio is
-processed by Apple under Apple's privacy policy — the app itself
-stores no audio.
 
 ## What never happens
 
