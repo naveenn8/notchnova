@@ -33,9 +33,10 @@
   <img src="docs/og.png" width="720" alt="NotchNova, Dynamic Island for your Mac notch">
 </p>
 
-<p align="center">
-  <a href="https://www.instagram.com/reel/DhkzswjzBSj/"><b>▶ Watch the 25-second demo</b></a>
-</p>
+
+
+https://github.com/user-attachments/assets/6ccacb24-3835-4641-919a-0e7e2e59fb29
+
 
 Hey, I'm a student, and I built NotchNova because the notch on my
 MacBook just sat there doing nothing. Most notch apps play your music
